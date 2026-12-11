@@ -144,8 +144,8 @@
       foot2:"Fan-made remakes made in HTML. Not affiliated with Mojang, Microsoft or Krillion."}
   };
   var lang='en';
-  try{var savedLang=localStorage.getItem('minigames:lang'); if(savedLang==='pl'||savedLang==='en') lang=savedLang;
-    else lang=((navigator.language||'en').toLowerCase().indexOf('pl')===0)?'pl':'en';}catch(e){}
+  try{var savedLang=localStorage.getItem('minigames:lang-landing'); if(savedLang==='pl'||savedLang==='en') lang=savedLang;
+    else lang='pl';}catch(e){}
   function applyLand(){
     var d=LAND[lang];
     document.documentElement.lang=lang; document.title=d.title;
@@ -159,7 +159,7 @@
     var fps=document.querySelectorAll('footer p');
     if(fps[0])fps[0].innerHTML=d.foot1; if(fps[1])fps[1].textContent=d.foot2;
     var btn=document.getElementById('langSwitch'); if(btn)btn.textContent=lang.toUpperCase();
-    try{localStorage.setItem('minigames:lang',lang);}catch(e){}
+    try{localStorage.setItem('minigames:lang-landing',lang);}catch(e){}
   }
   applyLand();
   var sw=document.getElementById('langSwitch');

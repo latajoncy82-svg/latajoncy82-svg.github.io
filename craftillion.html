@@ -1015,7 +1015,7 @@ function loadSettings(){try{return JSON.parse(localStorage.getItem(SETTINGS_KEY)
 function saveSettings(s){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(s));}catch(e){}}
 let settings=loadSettings();let muted=!!settings.muted;
 /* --- language: auto-detect (navigator) + header switcher, saved in localStorage --- */
-let LANG=(function(){try{var s=localStorage.getItem('minigames:lang');if(s==='pl'||s==='en')return s;return ((navigator.language||'en').toLowerCase().indexOf('pl')===0)?'pl':'en';}catch(e){return 'en';}})();
+let LANG=(function(){try{var s=localStorage.getItem('minigames:lang-game');if(s==='pl'||s==='en')return s;return ((navigator.language||'en').toLowerCase().indexOf('pl')===0)?'pl':'en';}catch(e){return 'en';}})();
 const TIERNAMES_PL=["Ziemia","Bruk","Żelazo","Złoto","Diament","Netherite"];
 const FEELS_PL=["Każdy to mówi. Ledwo drapie powierzchnię.","Wciąż oczywiste — mały kroczek w dół.","Solidna, szkolna odpowiedź.","Teraz kopiemy jak trzeba. Naprawdę rzadsze.","Głębokie cięcie. Większość nigdy tu nie schodzi.","Obscura klasy bedrock. Tylko legendy."];
 const PACKNAMES_PL={all:"Worek Mix",minecraft:"Minecraft",geography:"Geografia",sports:"Sport",movies:"Filmy i seriale",pop:"Popkultura"};
@@ -1227,8 +1227,8 @@ function updatePackOptions(){
  for(var i=0;i<sel.options.length&&i<labels.length;i++)sel.options[i].textContent=labels[i];
 }
 function setLang(l){
- LANG=l;try{localStorage.setItem('minigames:lang',l);}catch(e){}
- applyStaticLang();updatePackOptions();buildTierTable();refreshHome();renderModes();
+ LANG=l;try{localStorage.setItem('minigames:lang-game',l);}catch(e){}
+ applyStaticLang();updatePackOptions();(function(){var arr=LANG==='pl'?SPLASHES_PL:SPLASHES;var el=$("splashText");if(el)el.textContent=arr[Math.floor(Math.random()*arr.length)];})();buildTierTable();refreshHome();renderModes();
  if(currentScreen==='journal')renderJournal();
  if(run){updateHUD();renderSlots();}
 }
