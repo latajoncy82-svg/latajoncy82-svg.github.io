@@ -2,7 +2,7 @@
 
 Prosta strona z darmowymi grami w przeglądarce — bez konta, bez pobierania, bez limitów dziennych.
 
-**Live:** https://latajoncy82-svg.github.io/
+**Live:** https://minigamesio.vercel.app/
 
 ## Gry
 
