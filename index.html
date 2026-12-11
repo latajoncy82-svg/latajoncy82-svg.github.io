@@ -145,7 +145,7 @@
   };
   var lang='en';
   try{var savedLang=localStorage.getItem('minigames:lang-landing'); if(savedLang==='pl'||savedLang==='en') lang=savedLang;
-    else lang='pl';}catch(e){}
+    else lang='en';}catch(e){}
   function applyLand(){
     var d=LAND[lang];
     document.documentElement.lang=lang; document.title=d.title;

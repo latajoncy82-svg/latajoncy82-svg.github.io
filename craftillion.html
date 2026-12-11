@@ -533,7 +533,7 @@ footer.site-footer{position:relative;z-index:2;background:rgba(3,5,11,.94);borde
       <div class="panel"><h2>Modes</h2><ul>
         <li><b>Daily Mine Dive</b> — same 7 questions for everyone on a given date, seeded by the date itself.</li>
         <li><b>Unlimited</b> — random questions, replay forever.</li>
-        <li><b>Packs</b> — Minecraft, Geography, Sports, Movies &amp; TV and Pop Culture (5 themed + 2 wildcard questions).</li>
+        <li><b>Packs</b> — Minecraft, Geography, Sports, Movies &amp; TV and Pop Culture (7 themed questions).</li>
         <li><b>TNT Pass</b> — local hot-seat for 2–4 players: pass the TNT with a fresh correct answer or lose a heart.</li>
       </ul></div>
       <div class="panel"><h2>Scoring &amp; depth</h2><ul>
@@ -801,7 +801,73 @@ Q("all","Name a novel by Jane Austen",[
  [0,"Pride and Prejudice"],
  [1,"Emma"],[1,"Sense and Sensibility"],
  [2,"Persuasion"],[2,"Mansfield Park"],
- [4,"Northanger Abbey"],[5,"Sanditon"]])
+ [4,"Northanger Abbey"],[5,"Sanditon"]]),
+Q("minecraft","Name a Minecraft enchantment",[
+[0,"Sharpness","ostrość"],[0,"Protection","ochrona"],
+[1,"Efficiency","wydajność"],[1,"Fortune","szczęście"],[1,"Unbreaking","niezłomność"],
+[2,"Power","moc"],[2,"Flame","płonienie"],[2,"Knockback","odrzut"],[2,"Looting","grabież"],[2,"Silk Touch","dotyk jedwabiu"],[2,"Aqua Affinity","przyjaźń wody"],
+[3,"Mending","naprawa"],[3,"Feather Falling","padanie jak piórko"],[3,"Depth Strider","wędrowiec głębin"],[3,"Respiration","oddychanie"],[3,"Fire Protection","ochrona przeciwpożarowa"],
+[4,"Thorns","ciernie"],[4,"Frost Walker","kroczak mrozowy"],[4,"Curse of Binding","klątwa uwiązania"],[4,"Curse of Vanishing","klątwa znikania"],
+[5,"Sweeping Edge","ostrze zgładzenia"],[5,"Soul Speed","prędkość duszy"]]),
+Q("minecraft","Name a Minecraft villager profession",[
+[0,"Farmer","rolnik"],[0,"Librarian","bibliotekarz"],
+[1,"Cleric","kapłan"],[1,"Fisherman","rybak"],[1,"Fletcher","łucznik"],[1,"Shepherd","pasterz"],
+[2,"Armorer","zbrojmistrz"],[2,"Toolsmith","narzędziarz"],[2,"Butcher","rzeźnik"],[2,"Leatherworker","garbarz"],
+[3,"Weaponsmith","broniomistrz"],[3,"Mason","kamieniarz"],[3,"Cartographer","kartograf"],
+[4,"Novice","nowicjusz"],[5,"Nitwit","prostaczek"]]),
+Q("geography","Name a country in Asia",[
+[0,"China","chiny"],[0,"India","indie"],[0,"Japan","japonia"],[0,"Indonesia","indonezja"],[0,"Thailand","tajlandia"],
+[1,"Vietnam","wietnam"],[1,"Malaysia","malezja"],[1,"Philippines","filipiny"],[1,"Pakistan"],[1,"Bangladesh","bangladesz"],[1,"Myanmar","mjanma|burma"],[1,"South Korea","korea poludniowa"],
+[2,"Nepal"],[2,"Sri Lanka"],[2,"Cambodia","kambodza"],[2,"Laos"],[2,"Mongolia"],[2,"Kazakhstan","kazachstan"],[2,"Uzbekistan","uzbekistan"],[2,"Turkey","turcja"],
+[3,"Oman","oman"],[3,"Yemen","jemen"],[3,"Jordan","jordania"],[3,"Lebanon","liban"],[3,"Syria","syria"],[3,"Iraq","irak"],[3,"Afghanistan","afganistan"],[3,"Tajikistan","tadzykistan"],[3,"Kyrgyzstan","kirgistan"],
+[4,"Brunei"],[4,"Bhutan"],[4,"Qatar","katar"],[4,"Kuwait","kuwejt"],[4,"Bahrain","bahrajn"],
+[5,"Timor-Leste","timor wschodni|east timor"],[5,"Maldives","malediwy"],[5,"Cyprus","cypr"]]),
+Q("geography","Name a capital city in Africa",[
+[0,"Cairo","kair"],[0,"Nairobi"],
+[1,"Addis Ababa","addis abeba"],[1,"Accra","akra"],[1,"Khartoum","chartum"],[1,"Algiers","algier"],[1,"Rabat"],
+[2,"Abuja"],[2,"Tripoli","trypolis"],[2,"Tunis"],[2,"Dakar"],[2,"Lusaka"],[2,"Harare"],[2,"Luanda"],[2,"Maputo"],[2,"Mogadishu","mogadiszu"],
+[3,"Dodoma"],[3,"Windhoek"],[3,"Gaborone"],[3,"Lilongwe"],[3,"Kampala"],[3,"Kigali"],[3,"Antananarivo"],[3,"Bamako"],[3,"Ouagadougou"],[3,"Niamey"],
+[4,"Juba"],[4,"Mbabane"],[4,"Maseru"],[4,"Moroni"],[4,"Victoria"],
+[5,"Praia"],[5,"Porto-Novo","porto novo"],[5,"Yamoussoukro"],[5,"Banjul"],[5,"Bissau"],[5,"Conakry"],[5,"Freetown"],[5,"Monrovia"],[5,"Lome"],[5,"N'Djamena","ndjamena"]]),
+Q("sports","Name a footballer who has won the Ballon d'Or",[
+[0,"Lionel Messi"],[0,"Cristiano Ronaldo"],
+[1,"Michel Platini"],[1,"Johan Cruyff"],[1,"Marco van Basten","van basten"],
+[2,"Zinedine Zidane"],[2,"Ronaldo Nazario","ronaldo fenomeno"],[2,"Rivaldo"],[2,"Ronaldinho"],
+[3,"Lothar Matthäus","matthaus"],[3,"George Best"],[3,"Lev Yashin"],[3,"Roberto Baggio"],
+[4,"Dennis Law"],[4,"Gianni Rivera"],[4,"Omar Sivori"],
+[5,"Josef Masopust"],[5,"Pavel Nedvěd","nedved"],[5,"Michael Owen"]]),
+Q("sports","Name a chess World Champion",[
+[0,"Magnus Carlsen"],[0,"Garry Kasparov"],
+[1,"Viswanathan Anand"],[1,"Vladimir Kramnik"],
+[2,"Bobby Fischer"],[2,"Anatoly Karpov"],[2,"Mikhail Botvinnik"],
+[3,"Jose Raul Capablanca"],[3,"Alexander Alekhine"],[3,"Max Euwe"],
+[4,"Emanuel Lasker"],[4,"Tigran Petrosian"],[4,"Boris Spassky"],
+[5,"Wilhelm Steinitz"],[5,"Ding Liren"]]),
+Q("movies","Name a Middle-earth film (Lord of the Rings / The Hobbit)",[
+[0,"The Lord of the Rings: The Fellowship of the Ring","fellowship of the ring|druzyna pierscienia"],[0,"The Lord of the Rings: The Return of the King","return of the king|powrot krola"],
+[1,"The Lord of the Rings: The Two Towers","two towers|dwie wieze"],[1,"The Hobbit: An Unexpected Journey","unexpected journey|nieoczekiwana podroz"],
+[2,"The Hobbit: The Desolation of Smaug","desolation of smaug|pustkowie smauga"],[2,"The Hobbit: The Battle of the Five Armies","battle of the five armies|bitwa pieciu armii"],
+[3,"The Lord of the Rings (1978 film)","lord of the rings 1978"],[5,"The Hobbit (1977 film)","hobbit 1977"]]),
+Q("movies","Name a Pixar film",[
+[0,"Toy Story","historia zabawek"],[0,"Finding Nemo","gdzie jest nemo"],[0,"Coco"],
+[1,"Monsters, Inc.","potwory i spolka"],[1,"Up","odlot"],[1,"Inside Out","w glowie sie nie miesci"],[1,"Ratatouille"],
+[2,"WALL-E"],[2,"Brave","merida waleczna"],[2,"Cars","auta"],[2,"The Incredibles","iniemamocni"],
+[3,"A Bug's Life","zycie robaka"],[3,"Finding Dory","gdzie jest dory"],[3,"Elemental"],
+[4,"Lightyear","buzz astral"],[5,"The Good Dinosaur","dobry dinozaur"]]),
+Q("pop","Name a character from The Witcher",[
+[0,"Geralt of Rivia","geralt|geralt z rivii"],[0,"Ciri","cirilla"],
+[1,"Yennefer of Vengerberg","yennefer"],[1,"Triss Merigold","triss"],
+[2,"Vesemir"],[2,"Keira Metz"],[2,"Vernon Roche","roche"],
+[3,"Zoltan Chivay","zoltan"],[3,"Dandelion","jaskier"],[3,"Philippa Eilhart"],
+[4,"Emhyr var Emreis","emhyr"],[4,"Eredin"],
+[5,"Leo Bonhart","bonhart"],[5,"Vilgefortz"]]),
+Q("pop","Name a superhero from Marvel or DC Comics",[
+[0,"Spider-Man","czlowiek pajak"],[0,"Batman"],[0,"Superman"],
+[1,"Iron Man"],[1,"Thor"],[1,"Wonder Woman"],[1,"Hulk"],
+[2,"Wolverine"],[2,"Deadpool"],[2,"Aquaman"],[2,"Loki"],
+[3,"Joker"],[3,"Harley Quinn"],[3,"The Flash","flash"],[3,"Catwoman"],
+[4,"Green Lantern","zielona latarnia"],[4,"Black Panther","czarna pantera"],[4,"Captain America","kapitan ameryka"],[4,"Doctor Strange","doktor strange"],
+[5,"Swamp Thing"],[5,"Plastic Man"]])
 ];
 const ALL_QUESTIONS=QUESTIONS;
 /* --- expanded answer database: many more valid answers per question + Polish names --- */
@@ -809,7 +875,7 @@ const EXTRA_ANSWERS={
 "Name a major river of the world":[
 [0,"Rio Grande"],[0,"Parana","parana river"],[0,"Orinoco"],
 [1,"Missouri"],[1,"Niger","niger river"],[1,"Euphrates","eufrat"],[1,"Tigris","tygrys"],[1,"Amur"],[1,"Indus","indus river"],[1,"Huang He","yellow river|zolta rzeka|huang ho"],[1,"Columbia","columbia river"],[1,"Colorado","colorado river"],
-[2,"Vistula","wisla"],[2,"Oder","odra"],[2,"Elbe","laba"],[2,"Seine","sekwana"],[2,"Loire","loara"],[2,"Rhone","rodan"],[2,"Po","pad"],[2,"Dnieper","dniepr|dnipro"],[2,"Salween","salwin"],[2,"Red River","hong ha|rzeka czerwona"],[2,"Chao Phraya"],[2,"Limpopo"],[2,"Orange River","oranje"],[2,"Yukon","jukon"],[2,"Sao Francisco"],[2,"Negro River","rio negro"],[2,"Madeira"],
+[2,"Vistula","wisla"],[2,"Oder","odra"],[2,"Elbe","laba"],[2,"Seine","sekwana"],[2,"Loire","loara"],[2,"Rhone","rodan"],[2,"Po","pad"],[2,"Dnieper","dniepr|dnipro"],[2,"Salween","salwin"],[2,"Red River","hong ha|rzeka czerwona"],[2,"Chao Phraya"],[2,"Limpopo"],[2,"Orange River","oranje"],[2,"Yukon","jukon"],[2,"Sao Francisco"],[2,"Negro River","rio negro"],[2,"Madeira"],[2,"Rhine","ren|rhein|rin"],
 [3,"Tagus","tag|tejo"],[3,"Douro","duero"],[3,"Sava","sawa"],[3,"Tisza","tisa"],[3,"Bug"],[3,"Narew"],[3,"Warta"],[3,"San"],[3,"Fraser"],[3,"Benue"],[3,"Kavango","okavango"],[3,"Rufiji"],[3,"Shebelle","szebeli"],[3,"Pearl River","zhujiang|perlowa"],[3,"Songhua","sungari"],[3,"Krishna"],[3,"Godavari"],[3,"Narmada"],[3,"Mahanadi"],[3,"Ural","ural river"],[3,"Kolyma"],[3,"Tocantins"],[3,"Ucayali"],[3,"Maranon"],[3,"Essequibo"],[3,"Athabasca"],
 [4,"Pecos"],[4,"Brazos"],[4,"Arkansas"],[4,"Snake River"],[4,"Willamette"],[4,"Ottawa River"],[4,"Saint Lawrence","st lawrence"],[4,"Magdalena"],
 [5,"Anadyr"],[5,"Ussuri"],[5,"Zeya","zeja"],[5,"Viluy","wiluj"],[5,"Biebrza"],[5,"Thelon"],[5,"Back River"]],
@@ -843,7 +909,7 @@ const EXTRA_ANSWERS={
 "Name a Minecraft food":[
 [0,"Carrot","marchew"],[0,"Potato","ziemniak"],
 [1,"Cooked Porkchop","pieczona wieprzowina"],[1,"Cooked Chicken","pieczony kurczak"],[1,"Cooked Mutton","pieczona baranina"],[1,"Baked Potato","pieczony ziemniak"],
-[2,"Cooked Salmon","pieczony losos"],[2,"Cooked Cod","pieczony dorsz"],[2,"Melon Slice","plaster melona"],[2,"Sweet Berries","slodkie jagody"],[2,"Dried Kelp","suszone wodorosty"],
+[2,"Cooked Salmon","pieczony losos"],[2,"Cooked Cod","pieczony dorsz"],[2,"Melon Slice","plaster melona"],[2,"Sweet Berries","slodkie jagody"],[2,"Dried Kelp","suszone wodorosty"],[2,"Golden Apple","zlote jablko|golden apple|manzana dorada|goldapfel|pomme doree"],
 [3,"Honey Bottle","butelka miodu"],[3,"Milk","mleko"],[3,"Beetroot","burak"],
 [4,"Cooked Rabbit","pieczony krolik"],
 [5,"Poisonous Potato","trujacy ziemniak"],[5,"Spider Eye","oko pajaka"]],
@@ -887,11 +953,11 @@ const EXTRA_ANSWERS={
 };
 const EXTRA_ALIASES={
 "Name a major river of the world":{
-"Nile":"nil","Amazon":"amazonka","Mississippi":"missisipi","Danube":"dunaj","Yangtze":"jangcy|jangtze","Ganges":"ganges","Congo":"kongo","Volga":"wolga","Thames":"tamiza","Irrawaddy":"irawadi","Yenisei":"jenisej"},
+"Nile":"nil|nilo","Amazon":"amazonka|amazona","Mississippi":"missisipi|misisipi","Danube":"dunaj|donau|danubio","Yangtze":"jangcy|jangtze|jangtse","Ganges":"ganges|gange","Congo":"kongo","Volga":"wolga","Thames":"tamiza|themse|tamesis|tamise","Irrawaddy":"irawadi","Yenisei":"jenisej|jenissej","Rhine":"ren|rhein|rin","Zambezi":"sambesi|zambeze"},
 "Name a European capital city":{
-"London":"londyn","Paris":"paryz","Rome":"rzym","Madrid":"madryt","Vienna":"wieden","Prague":"praga","Budapest":"budapeszt","Athens":"ateny","Stockholm":"sztokholm","Lisbon":"lizbona","Riga":"ryga","Vilnius":"wilno","Tallinn":"tallin","Ljubljana":"lublana"},
+"London":"londyn","Paris":"paryz","Rome":"rzym","Madrid":"madryt","Vienna":"wieden","Prague":"praga","Budapest":"budapeszt","Athens":"ateny","Stockholm":"sztokholm","Lisbon":"lizbona","Riga":"ryga","Vilnius":"wilno","Tallinn":"tallin","Ljubljana":"lublana","London":"londyn|londres","Paris":"paryz|paris","Rome":"rzym|rom|roma","Vienna":"wieden|wien|viena|vienne","Prague":"praga|prag","Warsaw":"warszawa|warschau|varsovia|varsovie","Athens":"ateny|athen|atenas|athenes","Lisbon":"lizbona|lissabon|lisboa|lisbonne","Stockholm":"sztokholm|estocolmo","Copenhagen":"kopenhaga|kopenhague","Brussels":"bruksela|brussel|bruselas|bruxelles"},
 "Name a country in Africa":{
-"Egypt":"egipt","Kenya":"kenia","Morocco":"maroko","Algeria":"algieria","Ethiopia":"etiopia","Cameroon":"kamerun","Eritrea":"erytrea","Djibouti":"dzibuti","Eswatini":"suazi","Seychelles":"seszele","Ivory Coast":"cote divoire"},
+"Egypt":"egipt","Kenya":"kenia","Morocco":"maroko","Algeria":"algieria","Ethiopia":"etiopia","Cameroon":"kamerun","Eritrea":"erytrea","Djibouti":"dzibuti","Eswatini":"suazi","Seychelles":"seszele","Ivory Coast":"cote divoire","Egypt":"egipt|agypten|egipto|egypte","Ethiopia":"etiopia|athiopien|ethiopie","Morocco":"maroko|marokko|marruecos|maroc","Algeria":"algieria|algerien|argelia|algerie","Libya":"libia|libyen|libye","Tunisia":"tunezja|tunesien|tunez|tunisie","Chad":"czad|tschad|tchad"},
 "Name a country or territory in South America":{
 "Brazil":"brazylia","Argentina":"argentyna","Colombia":"kolumbia","Venezuela":"wenezuela","Ecuador":"ekwador","Bolivia":"boliwia","Paraguay":"paragwaj","Uruguay":"urugwaj","Guyana":"gujana","Suriname":"surinam","French Guiana":"gujana francuska"},
 "Name an Asian capital city":{
@@ -913,7 +979,7 @@ const EXTRA_ALIASES={
 "Name a Disney animated film":{
 "The Lion King":"krol lew","Frozen":"kraina lodu","Snow White and the Seven Dwarfs":"krolewna sniezka","Beauty and the Beast":"piekna i bestia","Aladdin":"aladyn","The Little Mermaid":"mala syrenka","Hercules":"herkules","The Hunchback of Notre Dame":"dzwonnik z notre dame","Treasure Planet":"planeta skarbow","Atlantis: The Lost Empire":"atlantis zaginiony lad","Meet the Robinsons":"rodzinka robinsonow","Bolt":"piorun"},
 "Name a chemical element":{
-"Oxygen":"tlen","Gold":"zloto","Iron":"zelazo","Carbon":"wegiel","Helium":"hel","Sodium":"sod","Calcium":"wapn","Potassium":"potas","Silver":"srebro","Copper":"miedz","Tungsten":"wolfram","Cobalt":"kobalt","Nickel":"nikiel","Zinc":"cynk","Tin":"cyna","Osmium":"osm","Iridium":"iryd","Rhenium":"ren","Hafnium":"hafn","Lutetium":"lutet","Yttrium":"itr"},
+"Oxygen":"tlen","Gold":"zloto","Iron":"zelazo","Carbon":"wegiel","Helium":"hel","Sodium":"sod","Calcium":"wapn","Potassium":"potas","Silver":"srebro","Copper":"miedz","Tungsten":"wolfram","Cobalt":"kobalt","Nickel":"nikiel","Zinc":"cynk","Tin":"cyna","Osmium":"osm","Iridium":"iryd","Rhenium":"ren","Hafnium":"hafn","Lutetium":"lutet","Yttrium":"itr","Hydrogen":"wasserstoff|hidrogeno|hydrogene","Nitrogen":"stickstoff|nitrogeno|azote","Lead":"olow|blei|plomo|plomb","Sulfur":"siarka|schwefel|azufre|soufre","Oxygen":"tlen|sauerstoff|oxigeno|oxygene","Iron":"zelazo|eisen|hierro|fer","Gold":"zloto|oro|or","Silver":"srebro|silber|plata|argent","Carbon":"wegiel|kohlenstoff|carbono|carbone","Calcium":"wapn|calcium|calcio","Potassium":"potas|kalium|potasio|potassium","Sodium":"sod|natrium|sodio|sodium","Copper":"miedz|kupfer|cobre|cuivre","Tin":"cyna|zinn|estano|etain"},
 "Name a work by William Shakespeare":{
 "Romeo and Juliet":"romeo i julia","Macbeth":"makbet","Othello":"otello","King Lear":"krol lear","A Midsummer Night’s Dream":"sen nocy letniej","The Tempest":"burza","Much Ado About Nothing":"wiele halasu o nic","Twelfth Night":"wieczor trzech kroli","As You Like It":"jak wam sie podoba","Antony and Cleopatra":"antoniusz i kleopatra","Coriolanus":"koriolan","Timon of Athens":"tymon atenczyk","Pericles":"perykles","Titus Andronicus":"tytus andronikus","The Two Gentlemen of Verona":"dwóch panow z werony","The Merry Wives of Windsor":"wesole kumoszki z windsoru","Troilus and Cressida":"troilus i kresyda"},
 "Name a major desert of the world":{
@@ -922,6 +988,16 @@ const EXTRA_ALIASES={
 "Piano":"fortepian","Guitar":"gitara","Violin":"skrzypce","Trumpet":"trabka","Drums":"bebny|perkusja","Flute":"flet","Clarinet":"klarnet","Cello":"wiolonczela","Saxophone":"saksofon","Harp":"harfa","Oboe":"oboj","Bassoon":"fagot","French Horn":"waltornia|rog","Viola":"altowka","Banjo":"bandzo","Mandolin":"mandolina","Dulcimer":"cymbaly","Balalaika":"balalajka","Theremin":"teremen","Hurdy-Gurdy":"lira korbowa"},
 "Name a novel by Jane Austen":{
 "Pride and Prejudice":"duma i uprzedzenie","Sense and Sensibility":"rozwazna i romantyczna","Persuasion":"perswazje","Northanger Abbey":"opactwo northanger"},
+"Name a Minecraft food":{
+"Bread":"chleb|brot|pan|pain","Apple":"jablko|apfel|manzana|pomme","Cooked Beef":"pieczony stek","Cookie":"ciastko|keks|galleta|biscuit","Golden Carrot":"zlota marchewka|goldene karotte|zanahoria dorada|carotte doree","Pumpkin Pie":"placek dyniowy|kurbiskuchen|pastel de calabaza|tarte a la citrouille","Cake":"tort|kuchen|pastel|gateau","Mushroom Stew":"gulasz grzybowy|zupa grzybowa|pilzsuppe|guiso de champinones","Chorus Fruit":"owoc choru","Pufferfish":"rozdymka|kugelfisch|pez globo|poisson globe","Rotten Flesh":"zgniłe mięso","Suspicious Stew":"podejrzana zupa","Enchanted Golden Apple":"zaklete zlote jablko|verzauberter goldener apfel|manzana dorada encantada|pomme doree enchantee","Glow Berries":"swiecące jagody","Carrot":"marchew|marchewka|karotte|zanahoria|carotte","Potato":"ziemniak|kartoffel|patata|pomme de terre","Cooked Porkchop":"pieczony kotlet wieprzowy","Cooked Chicken":"pieczony kurczak","Cooked Mutton":"pieczona baranina","Baked Potato":"pieczony ziemniak","Cooked Salmon":"pieczony łosoś","Cooked Cod":"pieczony dorsz","Melon Slice":"plaster melona|melonenscheibe|rodaja de melon|tranche de melon","Sweet Berries":"słodkie jagody","Dried Kelp":"suszone wodorosty","Honey Bottle":"butelka miodu","Milk":"mleko|wiadro mleka","Beetroot":"burak|rote bete|remolacha|betterave","Golden Apple":"zlote jablko","Cooked Rabbit":"pieczony krolik","Poisonous Potato":"trujący ziemniak|giftige kartoffel|patata envenenada|pomme de terre empoisonnee","Spider Eye":"oko pająka|spinnenauge|ojo de arana|oeil d araignee"},
+"Name a Minecraft mob":{
+"Skeleton":"szkielet","Spider":"pająk","Pig":"świnia|schwein|cerdo|cochon","Cow":"krowa|kuh|vaca|vache","Sheep":"owca|schaf|oveja|mouton","Chicken":"kurczak|huhn|pollo|poulet","Wolf":"wilk|wolf|wilk","Axolotl":"aksolotl","Fox":"lis|fuchs|zorro|renard","Bee":"pszczoła|biene|abeja|abeille","Dolphin":"delfin|delphin|delfin|dauphin","Warden":"stroż|strażnik","Sniffer":"węchacz","Breeze":"bryza","Bogged":"bagniak","Slime":"szlam|schleim|slime|slime","Squid":"kałamarnica|tintenfisch|calamar|calmar","Glow Squid":"świecąca kałamarnica","Bat":"nietoperz|fledermaus|murcielago|chauve-souris","Horse":"koń|pferd|caballo|cheval","Cat":"kot|katze|gato|chat","Rabbit":"królik|kaninchen|conejo|lapin","Goat":"koza|ziege|cabra|chevre","Frog":"żaba|frosch|rana|grenouille","Turtle":"żółw|schildkrote|tortuga|tortue","Llama":"lama|lama|llama|lama","Camel":"wielbłąd|kamel|dromedario|chameau","Witch":"wiedźma|hexe|bruja|sorciere","Phantom":"widmo|upiór|phantom|fantome","Guardian":"strażnik","Tadpole":"kijanka|kaulquappe|renacuajo|tetard","Polar Bear":"niedźwiedź polarny|eisbar|oso polar|ours polaire","Wandering Trader":"wędrowny kupiec|wandernder handler|comerciante ambulante|marchand ambulant"},
+"Name a Minecraft biome":{
+"Plains":"równiny|ebenen|llanuras|plaines","Forest":"las|wald|bosque|foret","Desert":"pustynia|wuste|desierto|desert","Ocean":"ocean|ozean|oceano|ocean","Beach":"plaża|strand|playa|plage","Jungle":"dżungla|dschungel|selva|jungle","Savanna":"sawanna| savanne|sabana|savane","Taiga":"tajga|taiga|taiga|taiga","Swamp":"bagno|sumpf|pantano|marais","Snowy Plains":"ośnieżone równiny|schneeebenen|llanuras nevadas|plaines neigeuses","Cherry Grove":"wiśniowy gaj|kirschhain|arboleda de cerezos|bosquet de cerisiers","Mangrove Swamp":"bagno namorzynowe|mangrovensumpf|pantano de manglares|marecage de mangrove","Stony Shore":"kamienisty brzeg|steiniger strand|costa pedregosa|rivage pierreux","Snowy Taiga":"ośnieżona tajga|schneetaiga|taiga nevada|taiga neigeuse","River":"rzeka|fluss|rio|riviere","Mushroom Fields":"pola grzybowe|pilzfelder|llanuras de champinones|champignonniere","Deep Dark":"głęboka ciemność|tiefe dunkelheit|oscuridad profunda|obscurite profonde","Frozen Peaks":"mroźne szczyty|frostige gipfel|picos helados|pics geles","Jagged Peaks":"poszarpane szczyty|schroffe gipfel|picos dentados|pics denteles","Old Growth Pine Taiga":"stara tajga sosnowa|alter kieferntaiga|taiga de pinos primigenia|taiga de vieux pins","Frozen Ocean":"zamrożony ocean|gefrorener ozean|oceano helado|ocean gele","Warm Ocean":"ciepły ocean|warmer ozean|oceano calido|ocean chaud","Deep Frozen Ocean":"głęboki zamrożony ocean|tiefer gefrorener ozean|oceano helado profundo|ocean gele profond","Snowy Beach":"ośnieżona plaża|schneestrand|playa nevada|plage neigeuse","Flower Forest":"las kwiatowy|blumenwald|bosque de flores|foret de fleurs","Birch Forest":"las brzozowy|birkenwald|bosque de abedules|foret de bouleaux","Dark Forest":"ciemny las|dunkler wald|bosque oscuro|foret sombre","Meadow":"łąka|wiese|pradera|prairie","Lush Caves":"bujnie jaskinie|uppige hohlen|cuevas exuberantes|grottes luxuriantes","Dripstone Caves":"jaskinie naciekowe|tropfsteinhöhlen|cuevas de dripstone|grottes a stalactites","Ice Spikes":"lodowe iglice|eissplitter|picos de hielo|pointes de glace","Frozen River":"zamarznięta rzeka|gefrorener fluss|rio helado|riviere gelee","Stony Peaks":"kamienne szczyty|steinige gipfel|picos pedregosos|pics pierreux","Bamboo Jungle":"bambusowa dżungla|bambusdschungel|selva de bambu|jungle de bambou","Sparse Jungle":"przerzedzona dżungla|lichter dschungel|selva escasa|jungle claire","Windswept Savanna":"wietrzna sawanna|windige savanne|sabana ventosa|savane ventee","Windswept Hills":"wietrzne wzgórza|windige hugel|colinas ventosas|collines ventees","Sunflower Plains":"słonecznikowe równiny|sonnenblumenebenen|llanuras de girasoles|plaines de tournesols","Old Growth Birch Forest":"stary las brzozowy|alter birkenwald|bosque de abedules primigenio|foret de bouleaux anciens"},
+"Name a Minecraft structure":{
+"Village":"wioska|dorf|aldea|village","Stronghold":"twierdza|festung|fortaleza|forteresse","Abandoned Mineshaft":"opuszczona kopalnia|verlassene mine|mina abandonada|mine abandonnee","Dungeon":"lochy|loch|mazmorra|donjon","Shipwreck":"wrak statku|schiffswrack|naufragio|epave","Pillager Outpost":"posterunek grabieżców|aussenposten der plunderer|puesto de saqueadores|avant-poste des pillards","Desert Temple":"świątynia pustyni|wustentempel|templo del desierto|temple du desert","Jungle Temple":"świątynia dżungli|dschungeltempel|templo de la selva|temple de la jungle","Ocean Monument":"pomnik oceanu|ozeanmonument|monumento del oceano|monument oceanique","Nether Fortress":"twierdza netheru|netherfestung|fortaleza del nether|forteresse du nether","Woodland Mansion":"dwór leśny|waldherrenhaus|mansion del bosque|manoir forestier","Bastion Remnant":"ruiny bastionu|bastionreste|restos del bastion|vestiges de bastion","End City":"miasto kresu|endstadt|ciudad del end|cite de l end","Buried Treasure":"zakopany skarb|vergrabener schatz|tesoro enterrado|tresor enfoui","Ancient City":"starożytne miasto|uralte stadt|ciudad antigua|cite antique","Witch Hut":"chata wiedźmy|hexenhutte|cabana de la bruja|hutte de sorciere","Ocean Ruins":"ruiny oceaniczne|ozeanruinen|ruinas del oceano|ruines oceaniques","Ruined Portal":"zniszczony portal|zerstortes portal|portal en ruinas|portail en ruines","Trail Ruins":"ruiny szlaku|wegruinen|ruinas del sendero|ruines de sentier","Desert Well":"studnia pustynna|wustenbrunnen|pozo del desierto|puits du desert","Trial Chambers":"komnaty próbne|versuchskammern|camaras de prueba|chambres d essai"},
+"Name a Minecraft ore":{
+"Coal Ore":"ruda węgla|kohleerz|mena de carbon|minerai de charbon","Iron Ore":"ruda żelaza|eisenerz|mena de hierro|minerai de fer","Diamond Ore":"ruda diamentu|diamanterz|mena de diamante|minerai de diamant","Gold Ore":"ruda złota|golderz|mena de oro|minerai d or","Redstone Ore":"ruda redstone|redstoneerz|mena de redstone|minerai de redstone","Copper Ore":"ruda miedzi|kupfererz|mena de cobre|minerai de cuivre","Lapis Lazuli Ore":"ruda lapis lazuli|lapislazulierz|mena de lapislazuli|minerai de lapis-lazuli","Emerald Ore":"ruda szmaragdu|smaragderz|mena de esmeralda|minerai d emeraude","Nether Quartz Ore":"ruda kwarcu netheru|netherquarzerz|mena de cuarzo del nether|minerai de quartz du nether","Nether Gold Ore":"ruda złota netheru|nethergolderz|mena de oro del nether|minerai d or du nether","Ancient Debris":"starożytne szczątki|uralte abfalle|restos ancestrales|debris anciens","Gilded Blackstone":"pozłacany czarny kamień|vergoldeter schwarzstein|piedra negra dorada|pierre noire doree"}
 };
 ALL_QUESTIONS.forEach(function(q){
  var seen={};q.answers.forEach(function(a){seen[normalize(a.name)]=1;});
@@ -935,6 +1011,50 @@ ALL_QUESTIONS.forEach(function(q){
   if(e)e.aliases.push.apply(e.aliases,am[canon].split("|"));
  });
 });
+const PROMPT_PL={
+"Name a Minecraft mob":"Nazwij moba z Minecrafta",
+"Name a Minecraft biome":"Nazwij biom z Minecrafta",
+"Name a Minecraft structure":"Nazwij strukturę z Minecrafta",
+"Name a Minecraft ore":"Nazwij rudę z Minecrafta",
+"Name a Minecraft food":"Nazwij jedzenie z Minecrafta",
+"Name a Minecraft enchantment":"Nazwij zaklęcie z Minecrafta",
+"Name a Minecraft villager profession":"Nazwij zawód wieśniaka z Minecrafta",
+"Name a European capital city":"Nazwij stolicę europejskiego kraju",
+"Name a country in Africa":"Nazwij kraj w Afryce",
+"Name a country or territory in South America":"Nazwij kraj lub terytorium w Ameryce Południowej",
+"Name an Asian capital city":"Nazwij stolicę azjatyckiego kraju",
+"Name a major river of the world":"Nazwij dużą rzekę świata",
+"Name a country in Asia":"Nazwij kraj w Azji",
+"Name a capital city in Africa":"Nazwij stolicę afrykańskiego kraju",
+"Name an Olympic sport":"Nazwij sport olimpijski",
+"Name a men’s tennis Grand Slam singles champion":"Nazwij mistrza wielkoszlemowego tenisa mężczyzn w singlu",
+"Name a Formula 1 World Champion driver":"Nazwij mistrza świata Formuły 1",
+"Name a nation that has reached a FIFA World Cup final":"Nazwij kraj, który dotarł do finału Mistrzostw Świata w piłce nożnej",
+"Name a football club that has won the European Cup / Champions League":"Nazwij klub piłkarski, który wygrał Puchar Europy / Ligę Mistrzów",
+"Name a footballer who has won the Ballon d'Or":"Nazwij piłkarza, który wygrał Złotą Piłkę",
+"Name a chess World Champion":"Nazwij szachowego mistrza świata",
+"Name a film in the Harry Potter series":"Nazwij film z serii Harry Potter",
+"Name a James Bond film (Eon series)":"Nazwij film o Jamesie Bondzie (seria Eon)",
+"Name a Star Wars film":"Nazwij film z Gwiezdnych wojen",
+"Name a Marvel Cinematic Universe film":"Nazwij film z Filmowego Uniwersum Marvela",
+"Name a film directed by Steven Spielberg":"Nazwij film wyreżyserowany przez Stevena Spielberga",
+"Name a Middle-earth film (Lord of the Rings / The Hobbit)":"Nazwij film z Śródziemia (Władca Pierścieni / Hobbit)",
+"Name a Pixar film":"Nazwij film Pixara",
+"Name a Pokémon from the first generation (Kanto)":"Nazwij Pokémona z pierwszej generacji (Kanto)",
+"Name a Beatles album":"Nazwij album Beatlesów",
+"Name a Disney animated film":"Nazwij animowany film Disneya",
+"Name a Nobel Prize in Literature winner":"Nazwij laureata Nagrody Nobla w dziedzinie literatury",
+"Name a Hogwarts professor":"Nazwij profesora z Hogwartu",
+"Name a character from The Witcher":"Nazwij postać z Wiedźmina",
+"Name a superhero from Marvel or DC Comics":"Nazwij superbohatera z Marvela lub DC Comics",
+"Name a chemical element":"Nazwij pierwiastek chemiczny",
+"Name a work by William Shakespeare":"Nazwij dzieło Williama Shakespeare’a",
+"Name a major desert of the world":"Nazwij dużą pustynię świata",
+"Name a musical instrument":"Nazwij instrument muzyczny",
+"Name a novel by Jane Austen":"Nazwij powieść Jane Austen"
+};
+function displayPrompt(q){return LANG==='pl'?(PROMPT_PL[q.prompt]||q.prompt):q.prompt;}
+function displayPromptText(p){return LANG==='pl'?(PROMPT_PL[p]||p):p;}
 const RUN_LENGTH=7,READ_TIME=3000,ANSWER_TIME=25000;
 const $=function(id){return document.getElementById(id);};
 function pad2(n){return String(n).padStart(2,"0");}
@@ -1015,13 +1135,17 @@ function loadSettings(){try{return JSON.parse(localStorage.getItem(SETTINGS_KEY)
 function saveSettings(s){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(s));}catch(e){}}
 let settings=loadSettings();let muted=!!settings.muted;
 /* --- language: auto-detect (navigator) + header switcher, saved in localStorage --- */
-let LANG=(function(){try{var s=localStorage.getItem('minigames:lang-game');if(s==='pl'||s==='en')return s;return ((navigator.language||'en').toLowerCase().indexOf('pl')===0)?'pl':'en';}catch(e){return 'en';}})();
+let LANG=(function(){try{var s=localStorage.getItem('minigames:lang-game');if(s==='pl'||s==='en'||s==='de'||s==='es')return s;var lg=(navigator.language||'en').toLowerCase();return lg.indexOf('pl')===0?'pl':(lg.indexOf('de')===0?'de':(lg.indexOf('es')===0?'es':'en'));}catch(e){return 'en';}})();
 const TIERNAMES_PL=["Ziemia","Bruk","Żelazo","Złoto","Diament","Netherite"];
+const TIERNAMES_DE=["Erde","Bruchstein","Eisen","Gold","Diamant","Netherit"];
+const TIERNAMES_ES=["Tierra","Adoquín","Hierro","Oro","Diamante","Netherita"];
 const FEELS_PL=["Każdy to mówi. Ledwo drapie powierzchnię.","Wciąż oczywiste — mały kroczek w dół.","Solidna, szkolna odpowiedź.","Teraz kopiemy jak trzeba. Naprawdę rzadsze.","Głębokie cięcie. Większość nigdy tu nie schodzi.","Obscura klasy bedrock. Tylko legendy."];
 const PACKNAMES_PL={all:"Worek Mix",minecraft:"Minecraft",geography:"Geografia",sports:"Sport",movies:"Filmy i seriale",pop:"Popkultura"};
-function tierName(i){return LANG==='pl'?TIERNAMES_PL[i]:TIERS[i].name;}
+const PACKNAMES_DE={all:"Gemischt",minecraft:"Minecraft",geography:"Geografie",sports:"Sport",movies:"Filme & Serien",pop:"Popkultur"};
+const PACKNAMES_ES={all:"Mixto",minecraft:"Minecraft",geography:"Geografía",sports:"Deportes",movies:"Películas y series",pop:"Cultura pop"};
+function tierName(i){if(LANG==='pl')return TIERNAMES_PL[i];if(LANG==='de')return TIERNAMES_DE[i];if(LANG==='es')return TIERNAMES_ES[i];return TIERS[i].name;}
 function tierFeel(i){return LANG==='pl'?FEELS_PL[i]:TIERS[i].feel;}
-function packName(id){if(LANG==='pl'&&PACKNAMES_PL[id])return PACKNAMES_PL[id];var p=PACKS[id];return p?p.name:id;}
+function packName(id){if(LANG==='pl'&&PACKNAMES_PL[id])return PACKNAMES_PL[id];if(LANG==='de'&&PACKNAMES_DE[id])return PACKNAMES_DE[id];if(LANG==='es'&&PACKNAMES_ES[id])return PACKNAMES_ES[id];var p=PACKS[id];return p?p.name:id;}
 const I18N={
 en:{docTitle:"CRAFTILLION — Daily Mine Dive",navDive:"⛏ Dive",navModes:"🧱 Modes",navJournal:"📖 Journal",navHow:"? How to play",
 kicker:"DAILY MINE DIVE",subline:"7 questions · 25 seconds each · rarer answers dig deeper",
@@ -1070,7 +1194,7 @@ tiersNote:"Tiers are assigned by the editors of this fan remake based on how fam
 modesH:"Modes",scoringH:"Scoring & depth",
 modeLi1:"<b>Daily Mine Dive</b> — same 7 questions for everyone on a given date, seeded by the date itself.",
 modeLi2:"<b>Unlimited</b> — random questions, replay forever.",
-modeLi3:"<b>Packs</b> — Minecraft, Geography, Sports, Movies & TV and Pop Culture (5 themed + 2 wildcard questions).",
+modeLi3:"<b>Packs</b> — Minecraft, Geography, Sports, Movies & TV and Pop Culture (7 themed questions).",
 modeLi4:"<b>TNT Pass</b> — local hot-seat or online in the cloud (room code) for 2–4 players: pass the TNT with a fresh correct answer or lose a heart.",
 scoreLi1:"Every point = <b>10 metres</b>. Depth is just your score in mining units.",
 scoreLi2:"Zones change as you descend: Surface → Dirt → Stone Depths → Deepslate → Bedrock.",
@@ -1143,7 +1267,7 @@ tiersNote:"Poziomy przydziela redakcja tego fanowskiego remake’a według tego,
 modesH:"Tryby",scoringH:"Punktacja i głębokość",
 modeLi1:"<b>Dzienne Nurkowanie</b> — te same 7 pytań dla wszystkich danego dnia, wyliczone z daty.",
 modeLi2:"<b>Bez limitu</b> — losowe pytania, graj w nieskończoność.",
-modeLi3:"<b>Pakiety</b> — Minecraft, Geografia, Sport, Filmy i seriale oraz Popkultura (5 tematycznych + 2 dzikie pytania).",
+modeLi3:"<b>Pakiety</b> — Minecraft, Geografia, Sport, Filmy i seriale oraz Popkultura (7 pytań tematycznych).",
 modeLi4:"<b>TNT Pass</b> — lokalnie na jednym urządzeniu lub online w chmurze (kod pokoju) dla 2–4 graczy: podaj TNT świeżą poprawną odpowiedzią albo strać serce.",
 scoreLi1:"Każdy punkt = <b>10 metrów</b>. Głębokość to po prostu Twój wynik w jednostkach górniczych.",
 scoreLi2:"Strefy zmieniają się w miarę schodzenia: Powierzchnia → Ziemia → Kamienne głębiny → Deepslate → Skała macierzysta.",
@@ -1168,6 +1292,150 @@ footL1:"Dzienne Nurkowanie",footL2:"Bez limitu",footL3:"Wszystkie tryby i pakiet
 footM1:"Jak grać",footM2:"Najlepsze znaleziska i dziennik",footM3:"Poziomy rzadkości",footB1:"Strona główna",footB2:"Przełącz dźwięk",
 disclaimer:"Fanowska koncepcja inspirowana mechaniką codziennego quizu o rzadszych odpowiedziach. Oryginalna nazwa, logo i maskotka tego remake’a. Niepowiązane z Krillion (krillion.to), Mojang Studios ani Microsoft. „Minecraft” jest znakiem towarowym Mojang Synergies AB; ta strona jest hołdem w stylu remake’a, bez assetów z gry.",
 rank7000:"⬛ LEGENDA NETHERITE — sama skała macierzysta się rumieni.",rank5500:"💎 EKSPERT DEEPSLATE — ciemna głębia się Ciebie boi.",rank3500:"⛏️ GŁĘBOKI NUREK — solidne kopanie, górniku.",rank2000:"🧱 GÓRNIK KAMIENNY — za ziemią, już porządnie pod ziemią.",rank700:"🟫 KOPACZ ZIEMI — znalazłeś schody w dół.",rank1:"🌱 POWIERZCHNIOWY SKIMMER — delikatne draśnięcie wierzchu.",rank0:"🪨 UWIĘZIONY NA POWIERZCHNI — góra wygrywa tę rundę."
+},
+de:{docTitle:"CRAFTILLION — Täglicher Minentauchgang",navDive:"⛏ Tauchen",navModes:"🧱 Modi",navJournal:"📖 Tagebuch",navHow:"? Anleitung",
+kicker:"TÄGLICHER MINENTAUCHGANG",subline:"7 Fragen · je 25 Sekunden · seltene Antworten graben tiefer",
+howSummary:"Wie funktioniert das Signal?",how1:"Jeder Tauchgang hat 7 freundliche Fragen aus vielen Themen.",how2:"Du hast 25 Sekunden für eine richtige Antwort.",how3:"Jede richtige Antwort stammt von einer geprüften Liste.",how4:"Die offensichtlichsten Antworten bleiben nah an der Oberfläche.",how5:"Weniger offensichtliche ziehen deinen Bergmann in die Tiefe.",how6:"Jeder Punkt ist 10 Meter Tiefe wert.",
+tntTitle:'TNT PASS<span class="tnt-spot-tag">Mehrspieler</span>',tntHook:"Gib das TNT weiter, bevor jemand ein Herz verliert.<br>Lokal oder online in der Cloud · 2–4 Spieler · kostenlos, ohne Limit",
+startDaily:"▶ TÄGLICHEN TAUCHGANG STARTEN",dailyStatusOpen:"Dieselben 7 Fragen für alle heute. Kein Konto nötig.",
+dailyStatusDone:"Heute geschafft: {score} Punkte. Spiele als Übung erneut in den Modi — Unbegrenzt ist immer offen.",
+viewToday:"✔ HEUTIGEN TAUCHGANG ANSEHEN — {depth} m",unlimitedBtn:"∞ Unbegrenzt",allModesBtn:"🧱 Alle Modi",bestBtn:"🏆 Beste Funde",
+nextDiveIn:"Nächster Tauchgang in {t}",dailyMeta:"Täglicher Minentauchgang · #{num} · {key}",dailySub:"Sieben Fragen, alle Themen. Finde die richtige Antwort, die heraussticht.",
+quota:"Fan-Remake — für immer kostenlos: kein Konto, keine Werbung, keine Paywall.",
+mascotHint:"Pip, der Bergmann — tippe ihn für Tipps an.",mascotAsk:"Frag den Bergmann",
+mini1h:"TÄGLICHER MINENTAUCHGANG",mini1p:"Der Klassiker. 7 Fragen, heute für alle gleich.",
+mini2h:"MINECRAFT-PAKET",mini2p:"Mobs, Biome, Strukturen, Erze — Heimatgebiet.",
+mini3h:"UNBEGRENZTER TAUCHGANG",mini3p:"Zufällige Fragen, endlos spielen, kein Druck.",
+deepHome:"Scrolle nach unten: Die Oberfläche weicht Erde… Stein… Tiefenschiefer… Grundgestein. Genau dorthin bringen dich gute Punkte.",
+hudDepth:"Tiefe",hudScore:"Punkte · XP",signal:"Signal {a}/{b}",readPhase:"👀 Lies! Tippen kannst du in {s}…",getReady:"bereit machen…",
+answerPhase:"⛏ Tippe eine richtige Antwort",secsLeft:"{s}s übrig",clockRunning:"Die Uhr läuft, Bergmann. Eingabe / GRABEN, wenn du bereit bist.",
+typeFirst:"Tippe zuerst etwas — selbst ein wilder Tipp schlägt die Uhr.",
+miss1:"Nicht auf dieser Fragenliste. Die Uhr läuft weiter — versuch es noch einmal!",miss2:"Dieser Block passt hier nicht, Bergmann. Denk seltener?",miss3:"Kein Treffer… aber falsche Tipps sind kostenlos. Weiter graben!",
+misses:"Fehler{plural} — weiter graben",placeholderRead:"Lies die Frage…",placeholderType:"Tippe eine Antwort…",digIt:"⛏ GRABEN",abandon:"Tauchgang abbrechen",
+hitTitle:"„{name}“ — Treffer!",hitText:"Bringt Pip auf {depth} m. {feel} ",tierWord:"Stufe.",hitFb:"⛏ Treffer! +{pts} Punkte.",
+noMatchBadge:"✕ KEIN TREFFER · +0 Punkte",timeUpTitle:"Zeit um — keine Antwort ausgegraben.",noMatchTitle:"Keine erkannte Antwort gefunden.",
+noMatchText:"0 Punkte für dieses Signal. Die seltensten Antworten unten anzusehen lohnt sich für morgen.",missFb:"✕ 0 Punkte — sieh dir die seltenen Beispiele unten an.",
+rarestLead:"Am seltensten auf dieser Liste: ",nextSignal:"Nächstes Signal ▶",seeDepth:"Meine Tiefe ansehen 🏆",
+dailyLabel:"Täglicher Minentauchgang #{num}",packSuffix:"-Paket",unlimitedLabel:"Unbegrenzter Tauchgang",
+xpOfMax:"{score} Punkte · {pct}% vom Max",xpMax:"Max {max} Punkte = {md} m",missed:"verpasst",copied:"📋 Kopiert! Füge es überall ein und prahle verantwortungsvoll.",copyBlocked:"Kopieren vom Browser blockiert — markiere das Feld oben und kopiere manuell.",
+shareLine:"7 Fragen · seltenere Antworten graben tiefer ⛏",
+modesTitle:"🧱 MODI & PAKETE",modesSub:'Jeder Modus ist dasselbe Spiel: 7 Fragen, je 25 Sekunden, seltenere Antworten graben tiefer. <span id="dailyCardStatus"></span>',
+dailyOpen:"Der heutige Tauchgang #{num} ist offen.",dailyDone:"Der heutige Tauchgang #{num} ist geschafft ({depth} m) — Wiederholungen zählen als Übung.",
+metaDaily:"Täglich #{num}",metaSample:"7 Fragen · max. 700 Punkte bei allem Netherit",playBtn:"▶ SPIELEN",replayBtn:"↻ Erneut spielen (Übung)",playersBtn:"🧨 SPIELER",
+journalTitle:"📖 TAGEBUCH",journalSub:"Deine Tauchgänge bleiben auf diesem Gerät. Kein Konto, keine Cloud — nur du und die Tiefe.",
+statDives:"Tauchgänge",statBestDepth:"Beste Tiefe",statBestScore:"Beste Punktzahl",statNetherites:"Netherit-Funde",
+bestTitle:"💎 TIEFSTE FUNDE IN DER MINE",bestSub:"Netherit-Beispiele, die heute im Fragenpool versteckt sind. Hättest du sie in 25 Sekunden gefunden?",
+yourDives:"📜 DEINE TAUCHGÄNGE",clearJournal:"Tagebuch löschen",confirmClear:"Das ganze Tagebuch auf diesem Gerät löschen?",emptyJournal:"Noch keine Tauchgänge. Der Schacht wartet — starte den heutigen täglichen Tauchgang!",
+viewResult:"Volles Ergebnis ansehen",
+howTitle:"? SO SPIELST DU CRAFTILLION",howSub:"Ein kostenloses Ratespiel in deinem Browser. Tippe Antworten — kein Multiple Choice, nichts zu installieren.",
+rulesH:"Die Regeln in einer Minute",
+rule1:'Ein Tauchgang hat <b style="color:#fff">7 Fragen</b>. Jede fragt nach einem Namen oder Titel aus einer Kategorie — einer Hauptstadt, einem Film, einem Mob…',
+rule2:'Die Frage wird <b style="color:#fff">3 Sekunden</b> gezeigt, bevor du tippen kannst (Lesezeit), dann hast du <b style="color:#fff">25 Sekunden</b>.',
+rule3:'Tippe <b style="color:#fff">eine erkannte Antwort</b>, die zur Frage passt. Falsche Tipps beenden die Frage nicht — die Uhr tut es.',
+rule4:"Je seltener die Antwort, desto mehr Punkte — und desto tiefer gräbt Pip.",
+rule5:'Perfekter Tauchgang: <b style="color:#fff">700 Punkte = 7.000 m</b>, von Gras bis Grundgestein.',
+thTier:"Stufe",thPoints:"Punkte",thDepth:"Gewonnene Tiefe",thFeels:"Gefühl",
+tiersNote:"Die Stufen werden von den Redakteuren dieses Fan-Remakes danach vergeben, wie bekannt eine Antwort erwartet wird — sie sind keine gemessenen Spielerprozente. Ziele weniger offensichtlich, bleibe bei der Frage.",
+modesH:"Modi",scoringH:"Punkte & Tiefe",
+modeLi1:"<b>Täglicher Minentauchgang</b> — dieselben 7 Fragen für alle an einem Datum, aus dem Datum abgeleitet.",
+modeLi2:"<b>Unbegrenzt</b> — zufällige Fragen, für immer wiederholen.",
+modeLi3:"<b>Pakete</b> — Minecraft, Geografie, Sport, Filme & TV und Popkultur (7 Themenfragen).",
+modeLi4:"<b>TNT Pass</b> — lokal an einem Gerät oder online in der Cloud (Raumcode) für 2–4 Spieler: Gib das TNT mit einer frischen richtigen Antwort weiter oder verliere ein Herz.",
+scoreLi1:"Jeder Punkt = <b>10 Meter</b>. Tiefe ist einfach deine Punktzahl in Bergbau-Einheiten.",
+scoreLi2:"Zonen wechseln beim Abstieg: Oberfläche → Erde → Stein-Tiefen → Tiefenschiefer → Grundgestein.",
+scoreLi3:"EN- und PL-Schreibweisen werden akzeptiert (z. B. Warsaw / Warszawa, Nile / Nil), Antworten sind groß-/kleinschreibungs- und akzentunempfindlich, kleine Tippfehler zählen trotzdem.",
+tntTitle2:"🧨 TNT PASS",tntSub:"Nennt abwechselnd eine richtige, ungenutzte Antwort, bevor die Zündschnur endet. Falsch, wiederholt oder zu langsam — verliere ein Herz. Letzter Bergmann steht (oder höchste Punktzahl) gewinnt.",
+miners:"Bergleute",addMiner:"+ Bergmann",removeMiner:"− Bergmann",category:"Kategorie",tntTime:"Zeit pro Zug: 15 Sekunden · 3 Herzen jeder · 7 Fragen",
+lightFuse:"🧨 ZÜNDE DIE ZÜNDSCHNUR",passTnt:"TNT WEITER ▶",tntTypeFirst:"Tippe zuerst eine Antwort — das TNT ist ungeduldig.",
+tntPromptOf:"Frage {a}/{b}",tntTurn:"{name} — GIB DAS TNT WEITER!",tntDup:"♻️ „{name}“ wurde schon benutzt, {who}! Duplikat = Herz verlieren.",
+tntPassed:"💥 Weitergegeben! „{name}“ ({tier}, +{pts} Punkte) geht an den nächsten Bergmann.",
+tntBoomTime:"💣 BOOM — Zeit um, {who}! Das TNT explodiert. Herz verlieren.",tntBoomMiss:"💣 „{what}“ passt nicht, {who}! Herz verlieren.",
+tntSpent:"🧨 DIE ZÜNDSCHNUR IST DURCH",tntWinner:"🏆 {name} gewinnt mit {score} Punkten!",tntWinner2:"🏆 {name} — letzter Bergmann gräbt weiter!",
+tntWinAlive:"{name} ist der letzte stehende Bergmann. Alle anderen sind… knusprig.",tntWinPoints:"Alle Fragen fertig — {name} führt den Schacht bei Punkten an.",
+rematch:"↻ Revanche",backSetup:"Zurück zur Einrichtung",
+onlineH:"🌐 ONLINE — IN DER CLOUD",onlineDesc:"Spiele mit einem Freund übers Internet: Ein Bergmann erstellt einen Raum, der andere tritt mit dem Code bei. Kein Konto nötig.",
+yourName:"Dein Name",createRoom:"🧨 Raum erstellen",joinRoomBtn:"Raum beitreten",roomCodePh:"Raumcode (z. B. K7PX2Q)",joinCodePh:"Code von deinem Freund",copyLink:"📋 Einladungslink kopieren",
+roomCreated:"Raum erstellt! Code: {code} — teile ihn mit deinem Freund und drücke START ONLINE, wenn er da ist.",
+waitingGuest:"Warte, dass dein Freund mit Code {code} beitritt…",startOnline:"▶ ONLINE-SPIEL STARTEN",
+joinedRoom:"Mit Raum {code} verbunden! Warte auf den Start durch den Host…",onlineErr:"Der Online-Dienst (PeerJS) konnte nicht geladen werden. Prüfe dein Internet und versuche es erneut.",
+onlineBadCode:"Gib zuerst einen Raumcode ein.",onlineHostLeft:"Der andere Bergmann hat sich getrennt. Zurück zur Einrichtung in wenigen Sekunden…",
+footPlay:"SPIELEN",footLearn:"MEHR ERFAHREN",footBrand:"CRAFTILLION",
+footL1:"Täglicher Minentauchgang",footL2:"Unbegrenzt",footL3:"Alle Modi & Pakete",footL4:"TNT Pass · Mehrspieler (online)",
+footM1:"Anleitung",footM2:"Beste Funde & Tagebuch",footM3:"Seltenheitsstufen",footB1:"Startseite",footB2:"Ton an/aus",
+disclaimer:"Fan-gemachtes Konzept, inspiriert von der Mechanik täglicher Ratespiele über seltene Antworten. Originalname, Logo und Maskottchen für dieses Remake. Nicht verbunden mit Krillion (krillion.to), Mojang Studios oder Microsoft. „Minecraft“ ist eine Marke von Mojang Synergies AB; diese Seite ist ein Hommage-Remake im Browser, ohne Spiel-Assets.",
+rank7000:"⬛ NETHERIT-LEGENDE — selbst das Grundgestein errötet.",rank5500:"💎 TIEFENSCHIEFER-EXPERTE — die tiefe Dunkelheit fürchtet dich.",rank3500:"⛏️ TIEFENTAUCHER — solides Graben, Bergmann.",rank2000:"🧱 STEIN-BERGWERKER — vorbei an der Erde, richtig unterirdisch.",rank700:"🟫 ERD-GRÄBER — du hast die Treppe nach unten gefunden.",rank1:"🌱 OBERFLÄCHEN-SKIMMER — ein sanfter Kratzer an der Oberfläche.",rank0:"🪨 AN DER OBERFLÄCHE FEST — der Berg gewinnt diese Runde."
+},
+es:{docTitle:"CRAFTILLION — Buceo Diario en la Mina",navDive:"⛏ Bucear",navModes:"🧱 Modos",navJournal:"📖 Diario",navHow:"? Cómo jugar",
+kicker:"BUCEO DIARIO EN LA MINA",subline:"7 preguntas · 25 segundos cada una · las respuestas raras excavan más profundo",
+howSummary:"¿Cómo funciona la señal?",how1:"Cada buceo tiene 7 preguntas amables de muchos temas.",how2:"Tienes 25 segundos para escribir una respuesta correcta.",how3:"Cada respuesta correcta viene de una lista comprobada.",how4:"Las respuestas más obvias se quedan cerca de la superficie.",how5:"Las menos obvias arrastran a tu minero a la profundidad.",how6:"Cada punto vale 10 metros de profundidad.",
+tntTitle:'TNT PASS<span class="tnt-spot-tag">Multijugador</span>',tntHook:"Pasa el TNT antes de que alguien pierda un corazón.<br>Local u online en la nube · 2–4 jugadores · gratis, sin límite",
+startDaily:"▶ EMPEZAR BUCEO DIARIO",dailyStatusOpen:"Las mismas 7 preguntas para todos hoy. Sin cuenta.",
+dailyStatusDone:"Hecho hoy: {score} pts. Vuelve a jugar como práctica desde Modos — ilimitado siempre está abierto.",
+viewToday:"✔ VER EL BUCEO DE HOY — {depth} m",unlimitedBtn:"∞ Ilimitado",allModesBtn:"🧱 Todos los modos",bestBtn:"🏆 Mejores hallazgos",
+nextDiveIn:"Próximo buceo en {t}",dailyMeta:"Buceo Diario en la Mina · #{num} · {key}",dailySub:"Siete preguntas, todos los temas. Encuentra la respuesta correcta que destaca.",
+quota:"Remake de fan — gratis para siempre: sin cuenta, sin anuncios, sin muro de pago.",
+mascotHint:"Pip el minero — tócalo para consejos.",mascotAsk:"Pregunta al minero",
+mini1h:"BUCEO DIARIO EN LA MINA",mini1p:"El clásico. 7 preguntas, las mismas para todos hoy.",
+mini2h:"PAQUETE MINECRAFT",mini2p:"Mobs, biomas, estructuras, menas — terreno propio.",
+mini3h:"BUCEO ILIMITADO",mini3p:"Preguntas al azar, partidas infinitas, cero presión.",
+deepHome:"Desplázate y la superficie da paso a tierra… piedra… pizarra profunda… roca madre. Exactamente allí te llevan las buenas puntuaciones.",
+hudDepth:"Profundidad",hudScore:"Puntos · XP",signal:"Señal {a}/{b}",readPhase:"👀 ¡Lee! Puedes escribir en {s}…",getReady:"prepárate…",
+answerPhase:"⛏ Escribe una respuesta correcta",secsLeft:"quedan {s}s",clockRunning:"El reloj corre, minero. Enter / ¡EXCAVA! cuando estés listo.",
+typeFirst:"Escribe algo primero — incluso una adivinanza loca le gana al reloj.",
+miss1:"No está en la lista de esta pregunta. El reloj sigue — ¡prueba otra!",miss2:"Ese bloque no encaja aquí, minero. ¿Piensa algo más raro?",miss3:"Sin coincidencia… pero los fallos son gratis. ¡Sigue excavando!",
+misses:"fallo{plural} — sigue excavando",placeholderRead:"Lee la pregunta…",placeholderType:"Escribe una respuesta…",digIt:"⛏ ¡EXCAVA!",abandon:"Abandonar buceo",
+hitTitle:"«{name}» — ¡acierto!",hitText:"Lleva a Pip a {depth} m. {feel} ",tierWord:"nivel.",hitFb:"⛏ ¡Acierto! +{pts} pts.",
+noMatchBadge:"✕ SIN COINCIDENCIA · +0 pts",timeUpTitle:"Tiempo agotado — no se excavó ninguna respuesta.",noMatchTitle:"No se encontró ninguna respuesta reconocida.",
+noMatchText:"0 puntos en esta señal. Las respuestas más raras abajo merecen un segundo vistazo para mañana.",missFb:"✕ 0 pts — mira los ejemplos raros abajo.",
+rarestLead:"Los más raros de esta lista: ",nextSignal:"Siguiente señal ▶",seeDepth:"Ver mi profundidad 🏆",
+dailyLabel:"Buceo Diario en la Mina #{num}",packSuffix:" — paquete",unlimitedLabel:"Buceo Ilimitado",
+xpOfMax:"{score} pts · {pct}% del máx",xpMax:"máx {max} pts = {md} m",missed:"fallo",copied:"📋 ¡Copiado! Pégalo donde quieras para presumir con responsabilidad.",copyBlocked:"El navegador bloqueó la copia — selecciona el cuadro arriba y copia manualmente.",
+shareLine:"7 preguntas · las respuestas raras excavan más profundo ⛏",
+modesTitle:"🧱 MODOS Y PAQUETES",modesSub:'Cada modo es el mismo juego: 7 preguntas, 25 segundos cada una, las respuestas raras excavan más profundo. <span id="dailyCardStatus"></span>',
+dailyOpen:"El Buceo Diario #{num} de hoy está abierto.",dailyDone:"El Buceo Diario #{num} de hoy está hecho ({depth} m) — las repeticiones cuentan como práctica.",
+metaDaily:"Diario #{num}",metaSample:"7 preguntas · máx 700 pts si todo es Netherita",playBtn:"▶ JUGAR",replayBtn:"↻ Repetir (práctica)",playersBtn:"🧨 JUGADORES",
+journalTitle:"📖 DIARIO",journalSub:"Tus buceos viven en este dispositivo. Sin cuenta, sin nube — solo tú y la profundidad.",
+statDives:"Buceos",statBestDepth:"Mejor profundidad",statBestScore:"Mejor puntuación",statNetherites:"Hallazgos de Netherita",
+bestTitle:"💎 HALLAZGOS MÁS PROFUNDOS DE LA MINA",bestSub:"Ejemplos de nivel Netherita escondidos hoy en el fondo de preguntas. ¿Los habrías encontrado en 25 segundos?",
+yourDives:"📜 TUS BUCEOS",clearJournal:"Borrar diario",confirmClear:"¿Borrar todo el diario en este dispositivo?",emptyJournal:"Aún no hay buceos. El pozo espera — ¡empieza el Buceo Diario de hoy!",
+viewResult:"Ver resultado completo",
+howTitle:"? CÓMO JUGAR A CRAFTILLION",howSub:"Un juego gratuito de adivinanzas raras en tu navegador. Escribes respuestas — sin opción múltiple, nada que instalar.",
+rulesH:"Las reglas en un minuto",
+rule1:'Un buceo tiene <b style="color:#fff">7 preguntas</b>. Cada una pide un nombre o título de una categoría — una capital, una película, un mob…',
+rule2:'La pregunta se muestra <b style="color:#fff">3 segundos</b> antes de poder escribir (tiempo de lectura), luego tienes <b style="color:#fff">25 segundos</b>.',
+rule3:'Escribe <b style="color:#fff">una respuesta reconocida</b> que encaje con la pregunta. Los fallos no terminan la pregunta — lo hace el reloj.',
+rule4:"Cuanto más rara la respuesta, más puntos — y más profundo excava Pip.",
+rule5:'Buceo perfecto: <b style="color:#fff">700 puntos = 7.000 m</b>, de la hierba a la roca madre.',
+thTier:"Nivel",thPoints:"Puntos",thDepth:"Profundidad ganada",thFeels:"Sensación",
+tiersNote:"Los niveles los asignan los editores de este remake de fan según lo familiar que se espera que sea cada respuesta — no son porcentajes medidos de jugadores. Apunta a menos obvio, mantente en la pregunta.",
+modesH:"Modos",scoringH:"Puntuación y profundidad",
+modeLi1:"<b>Buceo Diario en la Mina</b> — las mismas 7 preguntas para todos en una fecha, derivadas de la fecha.",
+modeLi2:"<b>Ilimitado</b> — preguntas al azar, repetir para siempre.",
+modeLi3:"<b>Paquetes</b> — Minecraft, Geografía, Deportes, Películas y TV y Cultura pop (7 preguntas temáticas).",
+modeLi4:"<b>TNT Pass</b> — local en un dispositivo u online en la nube (código de sala) para 2–4 jugadores: pasa el TNT con una respuesta correcta nueva o pierde un corazón.",
+scoreLi1:"Cada punto = <b>10 metros</b>. La profundidad es simplemente tu puntuación en unidades mineras.",
+scoreLi2:"Las zonas cambian al descender: Superficie → Tierra → Profundidades de Piedra → Pizarra Profunda → Roca Madre.",
+scoreLi3:"Se acepta escritura EN y PL (p. ej. Warsaw / Warszawa, Nile / Nil), las respuestas no distinguen mayúsculas ni acentos, y los pequeños errores tipográficos cuentan.",
+tntTitle2:"🧨 TNT PASS",tntSub:"Por turnos, nombrad una respuesta correcta y no usada antes de que se acabe la mecha. Fallo, repetida o demasiado lento — pierdes un corazón. Gana el último minero en pie (o la mayor puntuación).",
+miners:"Mineros",addMiner:"+ Minero",removeMiner:"− Minero",category:"Categoría",tntTime:"Tiempo por turno: 15 segundos · 3 corazones cada uno · 7 preguntas",
+lightFuse:"🧨 ENCENDER LA MECHA",passTnt:"PASAR TNT ▶",tntTypeFirst:"Escribe una respuesta primero — el TNT no tiene paciencia.",
+tntPromptOf:"Pregunta {a}/{b}",tntTurn:"{name} — ¡PASA EL TNT!",tntDup:"♻️ «{name}» ya se usó en esta pregunta, {who}! Duplicada = pierdes un corazón.",
+tntPassed:"💥 ¡Pasado! «{name}» ({tier}, +{pts} pts) pasa al siguiente minero.",
+tntBoomTime:"💣 ¡BUM! — tiempo agotado, {who}! El TNT explota. Pierdes un corazón.",tntBoomMiss:"💣 «{what}» no encaja, {who}! Pierdes un corazón.",
+tntSpent:"🧨 LA MECHA SE ACABÓ",tntWinner:"🏆 {name} gana con {score} pts!",tntWinner2:"🏆 {name} — el último minero sigue excavando!",
+tntWinAlive:"{name} es el último minero en pie. Todos los demás están… crujientes.",tntWinPoints:"Preguntas terminadas — {name} lidera el pozo por puntos.",
+rematch:"↻ Revancha",backSetup:"Volver a ajustes",
+onlineH:"🌐 ONLINE — EN LA NUBE",onlineDesc:"Juega con un amigo por internet: un minero crea una sala y el otro se une con el código. Sin cuenta.",
+yourName:"Tu nombre",createRoom:"🧨 Crear sala",joinRoomBtn:"Unirse a la sala",roomCodePh:"Código de sala (p. ej. K7PX2Q)",joinCodePh:"Código de tu amigo",copyLink:"📋 Copiar enlace de invitación",
+roomCreated:"¡Sala creada! Código: {code} — compártelo con tu amigo y pulsa EMPEZAR ONLINE cuando se una.",
+waitingGuest:"Esperando a que tu amigo se una con el código {code}…",startOnline:"▶ EMPEZAR PARTIDA ONLINE",
+joinedRoom:"¡Conectado a la sala {code}! Espera a que el anfitrión empiece…",onlineErr:"No se pudo cargar el servicio online (PeerJS). Revisa tu conexión e inténtalo otra vez.",
+onlineBadCode:"Escribe primero un código de sala.",onlineHostLeft:"El otro minero se desconectó. Volviendo a ajustes en unos segundos…",
+footPlay:"JUGAR",footLearn:"MÁS INFORMACIÓN",footBrand:"CRAFTILLION",
+footL1:"Buceo Diario en la Mina",footL2:"Ilimitado",footL3:"Todos los modos y paquetes",footL4:"TNT Pass · multijugador (online)",
+footM1:"Cómo jugar",footM2:"Mejores hallazgos y diario",footM3:"Niveles de rareza",footB1:"Inicio",footB2:"Activar sonido",
+disclaimer:"Concepto hecho por un fan inspirado en la mecánica de cuestionarios diarios de respuestas raras. Nombre, logotipo y mascota originales para este remake. Sin afiliación con Krillion (krillion.to), Mojang Studios ni Microsoft. «Minecraft» es una marca de Mojang Synergies AB; esta página es un remake homenaje en el navegador, sin assets del juego.",
+rank7000:"⬛ LEYENDA DE LA NETHERITA — hasta la roca madre se sonroja.",rank5500:"💎 EXPERTO EN PIZARRA PROFUNDA — la oscuridad profunda te teme.",rank3500:"⛏️ BUZO PROFUNDO — buena minería, minero.",rank2000:"🧱 MINERO DE PIEDRA — más allá de la tierra, propiamente subterráneo.",rank700:"🟫 EXCAVADOR DE TIERRA — encontraste las escaleras hacia abajo.",rank1:"🌱 ROZADOR DE SUPERFICIE — un suave rasguño en la cima.",rank0:"🪨 ATASCADO EN LA SUPERFICIE — la montaña gana esta ronda."
 }};
 function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;}
 function tpl(s,vars){return s.replace(/\{(\w+)\}/g,function(m,k){return vars&&vars[k]!=null?vars[k]:m;});}
@@ -1343,7 +1611,7 @@ function pickQuestions(mode,pack){
  if(pack&&pack!=="all"&&PACKS[pack]){
   const themed=shuffle(ALL_QUESTIONS.filter(function(q){return q.pack===pack;}));
   const rest=shuffle(ALL_QUESTIONS.filter(function(q){return q.pack!==pack;}));
-  return shuffle(themed.slice(0,5).concat(rest.slice(0,2)));
+  return shuffle(themed.slice(0,RUN_LENGTH).concat(rest.slice(0,Math.max(0,RUN_LENGTH-themed.length))));
  }
  return shuffle(ALL_QUESTIONS).slice(0,RUN_LENGTH);
 }
@@ -1382,7 +1650,7 @@ function loadQuestion(){
  const pack=PACKS[q.pack]||PACKS.all;
  const cat=$("qCategory");
  cat.textContent=pack.icon+" "+packName(q.pack);cat.style.background=pack.color;
- $("qPrompt").textContent=q.prompt;
+ $("qPrompt").textContent=displayPrompt(q);
  $("revealPanel").classList.remove("show");
  $("feedback").className="feedback info";$("feedback").textContent="";
  $("attemptsText").textContent="";
@@ -1466,7 +1734,7 @@ function revealAnswer(hit,reason){
  if(hit){tierIdx=hit.tier;pts=TIERS[tierIdx].pts;}
  run.score+=pts;run.depth=run.score*10;
  const yourAnswer=hit?hit.name:(input.value.trim()||"(no answer)");
- run.results[run.idx]={prompt:q.prompt,pack:q.pack,answer:yourAnswer,raw:input.value.trim(),tier:tierIdx,pts:pts};
+ run.results[run.idx]={prompt:displayPrompt(q),pack:q.pack,answer:yourAnswer,raw:input.value.trim(),tier:tierIdx,pts:pts};
  const badge=$("revealTier");
  if(hit){
   badge.textContent=TIERS[tierIdx].icon+" "+tierName(tierIdx).toUpperCase()+" · +"+pts+" pts · +"+(pts*10)+" m";
@@ -1563,25 +1831,25 @@ $("startDailyBtn").addEventListener("click",function(){
 });
 $("mascotBtnHome").addEventListener("click",function(){cycleTip($("bubbleHome"));});
 $("muteBtn").addEventListener("click",toggleMute);
-var langBtnEl=$("langBtn");if(langBtnEl)langBtnEl.addEventListener("click",function(){setLang(LANG==='pl'?'en':'pl');sfx.pop();});
+var langBtnEl=$("langBtn");if(langBtnEl)langBtnEl.addEventListener("click",function(){var order=['en','pl','de','es'];var nxt=order[(order.indexOf(LANG)+1)%order.length];setLang(nxt);sfx.pop();});
 $("footSound").addEventListener("click",toggleMute);
 const MODE_PL={
  daily:{name:"Dzienne Nurkowanie",desc:"Klasyka: dzisiejsze 7 pytań, te same dla wszystkich. Jedna oficjalna gra dziennie."},
  unlim:{name:"Nurkowanie bez limitu",desc:"Losowe pytania z całej puli. Trening bez końca."},
- mc:{name:"Pakiet Minecraft",desc:"Moby, biomy, struktury, rudy i jedzenie. 5 tematycznych + 2 dzikie pytania."},
- geo:{name:"Pakiet Geografia",desc:"Stolice, kraje i wielkie rzeki. 5 tematycznych + 2 dzikie."},
- sport:{name:"Pakiet Sport",desc:"Mistrzowie, kluby i areny olimpijskie. 5 + 2."},
- movie:{name:"Pakiet Filmy i seriale",desc:"Blockbusterowe serie i legendarni reżyserzy. 5 + 2."},
- pop:{name:"Pakiet Popkultura",desc:"Pokémony, Hogwart, nobliści. 5 + 2 dzikie pytania."},
+ mc:{name:"Pakiet Minecraft",desc:"Moby, biomy, struktury, rudy i jedzenie. 7 pytań tematycznych."},
+ geo:{name:"Pakiet Geografia",desc:"Stolice, kraje i wielkie rzeki. 7 pytań tematycznych."},
+ sport:{name:"Pakiet Sport",desc:"Mistrzowie, kluby i areny olimpijskie. 7 pytań tematycznych."},
+ movie:{name:"Pakiet Filmy i seriale",desc:"Blockbusterowe serie i legendarni reżyserzy. 7 pytań tematycznych."},
+ pop:{name:"Pakiet Popkultura",desc:"Pokémony, Hogwart, nobliści. 7 pytań tematycznych."},
  tnt:{name:"TNT Pass",desc:"Multiplayer lokalnie lub online w chmurze: podaj TNT albo strać serce. 2–4 graczy."}};
 const MODE_DEFS=[
  {id:"daily",mode:"daily",pack:"all",icon:"🌍",name:"Daily Mine Dive",desc:"The classic: today’s 7 questions, same for everyone. One sealed run per day counts."},
  {id:"unlim",mode:"unlimited",pack:"all",icon:"♾️",name:"Unlimited Dive",desc:"Random questions from the full pool. Endless practice, no limits."},
- {id:"mc",mode:"pack",pack:"minecraft",icon:"⛏️",name:"Minecraft Pack",desc:"Mobs, biomes, structures, ores and food. 5 themed + 2 wildcard questions."},
- {id:"geo",mode:"pack",pack:"geography",icon:"🌍",name:"Geography Pack",desc:"Capitals, countries and great rivers. 5 themed + 2 wildcards."},
- {id:"sport",mode:"pack",pack:"sports",icon:"⚽",name:"Sports Pack",desc:"Champions, clubs and Olympic fields. 5 themed + 2 wildcards."},
- {id:"movie",mode:"pack",pack:"movies",icon:"🎬",name:"Movies & TV Pack",desc:"Blockbuster franchises and legendary directors. 5 + 2."},
- {id:"pop",mode:"pack",pack:"pop",icon:"✨",name:"Pop Culture Pack",desc:"Pokemon, Hogwarts, Nobel laureates. 5 + 2 wildcards."},
+ {id:"mc",mode:"pack",pack:"minecraft",icon:"⛏️",name:"Minecraft Pack",desc:"Mobs, biomes, structures, ores and food. 7 themed questions."},
+ {id:"geo",mode:"pack",pack:"geography",icon:"🌍",name:"Geography Pack",desc:"Capitals, countries and great rivers. 7 themed questions."},
+ {id:"sport",mode:"pack",pack:"sports",icon:"⚽",name:"Sports Pack",desc:"Champions, clubs and Olympic fields. 7 themed questions."},
+ {id:"movie",mode:"pack",pack:"movies",icon:"🎬",name:"Movies & TV Pack",desc:"Blockbuster franchises and legendary directors. 7 themed questions."},
+ {id:"pop",mode:"pack",pack:"pop",icon:"✨",name:"Pop Culture Pack",desc:"Pokemon, Hogwarts, Nobel laureates. 7 themed questions."},
  {id:"tnt",mode:null,pack:"minecraft",icon:"🧨",name:"TNT Pass",desc:"Local multiplayer hot-seat: pass the TNT or lose a heart. 2–4 players."}];
 function renderModes(){
  const grid=$("modesGrid");grid.innerHTML="";
@@ -1729,7 +1997,7 @@ function nextTntPrompt(){
  const q=tnt.prompts[tnt.promptIdx];
  const pack=PACKS[q.pack]||PACKS.all;
  const chip=$("tntCategory");chip.textContent=pack.icon+" "+packName(q.pack);chip.style.background="#b03a2c";
- $("tntPrompt").textContent=q.prompt;
+ $("tntPrompt").textContent=displayPrompt(q);
  $("tntRoundText").textContent=tpl(t('tntPromptOf'),{a:tnt.promptIdx+1,b:tnt.prompts.length});
  tntNextTurn();
 }
@@ -1935,10 +2203,10 @@ function onlineRenderScores(players,curId){
 }
 function onlineRenderState(role,snap){
  var players,curId,prompt,packId,promptIdx,promptsTotal;
- if(role==='guest'){players=snap.players;curId=snap.currentId;prompt=snap.prompt;packId=snap.pack;promptIdx=snap.promptIdx;promptsTotal=snap.promptsTotal;}
+ if(role==='guest'){players=snap.players;curId=snap.currentId;prompt=displayPromptText(snap.prompt);packId=snap.pack;promptIdx=snap.promptIdx;promptsTotal=snap.promptsTotal;}
  else{
   players=ONLINE.players;curId=snap.currentId;
-  var q=ONLINE.prompts[ONLINE.promptIdx];prompt=q?q.prompt:'';packId=q?q.pack:'all';promptIdx=ONLINE.promptIdx;promptsTotal=ONLINE.prompts.length;
+  var q=ONLINE.prompts[ONLINE.promptIdx];prompt=q?displayPrompt(q):'';packId=q?q.pack:'all';promptIdx=ONLINE.promptIdx;promptsTotal=ONLINE.prompts.length;
  }
  var cur=null;players.forEach(function(p){if(p.id===curId)cur=p;});cur=cur||players[0];
  var pack=PACKS[packId]||PACKS.all;
@@ -2109,7 +2377,7 @@ renderModes();
 renderJournal();
 rebuildPlayerBadges();
 tickCountdowns();
-window.Craftillion={normalize:normalize,findMatch:findMatch,QUESTIONS:ALL_QUESTIONS,TIERS:TIERS,PACKS:PACKS,dailyInfo:dailyInfo,pickQuestions:pickQuestions,zoneForDepth:zoneForDepth,maxForQuestions:maxForQuestions,TEX:TEX,tierTex:tierTex,applyTextures:applyTextures,lang:function(){return LANG;},setLang:setLang,tierName:tierName};
+window.Craftillion={normalize:normalize,findMatch:findMatch,QUESTIONS:ALL_QUESTIONS,TIERS:TIERS,PACKS:PACKS,dailyInfo:dailyInfo,pickQuestions:pickQuestions,zoneForDepth:zoneForDepth,maxForQuestions:maxForQuestions,TEX:TEX,tierTex:tierTex,applyTextures:applyTextures,lang:function(){return LANG;},setLang:setLang,tierName:tierName,displayPrompt:displayPrompt,PROMPT_PL:PROMPT_PL};
 </script>
 </body>
 </html>
