@@ -263,6 +263,7 @@ footer.site-footer{position:relative;z-index:2;background:rgba(3,5,11,.94);borde
     <button class="nav-btn" data-nav="tnt">🧨 TNT Pass</button>
     <button class="nav-btn" data-nav="journal">📖 Journal</button>
     <button class="nav-btn" data-nav="how">? How to play</button>
+    <button class="nav-btn" id="langBtn" aria-label="Language / Język" title="PL / EN">EN</button>
     <button class="nav-btn icon-btn" id="muteBtn" aria-label="Toggle sound" aria-pressed="false" title="Sound on/off">🔊</button>
   </nav>
 </header>
@@ -450,6 +451,23 @@ footer.site-footer{position:relative;z-index:2;background:rgba(3,5,11,.94);borde
       </select>
       <label>Time per turn: 15 seconds · 3 hearts each · 7 prompts</label>
       <button class="mc-btn primary big-start" id="startTntBtn" type="button" style="margin-top:10px">🧨 LIGHT THE FUSE</button>
+      <div style="border-top:3px dashed rgba(255,255,255,.25);margin-top:20px;padding-top:16px">
+        <h3 id="onlineH" style="font-family:'Press Start 2P',monospace;font-size:13px;line-height:1.6;margin-bottom:6px">🌐 ONLINE — IN THE CLOUD</h3>
+        <p id="onlineDesc" style="color:var(--dim);font-size:20px">Play with a friend over the internet: one miner creates a room, the other joins with the code. No account needed.</p>
+        <label for="onlineName">Your name</label>
+        <input type="text" id="onlineName" value="Pip" maxlength="14">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="mc-btn small primary" id="createRoomBtn" type="button">🧨 Create room</button>
+          <button class="mc-btn small primary" id="startOnlineBtn" type="button" hidden>▶ START ONLINE GAME</button>
+          <button class="mc-btn small" id="copyLinkBtn" type="button">📋 Copy invite link</button>
+        </div>
+        <p id="onlineStatus" aria-live="polite" style="font-size:21px;color:#ffe27a;min-height:28px;margin-top:8px"></p>
+        <label for="roomCodeInput">Room code</label>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="roomCodeInput" placeholder="Code from your friend" maxlength="8" style="text-transform:uppercase;flex:1">
+          <button class="mc-btn small" id="joinRoomBtn" type="button">Join room</button>
+        </div>
+      </div>
     </div>
     <div class="tnt-arena" id="tntArena" hidden>
       <div class="panel">
@@ -968,18 +986,18 @@ function findMatch(q,raw){
 }
 function maxForQuestions(qs){return qs.reduce(function(s,q){return s+Math.max.apply(null,q.answers.map(function(a){return TIERS[a.tier].pts;}));},0);}
 function zoneForDepth(d){
- const zones=[[7000,"BEDROCK · THE VOID EDGE"],[5500,"ANCIENT DEBRIS VEIN"],[4500,"REDSTONE VEINS"],[3000,"DEEPSLATE ZONE"],[2000,"CAVES · SOMETHING GLINTS"],[1000,"STONE DEPTHS"],[450,"DIRT LAYER · TORCHLIGHT TAKES OVER"],[0,"SURFACE · OVERWORLD"]];
+ const zones=LANG==='pl'?[[7000,"BEDROCK · KRAWĘDŹ PUSTKI"],[5500,"ŻYŁA ANCIENT DEBRIS"],[4500,"ŻYŁY REDSTONE"],[3000,"STREFA DEEPSLATE"],[2000,"JASKINIE · COŚ BŁYSZCZY"],[1000,"KAMIENNE GŁĘBINY"],[450,"WARSTWA ZIEMI · ŚWIATŁO LAMPY"],[0,"POWIERZCHNIA · OVERWORLD"]]:[[7000,"BEDROCK · THE VOID EDGE"],[5500,"ANCIENT DEBRIS VEIN"],[4500,"REDSTONE VEINS"],[3000,"DEEPSLATE ZONE"],[2000,"CAVES · SOMETHING GLINTS"],[1000,"STONE DEPTHS"],[450,"DIRT LAYER · TORCHLIGHT TAKES OVER"],[0,"SURFACE · OVERWORLD"]];
  for(let i=0;i<zones.length;i++)if(d>=zones[i][0])return zones[i][1];
  return zones[zones.length-1][1];
 }
 function rankTitle(depth){
- if(depth>=7000)return "⬛ NETHERITE LEGEND — bedrock itself blushes.";
- if(depth>=5500)return "💎 DEEPSLATE EXPERT — the deep dark fears you.";
- if(depth>=3500)return "⛏️ DEEP DIVER — solid mining, miner.";
- if(depth>=2000)return "🧱 STONE MINER — past the dirt, properly underground.";
- if(depth>=700)return "🟫 DIRT DIGGER — you found the stairs down.";
- if(depth>0)return "🌱 SURFACE SKIMMER — a gentle scratch at the top.";
- return "🪨 STUCK ON THE SURFACE — the mountain wins this round.";
+ if(depth>=7000)return t('rank7000');
+ if(depth>=5500)return t('rank5500');
+ if(depth>=3500)return t('rank3500');
+ if(depth>=2000)return t('rank2000');
+ if(depth>=700)return t('rank700');
+ if(depth>0)return t('rank1');
+ return t('rank0');
 }
 function dailyInfo(date){
  date=date||new Date();
@@ -996,6 +1014,224 @@ function saveJournal(j){try{localStorage.setItem(JOURNAL_KEY,JSON.stringify(j.sl
 function loadSettings(){try{return JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}");}catch(e){return{};}}
 function saveSettings(s){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(s));}catch(e){}}
 let settings=loadSettings();let muted=!!settings.muted;
+/* --- language: auto-detect (navigator) + header switcher, saved in localStorage --- */
+let LANG=(function(){try{var s=localStorage.getItem('minigames:lang');if(s==='pl'||s==='en')return s;return ((navigator.language||'en').toLowerCase().indexOf('pl')===0)?'pl':'en';}catch(e){return 'en';}})();
+const TIERNAMES_PL=["Ziemia","Bruk","Żelazo","Złoto","Diament","Netherite"];
+const FEELS_PL=["Każdy to mówi. Ledwo drapie powierzchnię.","Wciąż oczywiste — mały kroczek w dół.","Solidna, szkolna odpowiedź.","Teraz kopiemy jak trzeba. Naprawdę rzadsze.","Głębokie cięcie. Większość nigdy tu nie schodzi.","Obscura klasy bedrock. Tylko legendy."];
+const PACKNAMES_PL={all:"Worek Mix",minecraft:"Minecraft",geography:"Geografia",sports:"Sport",movies:"Filmy i seriale",pop:"Popkultura"};
+function tierName(i){return LANG==='pl'?TIERNAMES_PL[i]:TIERS[i].name;}
+function tierFeel(i){return LANG==='pl'?FEELS_PL[i]:TIERS[i].feel;}
+function packName(id){if(LANG==='pl'&&PACKNAMES_PL[id])return PACKNAMES_PL[id];var p=PACKS[id];return p?p.name:id;}
+const I18N={
+en:{docTitle:"CRAFTILLION — Daily Mine Dive",navDive:"⛏ Dive",navModes:"🧱 Modes",navJournal:"📖 Journal",navHow:"? How to play",
+kicker:"DAILY MINE DIVE",subline:"7 questions · 25 seconds each · rarer answers dig deeper",
+howSummary:"How does the signal work?",
+how1:"Every dive is 7 friendly questions from many topics.",how2:"You get 25 seconds to type one correct answer.",how3:"Every correct answer comes from a checked list.",how4:"The most obvious answers stay near the surface.",how5:"Less obvious ones drag your miner into the deep.",how6:"Every point is worth 10 metres of depth.",
+tntTitle:'TNT PASS<span class="tnt-spot-tag">Multiplayer</span>',tntHook:"Pass the TNT before somebody loses a heart.<br>Local hot-seat or online in the cloud · 2–4 players · free, no limit",
+startDaily:"▶ START DAILY DIVE",dailyStatusOpen:"Same 7 questions for everyone today. No account needed.",
+dailyStatusDone:"Done for today: {score} pts. Replay it as practice from Modes — unlimited is always open too.",
+viewToday:"✔ VIEW TODAY’S DIVE — {depth} m",unlimitedBtn:"∞ Unlimited",allModesBtn:"🧱 All modes",bestBtn:"🏆 Best finds",
+nextDiveIn:"Next dive in {t}",dailyMeta:"Daily Mine Dive · #{num} · {key}",dailySub:"Seven questions, every topic. Find the correct answer that stands out.",
+quota:"Fan remake — free forever here: no account, no ads, no paywall.",
+mascotHint:"Pip the miner — tap him for tips.",mascotAsk:"Ask the miner",
+mini1h:"DAILY MINE DIVE",mini1p:"The classic. 7 questions, same for everyone today.",
+mini2h:"MINECRAFT PACK",mini2p:"Mobs, biomes, structures, ores — home turf.",
+mini3h:"UNLIMITED DIVE",mini3p:"Random questions, endless runs, zero pressure.",
+deepHome:"Scroll down and the surface gives way to dirt… stone… deepslate… bedrock. That is exactly where good scores take you.",
+hudDepth:"Depth",hudScore:"Score · XP",signal:"Signal {a}/{b}",readPhase:"👀 Read! You can type in {s}…",getReady:"get ready…",
+answerPhase:"⛏ Type one correct answer",secsLeft:"{s}s left",clockRunning:"Clock’s running, miner. Enter / DIG IT when ready.",
+typeFirst:"Type something first — even a wild guess beats the clock.",
+miss1:"Not on this question’s list. The clock is still running — try another!",miss2:"That block doesn’t fit here, miner. Think rarer?",miss3:"No match… but wrong guesses are free. Keep swinging!",
+misses:"miss{plural} — keep digging",placeholderRead:"Read the question…",placeholderType:"Type an answer…",digIt:"⛏ DIG IT",abandon:"Abandon dive",
+hitTitle:"“{name}” — that’s a hit!",hitText:"Takes Pip to {depth} m. {feel} ",tierWord:"tier.",hitFb:"⛏ Hit! +{pts} pts.",
+noMatchBadge:"✕ NO MATCH · +0 pts",timeUpTitle:"Time’s up — no answer dug up.",noMatchTitle:"No recognised answer found.",
+noMatchText:"0 points this signal. The rarest answers below are worth a second look for tomorrow.",missFb:"✕ 0 pts — see the rare examples below.",
+rarestLead:"Rarest on this list: ",nextSignal:"Next signal ▶",seeDepth:"See my depth 🏆",
+dailyLabel:"Daily Mine Dive #{num}",packSuffix:" Pack",unlimitedLabel:"Unlimited Dive",
+xpOfMax:"{score} pts · {pct}% of max",xpMax:"max {max} pts = {md} m",missed:"missed",copied:"📋 Copied! Paste it anywhere to brag responsibly.",copyBlocked:"Copy blocked by the browser — select the box above and copy manually.",
+shareLine:"7 questions · rarer answers dig deeper ⛏",
+modesTitle:"🧱 MODES & PACKS",modesSub:'Every mode is the same game: 7 questions, 25 seconds each, rarer answers dig deeper. <span id="dailyCardStatus"></span>',
+dailyOpen:"Today’s Daily #{num} is open.",dailyDone:"Today’s Daily #{num} is done ({depth} m) — replays count as practice.",
+metaDaily:"Daily #{num}",metaSample:"7 questions · max 700 pts if all Netherite",playBtn:"▶ PLAY",replayBtn:"↻ Replay (practice)",playersBtn:"🧨 PLAYERS",
+journalTitle:"📖 JOURNAL",journalSub:"Your dives live on this device. No account, no cloud — just you and the deep.",
+statDives:"Dives",statBestDepth:"Best depth",statBestScore:"Best score",statNetherites:"Netherite finds",
+bestTitle:"💎 DEEPEST FINDS IN THE MINE",bestSub:"Netherite-tier examples hiding in the question pool today. Would you have found them in 25 seconds?",
+yourDives:"📜 YOUR DIVES",clearJournal:"Clear journal",confirmClear:"Clear your whole journal on this device?",emptyJournal:"No dives yet. The shaft is waiting — start today’s Daily Mine Dive!",
+viewResult:"View full result",
+howTitle:"? HOW TO PLAY CRAFTILLION",howSub:"A free rare-answer guessing game in your browser. Type answers — no multiple choice, nothing to install.",
+rulesH:"The rules in one minute",
+rule1:'A dive has <b style="color:#fff">7 questions</b>. Each asks for a name or title in a category — a capital, a film, a mob…',
+rule2:'The question shows for <b style="color:#fff">3 seconds</b> before you can type (reading time), then you have <b style="color:#fff">25 seconds</b>.',
+rule3:'Type <b style="color:#fff">one recognised answer</b> that fits the question. Wrong guesses don’t end the question — the clock does.',
+rule4:"The rarer the answer, the more points — and the deeper Pip digs.",
+rule5:'Perfect dive: <b style="color:#fff">700 points = 7,000 m</b>, from grass to bedrock.',
+thTier:"Tier",thPoints:"Points",thDepth:"Depth gained",thFeels:"Feels like",
+tiersNote:"Tiers are assigned by the editors of this fan remake based on how familiar an answer is expected to be — they are not live player percentages. Aim less obvious, stay inside the question.",
+modesH:"Modes",scoringH:"Scoring & depth",
+modeLi1:"<b>Daily Mine Dive</b> — same 7 questions for everyone on a given date, seeded by the date itself.",
+modeLi2:"<b>Unlimited</b> — random questions, replay forever.",
+modeLi3:"<b>Packs</b> — Minecraft, Geography, Sports, Movies & TV and Pop Culture (5 themed + 2 wildcard questions).",
+modeLi4:"<b>TNT Pass</b> — local hot-seat or online in the cloud (room code) for 2–4 players: pass the TNT with a fresh correct answer or lose a heart.",
+scoreLi1:"Every point = <b>10 metres</b>. Depth is just your score in mining units.",
+scoreLi2:"Zones change as you descend: Surface → Dirt → Stone Depths → Deepslate → Bedrock.",
+scoreLi3:"EN and PL spellings are accepted (e.g. Warsaw / Warszawa, Nile / Nil), answers are case- and accent-insensitive, and small typos still count.",
+tntTitle2:"🧨 TNT PASS",tntSub:"Take turns naming a correct, unused answer before the fuse runs out. Wrong, repeated or too slow — lose a heart. Last miner standing (or highest score) wins.",
+miners:"Miners",addMiner:"+ Miner",removeMiner:"− Miner",category:"Category",tntTime:"Time per turn: 15 seconds · 3 hearts each · 7 prompts",
+lightFuse:"🧨 LIGHT THE FUSE",passTnt:"PASS TNT ▶",tntTypeFirst:"Type an answer first — the TNT is not patient.",
+tntPromptOf:"Prompt {a}/{b}",tntTurn:"{name} — PASS THE TNT!",tntDup:"♻️ “{name}” was already used this prompt, {who}! Duplicate = lose a heart.",
+tntPassed:"💥 Passed! “{name}” ({tier}, +{pts} pts) goes to the next miner.",
+tntBoomTime:"💣 BOOM — time’s up, {who}! The TNT explodes. Lose a heart.",tntBoomMiss:"💣 “{what}” doesn’t fit, {who}! Lose a heart.",
+tntSpent:"🧨 THE FUSE IS SPENT",tntWinner:"🏆 {name} wins with {score} pts!",tntWinner2:"🏆 {name} — last miner digging!",
+tntWinAlive:"{name} is the last miner standing. Everyone else is… crispy.",tntWinPoints:"All prompts done — {name} tops the shaft on points.",
+rematch:"↻ Rematch",backSetup:"Back to setup",
+onlineH:"🌐 ONLINE — IN THE CLOUD",onlineDesc:"Play with a friend over the internet: one miner creates a room, the other joins with the code. No account needed.",
+yourName:"Your name",createRoom:"🧨 Create room",joinRoomBtn:"Join room",roomCodePh:"Room code (e.g. K7PX2Q)",joinCodePh:"Code from your friend",copyLink:"📋 Copy invite link",
+roomCreated:"Room created! Code: {code} — share it with your friend, then press START ONLINE when they join.",
+waitingGuest:"Waiting for your friend to join with code {code}…",startOnline:"▶ START ONLINE GAME",
+joinedRoom:"Connected to room {code}! Waiting for the host to start…",onlineErr:"Could not load the online service (PeerJS). Check your internet and try again.",
+onlineBadCode:"Enter a room code first.",onlineHostLeft:"The other miner disconnected. Back to setup in a few seconds…",
+footPlay:"PLAY",footLearn:"LEARN MORE",footBrand:"CRAFTILLION",
+footL1:"Daily Mine Dive",footL2:"Unlimited",footL3:"All modes & packs",footL4:"TNT Pass · multiplayer (online)",
+footM1:"How to play",footM2:"Best finds & journal",footM3:"Rarity tiers",footB1:"Home",footB2:"Toggle sound",
+disclaimer:"Fan-made concept inspired by rare-answer daily quiz mechanics. Original name, logo and mascot for this remake. Not affiliated with Krillion (krillion.to), Mojang Studios or Microsoft. “Minecraft” is a trademark of Mojang Synergies AB; this page is a tribute-style remake made in the browser, with no game assets used.",
+rank7000:"⬛ NETHERITE LEGEND — bedrock itself blushes.",rank5500:"💎 DEEPSLATE EXPERT — the deep dark fears you.",rank3500:"⛏️ DEEP DIVER — solid mining, miner.",rank2000:"🧱 STONE MINER — past the dirt, properly underground.",rank700:"🟫 DIRT DIGGER — you found the stairs down.",rank1:"🌱 SURFACE SKIMMER — a gentle scratch at the top.",rank0:"🪨 STUCK ON THE SURFACE — the mountain wins this round."
+},
+pl:{docTitle:"CRAFTILLION — Dzienne Nurkowanie w Kopalni",navDive:"⛏ Nurkuj",navModes:"🧱 Tryby",navJournal:"📖 Dziennik",navHow:"? Jak grać",
+kicker:"DZIENNE NURKOWANIE W KOPALNI",subline:"7 pytań · 25 sekund każde · rzadsze odpowiedzi kopią głębiej",
+howSummary:"Jak działa sygnał?",
+how1:"Każde nurkowanie to 7 przyjaznych pytań z wielu dziedzin.",how2:"Masz 25 sekund na wpisanie jednej poprawnej odpowiedzi.",how3:"Każda poprawna odpowiedź pochodzi ze sprawdzonej listy.",how4:"Najbardziej oczywiste odpowiedzi zostają blisko powierzchni.",how5:"Mniej oczywiste ciągną Twojego górnika w głębinę.",how6:"Każdy punkt to 10 metrów głębokości.",
+tntTitle:'TNT PASS<span class="tnt-spot-tag">Multiplayer</span>',tntHook:"Podaj dalej TNT, zanim ktoś straci serce.<br>Gra lokalna lub online w chmurze · 2–4 graczy · za darmo, bez limitu",
+startDaily:"▶ ZACZNIJ DZIENNE NURKOWANIE",dailyStatusOpen:"Te same 7 pytań dla wszystkich dziś. Konto niepotrzebne.",
+dailyStatusDone:"Dzisiaj zrobione: {score} pkt. Zagraj ponownie jako trening w Trybach — nieskończone jest zawsze otwarte.",
+viewToday:"✔ ZOBACZ DZISIEJSZE NURKOWANIE — {depth} m",unlimitedBtn:"∞ Bez limitu",allModesBtn:"🧱 Wszystkie tryby",bestBtn:"🏆 Najlepsze znaleziska",
+nextDiveIn:"Następne nurkowanie za {t}",dailyMeta:"Dzienne Nurkowanie · #{num} · {key}",dailySub:"Siedem pytań, wszystkie tematy. Znajdź poprawną odpowiedź, która się wyróżnia.",
+quota:"Fanowski remake — za darmo na zawsze: bez konta, bez reklam, bez paywalla.",
+mascotHint:"Pip górnik — stuknij go po wskazówki.",mascotAsk:"Zapytaj górnika",
+mini1h:"DZIENNE NURKOWANIE",mini1p:"Klasyka. 7 pytań, te same dla wszystkich dziś.",
+mini2h:"PAKIET MINECRAFT",mini2p:"Moby, biomy, struktury, rudy — własny teren.",
+mini3h:"NURKOWANIE BEZ LIMITU",mini3p:"Losowe pytania, nieskończone gry, zero presji.",
+deepHome:"Przewiń w dół, a powierzchnia ustąpi ziemi… kamieniowi… deepslate… skale macierzystej. Właśnie tam dobre wyniki Cię zabierają.",
+hudDepth:"Głębokość",hudScore:"Punkty · XP",signal:"Sygnał {a}/{b}",readPhase:"👀 Czytaj! Pisać możesz za {s}…",getReady:"przygotuj się…",
+answerPhase:"⛏ Wpisz jedną poprawną odpowiedź",secsLeft:"zostało {s}s",clockRunning:"Zegar tyka, górniku. Enter / KOP!, gdy będziesz gotowy.",
+typeFirst:"Najpierw coś wpisz — nawet dziki strzał jest lepszy niż czas.",
+miss1:"Nie ma tego na liście tego pytania. Zegar nadal działa — próbuj dalej!",miss2:"Ten blok tu nie pasuje, górniku. Pomyśl rzadziej?",miss3:"Brak trafienia… ale złe odpowiedzi są za darmo. Kop dalej!",
+misses:"pudło{plural} — kop dalej",placeholderRead:"Przeczytaj pytanie…",placeholderType:"Wpisz odpowiedź…",digIt:"⛏ KOP!",abandon:"Porzuć nurkowanie",
+hitTitle:"„{name}” — trafione!",hitText:"Zabiera Pipa na {depth} m. {feel} ",tierWord:"poziom.",hitFb:"⛏ Trafione! +{pts} pkt.",
+noMatchBadge:"✕ BRAK TRAFIENIA · +0 pkt",timeUpTitle:"Czas minął — nic nie wykopano.",noMatchTitle:"Nie znaleziono rozpoznanej odpowiedzi.",
+noMatchText:"0 punktów za ten sygnał. Najrzadsze odpowiedzi poniżej warto zapamiętać na jutro.",missFb:"✕ 0 pkt — zobacz rzadkie przykłady poniżej.",
+rarestLead:"Najrzadsze na tej liście: ",nextSignal:"Następny sygnał ▶",seeDepth:"Zobacz moją głębokość 🏆",
+dailyLabel:"Dzienne Nurkowanie #{num}",packSuffix:" — pakiet",unlimitedLabel:"Nurkowanie bez limitu",
+xpOfMax:"{score} pkt · {pct}% maks.",xpMax:"maks. {max} pkt = {md} m",missed:"pudło",copied:"📋 Skopiowano! Wklej gdziekolwiek, żeby się pochwalić.",copyBlocked:"Przeglądarka zablokowała kopiowanie — zaznacz ramkę powyżej i skopiuj ręcznie.",
+shareLine:"7 pytań · rzadsze odpowiedzi kopią głębiej ⛏",
+modesTitle:"🧱 TRYBY I PAKIETY",modesSub:'Każdy tryb to ta sama gra: 7 pytań, 25 sekund każde, rzadsze odpowiedzi kopią głębiej. <span id="dailyCardStatus"></span>',
+dailyOpen:"Dzienne Nurkowanie #{num} jest otwarte.",dailyDone:"Dzienne Nurkowanie #{num} zrobione ({depth} m) — powtórki liczą się jako trening.",
+metaDaily:"Dzienne #{num}",metaSample:"7 pytań · maks. 700 pkt przy samych Netherite",playBtn:"▶ GRAJ",replayBtn:"↻ Zagraj ponownie (trening)",playersBtn:"🧨 GRACZE",
+journalTitle:"📖 DZIENNIK",journalSub:"Twoje nurkowania mieszkają na tym urządzeniu. Bez konta, bez chmury — tylko Ty i głębia.",
+statDives:"Nurkowania",statBestDepth:"Największa głębia",statBestScore:"Najlepszy wynik",statNetherites:"Znaleziska Netherite",
+bestTitle:"💎 NAJGŁĘBSZE ZNALEZISKA W KOPALNI",bestSub:"Przykłady poziomu Netherite ukryte dziś w puli pytań. Znalazłbyś je w 25 sekund?",
+yourDives:"📜 TWOJE NURKOWANIA",clearJournal:"Wyczyść dziennik",confirmClear:"Wyczyścić cały dziennik na tym urządzeniu?",emptyJournal:"Brak nurkowań. Szyb czeka — zacznij dzisiejsze Dzienne Nurkowanie!",
+viewResult:"Zobacz pełny wynik",
+howTitle:"? JAK GRAĆ W CRAFTILLION",howSub:"Darmowa gra w zgadywanie rzadszych odpowiedzi w przeglądarce. Wpisujesz odpowiedzi — bez wyboru wielokrotnego, nic do instalowania.",
+rulesH:"Zasady w minutę",
+rule1:'Nurkowanie ma <b style="color:#fff">7 pytań</b>. Każde pyta o nazwę lub tytuł z kategorii — stolicę, film, moba…',
+rule2:'Pytanie pokazuje się przez <b style="color:#fff">3 sekundy</b>, zanim będzie można pisać (czas na czytanie), potem masz <b style="color:#fff">25 sekund</b>.',
+rule3:'Wpisz <b style="color:#fff">jedną rozpoznaną odpowiedź</b> pasującą do pytania. Złe strzały nie kończą pytania — kończy je zegar.',
+rule4:"Im rzadsza odpowiedź, tym więcej punktów — i tym głębiej kopie Pip.",
+rule5:'Idealne nurkowanie: <b style="color:#fff">700 punktów = 7 000 m</b>, od trawy po skałę macierzystą.',
+thTier:"Poziom",thPoints:"Punkty",thDepth:"Zyskana głębokość",thFeels:"Jak to smakuje",
+tiersNote:"Poziomy przydziela redakcja tego fanowskiego remake’a według tego, jak znana ma być dana odpowiedź — nie są to zmierzone procenty graczy. Celuj w mniej oczywiste, trzymaj się pytania.",
+modesH:"Tryby",scoringH:"Punktacja i głębokość",
+modeLi1:"<b>Dzienne Nurkowanie</b> — te same 7 pytań dla wszystkich danego dnia, wyliczone z daty.",
+modeLi2:"<b>Bez limitu</b> — losowe pytania, graj w nieskończoność.",
+modeLi3:"<b>Pakiety</b> — Minecraft, Geografia, Sport, Filmy i seriale oraz Popkultura (5 tematycznych + 2 dzikie pytania).",
+modeLi4:"<b>TNT Pass</b> — lokalnie na jednym urządzeniu lub online w chmurze (kod pokoju) dla 2–4 graczy: podaj TNT świeżą poprawną odpowiedzią albo strać serce.",
+scoreLi1:"Każdy punkt = <b>10 metrów</b>. Głębokość to po prostu Twój wynik w jednostkach górniczych.",
+scoreLi2:"Strefy zmieniają się w miarę schodzenia: Powierzchnia → Ziemia → Kamienne głębiny → Deepslate → Skała macierzysta.",
+scoreLi3:"Akceptujemy zapisy EN i PL (np. Warsaw / Warszawa, Nile / Nil), bez względu na wielkość liter i znaki diakrytyczne, a drobne literówki też się liczą.",
+tntTitle2:"🧨 TNT PASS",tntSub:"Na zmianę podawajcie poprawną, nieużytą odpowiedź, zanim skończy się lont. Błąd, powtórka albo za wolno — tracisz serce. Wygrywa ostatni górnik (albo najwyższy wynik).",
+miners:"Górnicy",addMiner:"+ Górnik",removeMiner:"− Górnik",category:"Kategoria",tntTime:"Czas na turę: 15 sekund · 3 serca każdy · 7 pytań",
+lightFuse:"🧨 ZAPAL LONT",passTnt:"PODAJ TNT ▶",tntTypeFirst:"Najpierw wpisz odpowiedź — TNT nie ma cierpliwości.",
+tntPromptOf:"Pytanie {a}/{b}",tntTurn:"{name} — PODAJ TNT!",tntDup:"♻️ „{name}” było już użyte w tym pytaniu, {who}! Powtórka = tracisz serce.",
+tntPassed:"💥 Podane dalej! „{name}” ({tier}, +{pts} pkt) idzie do następnego górnika.",
+tntBoomTime:"💣 BUM — czas minął, {who}! TNT wybucha. Tracisz serce.",tntBoomMiss:"💣 „{what}” nie pasuje, {who}! Tracisz serce.",
+tntSpent:"🧨 LONT SIĘ SKOŃCZYŁ",tntWinner:"🏆 {name} wygrywa z {score} pkt!",tntWinner2:"🏆 {name} — ostatni górnik kopie dalej!",
+tntWinAlive:"{name} jest ostatnim stojącym górnikiem. Reszta jest… chrupiąca.",tntWinPoints:"Wszystkie pytania zrobione — {name} wygrywa na punkty.",
+rematch:"↻ Rewanż",backSetup:"Wróć do ustawień",
+onlineH:"🌐 ONLINE — W CHMURZE",onlineDesc:"Graj ze znajomym przez internet: jeden górnik tworzy pokój, drugi dołącza kodem. Bez konta.",
+yourName:"Twoje imię",createRoom:"🧨 Utwórz pokój",joinRoomBtn:"Dołącz do pokoju",roomCodePh:"Kod pokoju (np. K7PX2Q)",joinCodePh:"Kod od znajomego",copyLink:"📋 Kopiuj link z zaproszeniem",
+roomCreated:"Pokój utworzony! Kod: {code} — udostępnij go znajomemu, a gdy dołączy, wciśnij START ONLINE.",
+waitingGuest:"Czekam, aż znajomy dołączy z kodem {code}…",startOnline:"▶ START GRY ONLINE",
+joinedRoom:"Połączono z pokojem {code}! Czekaj, aż gospodarz zacznie…",onlineErr:"Nie udało się wczytać usługi online (PeerJS). Sprawdź internet i spróbuj ponownie.",
+onlineBadCode:"Najpierw wpisz kod pokoju.",onlineHostLeft:"Drugi górnik się rozłączył. Wracam do ustawień za chwilę…",
+footPlay:"GRAJ",footLearn:"DOWIEDZ SIĘ WIĘCEJ",footBrand:"CRAFTILLION",
+footL1:"Dzienne Nurkowanie",footL2:"Bez limitu",footL3:"Wszystkie tryby i pakiety",footL4:"TNT Pass · multiplayer (online)",
+footM1:"Jak grać",footM2:"Najlepsze znaleziska i dziennik",footM3:"Poziomy rzadkości",footB1:"Strona główna",footB2:"Przełącz dźwięk",
+disclaimer:"Fanowska koncepcja inspirowana mechaniką codziennego quizu o rzadszych odpowiedziach. Oryginalna nazwa, logo i maskotka tego remake’a. Niepowiązane z Krillion (krillion.to), Mojang Studios ani Microsoft. „Minecraft” jest znakiem towarowym Mojang Synergies AB; ta strona jest hołdem w stylu remake’a, bez assetów z gry.",
+rank7000:"⬛ LEGENDA NETHERITE — sama skała macierzysta się rumieni.",rank5500:"💎 EKSPERT DEEPSLATE — ciemna głębia się Ciebie boi.",rank3500:"⛏️ GŁĘBOKI NUREK — solidne kopanie, górniku.",rank2000:"🧱 GÓRNIK KAMIENNY — za ziemią, już porządnie pod ziemią.",rank700:"🟫 KOPACZ ZIEMI — znalazłeś schody w dół.",rank1:"🌱 POWIERZCHNIOWY SKIMMER — delikatne draśnięcie wierzchu.",rank0:"🪨 UWIĘZIONY NA POWIERZCHNI — góra wygrywa tę rundę."
+}};
+function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;}
+function tpl(s,vars){return s.replace(/\{(\w+)\}/g,function(m,k){return vars&&vars[k]!=null?vars[k]:m;});}
+function applyStaticLang(){
+ function set(sel,txt){document.querySelectorAll(sel).forEach(function(el){el.textContent=txt;});}
+ function setHTML(sel,html){document.querySelectorAll(sel).forEach(function(el){el.innerHTML=html;});}
+ function setIdx(sel,idx,txt){var els=document.querySelectorAll(sel);if(els[idx])els[idx].textContent=txt;}
+ function setHTMLIdx(sel,idx,txt){var els=document.querySelectorAll(sel);if(els[idx])els[idx].innerHTML=txt;}
+ document.documentElement.lang=LANG;document.title=t('docTitle');
+ set('#langBtn',LANG.toUpperCase());
+ set('.nav-btn[data-nav="home"]',t('navDive'));set('.nav-btn[data-nav="modes"]',t('navModes'));set('.nav-btn[data-nav="journal"]',t('navJournal'));set('.nav-btn[data-nav="how"]',t('navHow'));
+ set('.kicker',t('kicker'));set('.subline',t('subline'));
+ set('details.how summary',t('howSummary'));
+ ['how1','how2','how3','how4','how5','how6'].forEach(function(k,i){setIdx('details.how li',i,t(k));});
+ setHTML('.tnt-spot-title',t('tntTitle'));setHTML('.tnt-spot-hook',t('tntHook'));
+ set('#dailyStatus',completedToday()?tpl(t('dailyStatusDone'),{score:fmtNum(completedToday().score)}):t('dailyStatusOpen'));
+ setHTMLIdx('.intro-actions .mc-btn',0,t('unlimitedBtn'));setHTMLIdx('.intro-actions .mc-btn',1,t('allModesBtn'));setHTMLIdx('.intro-actions .mc-btn',2,t('bestBtn'));
+ setHTML('.intro-meta','<span id="dailyMeta"></span><br>'+t('dailySub'));
+ set('.quota-chip',t('quota'));set('.mascot-hint',t('mascotHint'));set('.deep-note-home',t('deepHome'));
+ var mascotBtn=document.getElementById('mascotBtnHome');if(mascotBtn)mascotBtn.setAttribute('aria-label',t('mascotAsk'));
+ var minis=document.querySelectorAll('.mini-card');
+ if(minis[0]){var mh=minis[0].querySelector('h3');if(mh)mh.textContent=t('mini1h');var mp=minis[0].querySelector('p');if(mp)mp.textContent=t('mini1p');}
+ if(minis[1]){var mh2=minis[1].querySelector('h3');if(mh2)mh2.textContent=t('mini2h');var mp2=minis[1].querySelector('p');if(mp2)mp2.textContent=t('mini2p');}
+ if(minis[2]){var mh3=minis[2].querySelector('h3');if(mh3)mh3.textContent=t('mini3h');var mp3=minis[2].querySelector('p');if(mp3)mp3.textContent=t('mini3p');}
+ setIdx('.hud-pod .hud-label',0,t('hudDepth'));setIdx('.hud-pod .hud-label',1,t('hudScore'));
+ set('#submitBtn',t('digIt'));set('#quitBtn',t('abandon'));
+ set('#shareBtn',"📋 "+(LANG==='pl'?"Kopiuj wynik":"Copy result"));
+ set('.result-actions .mc-btn[data-nav="modes"]',t('allModesBtn').replace("🧱 ","🧱 "));
+ set('.result-actions .mc-btn[data-nav="home"]',"⛏ "+(LANG==='pl'?"Strona główna":"Home"));
+ set('#screen-modes .page-title',t('modesTitle'));setHTML('#screen-modes .page-sub',t('modesSub'));
+ set('#screen-journal .page-title',t('journalTitle'));set('#screen-journal .page-sub',t('journalSub'));
+ setIdx('#screen-journal .page-title',1,t('bestTitle'));setIdx('#screen-journal .page-title',2,t('yourDives'));
+ setIdx('#screen-journal .page-sub',1,t('bestSub'));set('#clearJournalBtn',t('clearJournal'));
+ set('#screen-how .page-title',t('howTitle'));set('#screen-how .page-sub',t('howSub'));
+ set('#screen-how .panel h2',t('rulesH'));
+ ['rule1','rule2','rule3','rule4','rule5'].forEach(function(k,i){setHTMLIdx('#screen-how .panel ul li',i,t(k));});
+ setIdx('#screen-how table.tiers th',0,t('thTier'));setIdx('#screen-how table.tiers th',1,t('thPoints'));setIdx('#screen-how table.tiers th',2,t('thDepth'));setIdx('#screen-how table.tiers th',3,t('thFeels'));
+ set('#screen-how .panel p',t('tiersNote'));
+ setIdx('#screen-how .how-cols .panel h2',0,t('modesH'));setIdx('#screen-how .how-cols .panel h2',1,t('scoringH'));
+ ['modeLi1','modeLi2','modeLi3','modeLi4'].forEach(function(k,i){setHTMLIdx('#screen-how .how-cols .panel ul li',i,t(k));});
+ ['scoreLi1','scoreLi2','scoreLi3'].forEach(function(k,i){setHTMLIdx('#screen-how .how-cols .panel ul li',i+4,t(k));});
+ set('#screen-tnt .page-title',t('tntTitle2'));set('#screen-tnt .page-sub',t('tntSub'));
+ setIdx('#tntSetup label',0,t('miners'));setIdx('#tntSetup label',1,t('category'));setIdx('#tntSetup label',2,t('tntTime'));
+ set('#addPlayerBtn',t('addMiner'));set('#removePlayerBtn',t('removeMiner'));set('#startTntBtn',t('lightFuse'));set('#tntSubmit',t('passTnt'));
+ set('#tntAgainBtn',t('rematch'));set('#tntQuitBtn',t('backSetup'));
+ set('#onlineH',t('onlineH'));set('#onlineDesc',t('onlineDesc'));
+ var on=document.getElementById('onlineName');if(on)on.placeholder=t('yourName');
+ var rc=document.getElementById('roomCodeInput');if(rc)rc.placeholder=t('joinCodePh');
+ set('#createRoomBtn',t('createRoom'));set('#joinRoomBtn',t('joinRoomBtn'));set('#copyLinkBtn',t('copyLink'));
+ setIdx('.foot-grid h4',0,t('footPlay'));setIdx('.foot-grid h4',1,t('footLearn'));setIdx('.foot-grid h4',2,t('footBrand'));
+ [t('footL1'),t('footL2'),t('footL3'),t('footL4'),t('footM1'),t('footM2'),t('footM3'),t('footB1'),t('footB2')].forEach(function(txt,i){setIdx('.foot-grid .linklike',i,txt);});
+ set('.disclaimer',t('disclaimer'));
+}
+function updatePackOptions(){
+ var sel=$("tntPackSelect");if(!sel||!sel.options)return;
+ var labels=LANG==='pl'?["⛏️ Minecraft","🌍 Geografia","🎲 Worek Mix","🎬 Filmy i seriale","✨ Popkultura","⚽ Sport"]:["⛏️ Minecraft","🌍 Geography","🎲 Mixed Bag","🎬 Movies & TV","✨ Pop Culture","⚽ Sports"];
+ for(var i=0;i<sel.options.length&&i<labels.length;i++)sel.options[i].textContent=labels[i];
+}
+function setLang(l){
+ LANG=l;try{localStorage.setItem('minigames:lang',l);}catch(e){}
+ applyStaticLang();updatePackOptions();buildTierTable();refreshHome();renderModes();
+ if(currentScreen==='journal')renderJournal();
+ if(run){updateHUD();renderSlots();}
+}
 let audioCtx=null;
 function tone(freq,dur,delay,type){
  if(muted)return;
@@ -1028,10 +1264,19 @@ const TIPS=[
  "bip! The clock starts after you read. Breathe.",
  "bip! Netherite answers hide in plain sight.",
  "bip! Wrong guesses are free. Keep swinging!"];
+const TIPS_PL=[
+ "bip! Oczywiste odpowiedzi = poziom Ziemia. Kop rzadziej!",
+ "bip! Pomyśl o odpowiedzi, której nikt inny nie wpisze.",
+ "bip! Dla ludzi liczy się samo nazwisko.",
+ "bip! Warszawa działa. Polski jest akceptowany!",
+ "bip! 1 punkt = 10 metrów. Głęboko albo na powierzchni.",
+ "bip! Zegar rusza po przeczytaniu. Oddychaj.",
+ "bip! Odpowiedzi Netherite kryją się na widoku.",
+ "bip! Złe strzały są za darmo. Kop dalej!"];
 let tipIdx=0;
-function cycleTip(el){tipIdx=(tipIdx+1)%TIPS.length;if(el)el.textContent=TIPS[tipIdx];$("srLive").textContent=TIPS[tipIdx];sfx.bip();}
+function cycleTip(el){var arr=LANG==='pl'?TIPS_PL:TIPS;tipIdx=(tipIdx+1)%arr.length;if(el)el.textContent=arr[tipIdx];$("srLive").textContent=arr[tipIdx];sfx.bip();}
 let currentScreen="home";
-function stopAllTimers(){if(run&&run.timerId){clearInterval(run.timerId);run.timerId=null;}stopTntTimer();}
+function stopAllTimers(){if(run&&run.timerId){clearInterval(run.timerId);run.timerId=null;}stopTntTimer();if(typeof onlineStopTimers==='function')onlineStopTimers();}
 function showScreenSilent(id){
  currentScreen=id;
  document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("active",s.id==="screen-"+id);});
@@ -1067,27 +1312,28 @@ function completedToday(){
 }
 function refreshHome(){
  const d=dailyInfo();
- $("dailyMeta").textContent="Daily Mine Dive · #"+d.num+" · "+d.key;
+ var metaEl=$("dailyMeta");if(metaEl)metaEl.textContent=tpl(t('dailyMeta'),{num:d.num,key:d.key});
  const done=completedToday();
  const btn=$("startDailyBtn"),status=$("dailyStatus");
  if(done){
-  btn.textContent="✔ VIEW TODAY’S DIVE — "+fmtNum(done.depth)+" m";
-  status.textContent="Done for today: "+done.score+" pts. Replay it as practice from Modes — unlimited is always open too.";
+  btn.textContent=tpl(t('viewToday'),{depth:fmtNum(done.depth)});
+  status.textContent=tpl(t('dailyStatusDone'),{score:fmtNum(done.score)});
  }else{
-  btn.textContent="▶ START DAILY DIVE";
-  status.textContent="Same 7 questions for everyone today. No account needed.";
+  btn.textContent=t('startDaily');
+  status.textContent=t('dailyStatusOpen');
  }
 }
 function tickCountdowns(){
  const now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,0);
  let ms=mid-now;if(ms<0)ms=0;
  const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);
- const t=h>0?"Next dive in "+h+"h "+pad2(m)+"m":(m>0?"Next dive in "+m+"m "+pad2(s)+"s":"Next dive in "+s+"s");
- document.querySelectorAll(".nextCountdown").forEach(function(el){el.textContent=t;});
+ const txt=tpl(t('nextDiveIn'),{t:h>0?h+"h "+pad2(m)+"m":(m>0?m+"m "+pad2(s)+"s":s+"s")});
+ document.querySelectorAll(".nextCountdown").forEach(function(el){el.textContent=txt;});
 }
 setInterval(tickCountdowns,1000);tickCountdowns();
 const SPLASHES=["Dig deeper!","Rare = richer!","100% browser!","Watch out below!","Also try TNT Pass!","Bip!","Netherite or surf!"];
-$("splashText").textContent=SPLASHES[Math.floor(Math.random()*SPLASHES.length)];
+const SPLASHES_PL=["Kop głębiej!","Rzadkie = bogatsze!","100% przeglądarka!","Uważaj pod nogami!","Zagraj też w TNT Pass!","Bip!","Netherite albo powierzchnia!"];
+(function(){var arr=LANG==='pl'?SPLASHES_PL:SPLASHES;var el=$("splashText");if(el)el.textContent=arr[Math.floor(Math.random()*arr.length)];})();
 let run=null,lastResult=null;
 function pickQuestions(mode,pack){
  if(mode==="daily"){
@@ -1122,7 +1368,7 @@ function renderSlots(){
   else d.textContent=String(i+1);
   wrap.appendChild(d);
  });
- $("hudRound").textContent="Signal "+Math.min(run.idx+1,run.questions.length)+"/"+run.questions.length;
+ $("hudRound").textContent=tpl(t('signal'),{a:Math.min(run.idx+1,run.questions.length),b:run.questions.length});
 }
 function updateHUD(){
  $("hudDepth").textContent=fmtNum(run.depth);
@@ -1135,13 +1381,13 @@ function loadQuestion(){
  run.locked=false;run.matched=null;run.attempts=0;run.lastTickSec=-1;
  const pack=PACKS[q.pack]||PACKS.all;
  const cat=$("qCategory");
- cat.textContent=pack.icon+" "+pack.name;cat.style.background=pack.color;
+ cat.textContent=pack.icon+" "+packName(q.pack);cat.style.background=pack.color;
  $("qPrompt").textContent=q.prompt;
  $("revealPanel").classList.remove("show");
  $("feedback").className="feedback info";$("feedback").textContent="";
  $("attemptsText").textContent="";
  const input=$("answerInput");
- input.value="";input.disabled=true;input.placeholder="Read the question…";
+ input.value="";input.disabled=true;input.placeholder=t('placeholderRead');
  $("submitBtn").disabled=true;
  $("bubbleGame").textContent="bip!";
  updateHUD();renderSlots();
@@ -1162,14 +1408,14 @@ function tickTimer(){
  fill.style.width=pct+"%";
  if(run.phase==="read"){
   const secs=Math.ceil(left/1000);
-  $("timerText").textContent="get ready…";
-  $("phaseLabel").textContent="👀 Read! You can type in "+secs+"…";
+  $("timerText").textContent=t('getReady');
+  $("phaseLabel").textContent=tpl(t('readPhase'),{s:secs});
   fill.classList.remove("urgent");
   if(left<=0)beginAnswering();
  }else if(run.phase==="answer"){
   const secs=Math.ceil(left/1000);
-  $("timerText").textContent=secs+"s left";
-  $("phaseLabel").textContent="⛏ Type one correct answer";
+  $("timerText").textContent=tpl(t('secsLeft'),{s:secs});
+  $("phaseLabel").textContent=t('answerPhase');
   fill.classList.toggle("urgent",secs<=5);
   if(secs<=3&&secs>0&&run.lastTickSec!==secs){run.lastTickSec=secs;sfx.tick();}
   if(left<=0)revealAnswer(null,"time");
@@ -1178,10 +1424,10 @@ function tickTimer(){
 function beginAnswering(){
  if(!run||run.phase!=="read")return;
  const input=$("answerInput");
- input.disabled=false;input.placeholder="Type an answer…";
+ input.disabled=false;input.placeholder=t('placeholderType');
  $("submitBtn").disabled=false;
  const fb=$("feedback");fb.className="feedback info";
- fb.textContent="Clock’s running, miner. Enter / DIG IT when ready.";
+ fb.textContent=t('clockRunning');
  startPhase("answer",ANSWER_TIME);
  setTimeout(function(){if(run&&run.phase==="answer"&&!run.locked)input.focus();},30);
 }
@@ -1191,7 +1437,7 @@ function submitCurrent(){
  const raw=input.value.trim();
  if(!raw){
   const fb=$("feedback");fb.className="feedback bad";
-  fb.textContent="Type something first — even a wild guess beats the clock.";
+  fb.textContent=t('typeFirst');
   return;
  }
  const q=run.questions[run.idx];
@@ -1199,9 +1445,9 @@ function submitCurrent(){
  if(hit){run.matched=hit;revealAnswer(hit,"hit");}
  else{
   run.attempts++;
-  $("attemptsText").textContent=run.attempts+" miss"+(run.attempts>1?"es":"")+" — keep digging";
+  $("attemptsText").textContent=run.attempts+" "+tpl(t('misses'),{plural:LANG==='pl'?(run.attempts===1?"":"a"):(run.attempts>1?"es":"")});
   const fb=$("feedback");fb.className="feedback bad";
-  const lines=["Not on this question’s list. The clock is still running — try another!","That block doesn’t fit here, miner. Think rarer?","No match… but wrong guesses are free. Keep swinging!"];
+  const lines=[t('miss1'),t('miss2'),t('miss3')];
   fb.textContent=lines[Math.min(run.attempts-1,lines.length-1)];
   $("bubbleGame").textContent=run.attempts>2?"bip? think rarer…":"bip?";
   input.classList.remove("shake");void input.offsetWidth;input.classList.add("shake");
@@ -1223,28 +1469,28 @@ function revealAnswer(hit,reason){
  run.results[run.idx]={prompt:q.prompt,pack:q.pack,answer:yourAnswer,raw:input.value.trim(),tier:tierIdx,pts:pts};
  const badge=$("revealTier");
  if(hit){
-  badge.textContent=TIERS[tierIdx].icon+" "+TIERS[tierIdx].name.toUpperCase()+" · +"+pts+" pts · +"+(pts*10)+" m";
+  badge.textContent=TIERS[tierIdx].icon+" "+tierName(tierIdx).toUpperCase()+" · +"+pts+" pts · +"+(pts*10)+" m";
   badge.style.background=TIERS[tierIdx].color;badge.style.backgroundImage="url("+tierTex(tierIdx)+")";badge.style.backgroundSize="64px 64px";
-  $("revealTitle").textContent="“"+hit.name+"” — that’s a hit!";
+  $("revealTitle").textContent=tpl(t('hitTitle'),{name:hit.name});
   const rt=$("revealText");rt.innerHTML="";
-  rt.appendChild(document.createTextNode("Takes Pip to "+fmtNum(run.depth)+" m. "+TIERS[tierIdx].feel+" "));
-  const b=document.createElement("b");b.textContent=TIERS[tierIdx].name+" tier.";rt.appendChild(b);
+  rt.appendChild(document.createTextNode(tpl(t('hitText'),{depth:fmtNum(run.depth),feel:tierFeel(tierIdx)})));
+  const b=document.createElement("b");b.textContent=tierName(tierIdx)+" "+t('tierWord');rt.appendChild(b);
   $("bubbleGame").textContent=tierIdx>=4?"bip!! shiny!":(tierIdx>=2?"bip! deep!":"bip. shallow…");
-  const fb=$("feedback");fb.className="feedback good";fb.textContent="⛏ Hit! +"+pts+" pts.";
+  const fb=$("feedback");fb.className="feedback good";fb.textContent=tpl(t('hitFb'),{pts:pts});
   sfx.good();
  }else{
-  badge.textContent="✕ NO MATCH · +0 pts";badge.style.background="#8c2b20";badge.style.backgroundImage="url("+TEX.bedrock+")";badge.style.backgroundSize="64px 64px";
-  $("revealTitle").textContent=reason==="time"?"Time’s up — no answer dug up.":"No recognised answer found.";
-  $("revealText").textContent="0 points this signal. The rarest answers below are worth a second look for tomorrow.";
+  badge.textContent=t('noMatchBadge');badge.style.background="#8c2b20";badge.style.backgroundImage="url("+TEX.bedrock+")";badge.style.backgroundSize="64px 64px";
+  $("revealTitle").textContent=reason==="time"?t('timeUpTitle'):t('noMatchTitle');
+  $("revealText").textContent=t('noMatchText');
   $("bubbleGame").textContent="bip… deeper next time.";
-  const fb=$("feedback");fb.className="feedback bad";fb.textContent="✕ 0 pts — see the rare examples below.";
+  const fb=$("feedback");fb.className="feedback bad";fb.textContent=t('missFb');
   sfx.bad();
  }
  const rarest=q.answers.slice().sort(function(a,b){return b.tier-a.tier||a.name.localeCompare(b.name);}).slice(0,4);
  const ex=$("revealExamples");ex.innerHTML="";
- const lead=document.createElement("b");lead.textContent="Rarest on this list: ";ex.appendChild(lead);
- ex.appendChild(document.createTextNode(rarest.map(function(a){return a.name+" ("+TIERS[a.tier].name+", "+TIERS[a.tier].pts+")";}).join(" · ")));
- $("nextBtn").textContent=run.idx>=run.questions.length-1?"See my depth 🏆":"Next signal ▶";
+ const lead=document.createElement("b");lead.textContent=t('rarestLead');ex.appendChild(lead);
+ ex.appendChild(document.createTextNode(rarest.map(function(a){return a.name+" ("+tierName(a.tier)+", "+TIERS[a.tier].pts+")";}).join(" · ")));
+ $("nextBtn").textContent=run.idx>=run.questions.length-1?t('seeDepth'):t('nextSignal');
  $("revealPanel").classList.add("show");
  updateHUD();renderSlots();
  setTimeout(function(){const nb=$("nextBtn");if(nb)nb.focus();},40);
@@ -1262,9 +1508,9 @@ function finishRun(){
  showResult(result);
 }
 function resultModeLabel(r){
- if(r.mode==="daily"||r.mode==="daily-practice")return"Daily Mine Dive #"+r.dailyNum;
- if(r.pack&&r.pack!=="all"&&PACKS[r.pack])return PACKS[r.pack].name+" Pack";
- return"Unlimited Dive";
+ if(r.mode==="daily"||r.mode==="daily-practice")return tpl(t('dailyLabel'),{num:r.dailyNum});
+ if(r.pack&&r.pack!=="all"&&PACKS[r.pack])return packName(r.pack)+t('packSuffix');
+ return t('unlimitedLabel');
 }
 function showResult(r){
  showScreenSilent("result");
@@ -1272,8 +1518,8 @@ function showResult(r){
  $("resDepth").textContent=fmtNum(r.depth);
  $("resZone").textContent=zoneForDepth(r.depth);
  const pct=r.max?Math.round(r.score/r.max*100):0;
- $("resScore").textContent=fmtNum(r.score)+" pts · "+pct+"% of max";
- $("resMax").textContent="max "+fmtNum(r.max)+" pts = "+fmtNum(r.max*10)+" m";
+ $("resScore").textContent=tpl(t('xpOfMax'),{score:fmtNum(r.score),pct:pct});
+ $("resMax").textContent=tpl(t('xpMax'),{max:fmtNum(r.max),md:fmtNum(r.max*10)});
  $("resTitle").textContent=rankTitle(r.depth);
  const bd=$("resBreakdown");bd.innerHTML="";
  r.results.forEach(function(res,i){
@@ -1287,13 +1533,13 @@ function showResult(r){
   main.appendChild(qp);main.appendChild(ap);
   const pts=document.createElement("div");pts.className="bd-pts";
   pts.textContent=res.tier>=0?"+"+res.pts:"0";
-  const small=document.createElement("small");small.textContent=res.tier>=0?TIERS[res.tier].name+" · "+(res.pts*10)+" m":"missed";
+  const small=document.createElement("small");small.textContent=res.tier>=0?tierName(res.tier)+" · "+(res.pts*10)+" m":t('missed');
   pts.appendChild(small);
   row.appendChild(sw);row.appendChild(main);row.appendChild(pts);
   bd.appendChild(row);
  });
  const squares=r.results.map(function(res){return res.tier>=0?TIERS[res.tier].icon:"❌";}).join("");
- $("shareText").textContent="CRAFTILLION "+resultModeLabel(r)+"\n"+squares+"\n"+fmtNum(r.depth)+" m · "+fmtNum(r.score)+"/"+fmtNum(r.max)+" pts · "+zoneForDepth(r.depth)+"\n7 questions · rarer answers dig deeper ⛏";
+ $("shareText").textContent="CRAFTILLION "+resultModeLabel(r)+"\n"+squares+"\n"+fmtNum(r.depth)+" m · "+fmtNum(r.score)+"/"+fmtNum(r.max)+" pts · "+zoneForDepth(r.depth)+"\n"+t('shareLine');
  $("resFeedback").textContent="";
  $("xpFill").style.width="0%";
  setShaft(r.depth||0);
@@ -1303,8 +1549,8 @@ function showResult(r){
 }
 $("shareBtn").addEventListener("click",function(){
  const txt=$("shareText").textContent;
- const done=function(){const f=$("resFeedback");f.textContent="📋 Copied! Paste it anywhere to brag responsibly.";f.className="feedback good";sfx.pop();};
- const fail=function(){const f=$("resFeedback");f.textContent="Copy blocked by the browser — select the box above and copy manually.";f.className="feedback info";};
+ const done=function(){const f=$("resFeedback");f.textContent=t('copied');f.className="feedback good";sfx.pop();};
+ const fail=function(){const f=$("resFeedback");f.textContent=t('copyBlocked');f.className="feedback info";};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fail();});}
  else fail();
 });
@@ -1317,7 +1563,17 @@ $("startDailyBtn").addEventListener("click",function(){
 });
 $("mascotBtnHome").addEventListener("click",function(){cycleTip($("bubbleHome"));});
 $("muteBtn").addEventListener("click",toggleMute);
+var langBtnEl=$("langBtn");if(langBtnEl)langBtnEl.addEventListener("click",function(){setLang(LANG==='pl'?'en':'pl');sfx.pop();});
 $("footSound").addEventListener("click",toggleMute);
+const MODE_PL={
+ daily:{name:"Dzienne Nurkowanie",desc:"Klasyka: dzisiejsze 7 pytań, te same dla wszystkich. Jedna oficjalna gra dziennie."},
+ unlim:{name:"Nurkowanie bez limitu",desc:"Losowe pytania z całej puli. Trening bez końca."},
+ mc:{name:"Pakiet Minecraft",desc:"Moby, biomy, struktury, rudy i jedzenie. 5 tematycznych + 2 dzikie pytania."},
+ geo:{name:"Pakiet Geografia",desc:"Stolice, kraje i wielkie rzeki. 5 tematycznych + 2 dzikie."},
+ sport:{name:"Pakiet Sport",desc:"Mistrzowie, kluby i areny olimpijskie. 5 + 2."},
+ movie:{name:"Pakiet Filmy i seriale",desc:"Blockbusterowe serie i legendarni reżyserzy. 5 + 2."},
+ pop:{name:"Pakiet Popkultura",desc:"Pokémony, Hogwart, nobliści. 5 + 2 dzikie pytania."},
+ tnt:{name:"TNT Pass",desc:"Multiplayer lokalnie lub online w chmurze: podaj TNT albo strać serce. 2–4 graczy."}};
 const MODE_DEFS=[
  {id:"daily",mode:"daily",pack:"all",icon:"🌍",name:"Daily Mine Dive",desc:"The classic: today’s 7 questions, same for everyone. One sealed run per day counts."},
  {id:"unlim",mode:"unlimited",pack:"all",icon:"♾️",name:"Unlimited Dive",desc:"Random questions from the full pool. Endless practice, no limits."},
@@ -1332,16 +1588,16 @@ function renderModes(){
  MODE_DEFS.forEach(function(d){
   const card=document.createElement("div");card.className="mode-card";
   const ic=document.createElement("div");ic.className="mc";ic.textContent=d.icon;
-  const h=document.createElement("h3");h.textContent=d.name.toUpperCase();
-  const p=document.createElement("p");p.textContent=d.desc;
+  const h=document.createElement("h3");h.textContent=((LANG==='pl'&&MODE_PL[d.id])?MODE_PL[d.id].name:d.name).toUpperCase();
+  const p=document.createElement("p");p.textContent=(LANG==='pl'&&MODE_PL[d.id])?MODE_PL[d.id].desc:d.desc;
   const meta=document.createElement("div");meta.className="meta";
-  meta.textContent=d.id==="daily"?"Daily #"+dailyInfo().num:"7 questions · max 700 pts if all Netherite";
+  meta.textContent=d.id==="daily"?tpl(t('metaDaily'),{num:dailyInfo().num}):t('metaSample');
   const btn=document.createElement("button");btn.className="mc-btn primary small";btn.type="button";btn.style.marginTop="6px";
   if(d.mode){
-   btn.textContent=d.id==="daily"&&completedToday()?"↻ Replay (practice)":"▶ PLAY";
+   btn.textContent=d.id==="daily"&&completedToday()?t('replayBtn'):t('playBtn');
    btn.addEventListener("click",function(){startRun(d.mode,d.pack);});
   }else{
-   btn.textContent="🧨 PLAYERS";btn.addEventListener("click",function(){showScreen("tnt");});
+   btn.textContent=t('playersBtn');btn.addEventListener("click",function(){showScreen("tnt");});
   }
   card.appendChild(ic);card.appendChild(h);card.appendChild(p);card.appendChild(meta);card.appendChild(btn);
   grid.appendChild(card);
@@ -1349,7 +1605,7 @@ function renderModes(){
 }
 function renderModesStatus(){
  const done=completedToday();
- $("dailyCardStatus").textContent=done?"Today’s Daily #"+dailyInfo().num+" is done ("+fmtNum(done.depth)+" m) — replays count as practice.":"Today’s Daily #"+dailyInfo().num+" is open.";
+ $("dailyCardStatus").textContent=done?tpl(t('dailyDone'),{num:dailyInfo().num,depth:fmtNum(done.depth)}):tpl(t('dailyOpen'),{num:dailyInfo().num});
  renderModes();
 }
 function journalDate(ts){
@@ -1375,7 +1631,7 @@ function renderJournal(){
  const bestDepth=j.reduce(function(m,x){return Math.max(m,x.depth||0);},0);
  const bestScore=j.reduce(function(m,x){return Math.max(m,x.score||0);},0);
  const netherites=j.reduce(function(n,x){return n+(x.results||[]).filter(function(r){return r.tier===5;}).length;},0);
- [["Dives",String(j.length)],["Best depth",fmtNum(bestDepth)+" m"],["Best score",fmtNum(bestScore)+" pts"],["Netherite finds",String(netherites)]].forEach(function(pair){
+ [[t('statDives'),String(j.length)],[t('statBestDepth'),fmtNum(bestDepth)+" m"],[t('statBestScore'),fmtNum(bestScore)+" pts"],[t('statNetherites'),String(netherites)]].forEach(function(pair){
   const c=document.createElement("div");c.className="stat-card";
   const vv=document.createElement("div");vv.className="v";vv.textContent=pair[1];
   const ll=document.createElement("div");ll.className="l";ll.textContent=pair[0];
@@ -1385,11 +1641,11 @@ function renderJournal(){
  const list=$("journalList");list.innerHTML="";
  if(!j.length){
   const e=document.createElement("div");e.className="empty-state";
-  e.textContent="No dives yet. The shaft is waiting — start today’s Daily Mine Dive!";
+  e.textContent=t('emptyJournal');
   list.appendChild(e);return;
  }
  j.slice(0,20).forEach(function(entry){
-  const item=document.createElement("div");item.className="journal-item";item.title="View full result";
+  const item=document.createElement("div");item.className="journal-item";item.title=t('viewResult');
   const head=document.createElement("div");head.className="j-head";
   const left=document.createElement("span");
   const b=document.createElement("b");b.textContent=resultModeLabel(entry);
@@ -1397,29 +1653,31 @@ function renderJournal(){
   const right=document.createElement("span");right.textContent=fmtNum(entry.depth)+" m · "+fmtNum(entry.score)+" pts";
   head.appendChild(left);head.appendChild(right);
   const ans=document.createElement("div");ans.className="j-answers";
-  ans.textContent=(entry.results||[]).map(function(r){return r.answer+(r.tier>=0?" ("+TIERS[r.tier].name+")":" (missed)");}).join(" · ");
+  ans.textContent=(entry.results||[]).map(function(r){return r.answer+(r.tier>=0?" ("+tierName(r.tier)+")":" ("+t('missed')+")");}).join(" · ");
   item.appendChild(head);item.appendChild(ans);
   item.addEventListener("click",function(){lastResult=entry;showResult(entry);});
   list.appendChild(item);
  });
 }
 $("clearJournalBtn").addEventListener("click",function(){
- if(confirm("Clear your whole journal on this device?")){saveJournal([]);renderJournal();refreshHome();sfx.pop();}
+ if(confirm(t('confirmClear'))){saveJournal([]);renderJournal();refreshHome();sfx.pop();}
 });
-(function buildTierTable(){
+function buildTierTable(){
  const tb=$("tierTableBody");if(!tb)return;
- TIERS.forEach(function(t){
+ tb.innerHTML="";
+ TIERS.forEach(function(t,i){
   const tr=document.createElement("tr");
   const td1=document.createElement("td");
   const sw=document.createElement("span");sw.className="tier-swatch";sw.style.background=t.color;
-  td1.appendChild(sw);td1.appendChild(document.createTextNode(t.icon+" "+t.name));
+  td1.appendChild(sw);td1.appendChild(document.createTextNode(t.icon+" "+tierName(i)));
   const td2=document.createElement("td");td2.textContent=t.pts+" pts";
   const td3=document.createElement("td");td3.textContent="+"+fmtNum(t.pts*10)+" m";
-  const td4=document.createElement("td");td4.textContent=t.feel;
+  const td4=document.createElement("td");td4.textContent=tierFeel(i);
   tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);tr.appendChild(td4);
   tb.appendChild(tr);
  });
-})();
+}
+buildTierTable();
 let tnt=null;
 function stopTntTimer(){if(tnt&&tnt.timerId){clearInterval(tnt.timerId);tnt.timerId=null;}}
 function playerInputs(){return Array.prototype.slice.call(document.querySelectorAll(".tnt-name"));}
@@ -1470,9 +1728,9 @@ function nextTntPrompt(){
  tnt.used=new Set();
  const q=tnt.prompts[tnt.promptIdx];
  const pack=PACKS[q.pack]||PACKS.all;
- const chip=$("tntCategory");chip.textContent=pack.icon+" "+pack.name;chip.style.background="#b03a2c";
+ const chip=$("tntCategory");chip.textContent=pack.icon+" "+packName(q.pack);chip.style.background="#b03a2c";
  $("tntPrompt").textContent=q.prompt;
- $("tntRoundText").textContent="Prompt "+(tnt.promptIdx+1)+"/"+tnt.prompts.length;
+ $("tntRoundText").textContent=tpl(t('tntPromptOf'),{a:tnt.promptIdx+1,b:tnt.prompts.length});
  tntNextTurn();
 }
 function tntCurrent(){return tnt.queue[0]||null;}
@@ -1480,7 +1738,7 @@ function tntNextTurn(){
  if(!tnt||tnt.over)return;
  if(!tnt.queue.length){tnt.promptIdx++;nextTntPrompt();return;}
  const p=tntCurrent();
- $("tntTurnLabel").textContent=p.name.toUpperCase()+" — PASS THE TNT!";
+ $("tntTurnLabel").textContent=tpl(t('tntTurn'),{name:p.name.toUpperCase()});
  $("tntHearts").textContent="❤️".repeat(Math.max(0,p.hearts))+"🖤".repeat(Math.max(0,3-p.hearts));
  renderTntScores(p);
  const inp=$("tntInput");inp.value="";inp.disabled=false;
@@ -1523,17 +1781,17 @@ function resolveTnt(hit,reason){
   const key=normalize(hit.name);
   if(tnt.used.has(key)){
    fb.className="tnt-feedback bad";
-   fb.textContent="♻️ “"+hit.name+"” was already used this prompt, "+p.name+"! Duplicate = lose a heart.";
+   fb.textContent=tpl(t('tntDup'),{name:hit.name,who:p.name});
    hurtPlayer(p);sfx.bad();
   }else{
    tnt.used.add(key);p.score+=TIERS[hit.tier].pts;ok=true;
    fb.className="tnt-feedback good";
-   fb.textContent="💥 Passed! “"+hit.name+"” ("+TIERS[hit.tier].name+", +"+TIERS[hit.tier].pts+" pts) goes to the next miner.";
+   fb.textContent=tpl(t('tntPassed'),{name:hit.name,tier:tierName(hit.tier),pts:TIERS[hit.tier].pts});
    sfx.good();
   }
  }else{
   fb.className="tnt-feedback bad";
-  fb.textContent=reason==="time"?"💣 BOOM — time’s up, "+p.name+"! The TNT explodes. Lose a heart.":"💣 “"+$("tntInput").value.trim()+"” doesn’t fit, "+p.name+"! Lose a heart.";
+  fb.textContent=reason==="time"?tpl(t('tntBoomTime'),{who:p.name}):tpl(t('tntBoomMiss'),{what:$("tntInput").value.trim(),who:p.name});
   hurtPlayer(p);sfx.bad();
  }
  tnt.queue.shift();
@@ -1556,21 +1814,22 @@ function endTnt(){
  else winner=tnt.players.slice().sort(function(a,b){return b.score-a.score||b.hearts-a.hearts;})[0];
  $("tntInput").disabled=true;$("tntSubmit").disabled=true;
  $("tntTimerText").textContent="—";
- $("tntTurnLabel").textContent="🧨 THE FUSE IS SPENT";
+ $("tntTurnLabel").textContent=t('tntSpent');
  $("tntHearts").textContent="";
- $("tntPrompt").textContent="🏆 "+winner.name+" wins with "+winner.score+" pts!";
- $("tntWinner").textContent="🏆 "+winner.name+" — last miner digging!";
+ $("tntPrompt").textContent=tpl(t('tntWinner'),{name:winner.name,score:winner.score});
+ $("tntWinner").textContent=tpl(t('tntWinner2'),{name:winner.name});
  const fb=$("tntFeedback");fb.className="tnt-feedback good";
- fb.textContent=alive.length===1&&alive[0]===winner?winner.name+" is the last miner standing. Everyone else is… crispy.":"All prompts done — "+winner.name+" tops the shaft on points.";
+ fb.textContent=alive.length===1&&alive[0]===winner?tpl(t('tntWinAlive'),{name:winner.name}):tpl(t('tntWinPoints'),{name:winner.name});
  $("tntResult").hidden=false;
  renderTntScores(null);
  sfx.fanfare();
 }
 $("tntForm").addEventListener("submit",function(e){
  e.preventDefault();
+ if(ONLINE.active){onlineSubmitAnswer();return;}
  if(!tnt||tnt.over)return;
  const raw=$("tntInput").value.trim();
- if(!raw){const fb=$("tntFeedback");fb.className="tnt-feedback bad";fb.textContent="Type an answer first — the TNT is not patient.";return;}
+ if(!raw){const fb=$("tntFeedback");fb.className="tnt-feedback bad";fb.textContent=t('tntTypeFirst');return;}
  const q=tnt.prompts[tnt.promptIdx];
  const hit=findMatch(q,raw);
  resolveTnt(hit,hit?"hit":"miss");
@@ -1578,9 +1837,234 @@ $("tntForm").addEventListener("submit",function(e){
 $("startTntBtn").addEventListener("click",startTnt);
 $("tntAgainBtn").addEventListener("click",function(){const fb=$("tntFeedback");fb.textContent="";startTnt();});
 $("tntQuitBtn").addEventListener("click",function(){
- stopTntTimer();tnt=null;
+ stopTntTimer();tnt=null;onlineReset();
  $("tntArena").hidden=true;$("tntSetup").hidden=false;$("tntResult").hidden=true;
 });
+/* ================= ONLINE TNT PASS (PeerJS cloud broker, room codes) ================= */
+let ONLINE={active:false,role:null,peer:null,conn:null,code:'',myName:'',guestName:'',players:[],prompts:[],promptIdx:0,queue:[],used:new Set(),deadline:0,timerId:null,guestTimerId:null,over:false,lastState:null};
+function onlineStatus(msg){var el=$("onlineStatus");if(el)el.textContent=msg;}
+function onlineStopTimers(){if(ONLINE.timerId){clearInterval(ONLINE.timerId);ONLINE.timerId=null;}if(ONLINE.guestTimerId){clearInterval(ONLINE.guestTimerId);ONLINE.guestTimerId=null;}}
+function onlineReset(){ONLINE.active=false;ONLINE.over=true;onlineStopTimers();try{if(ONLINE.peer)ONLINE.peer.destroy();}catch(e){}ONLINE.peer=null;ONLINE.conn=null;var so=$("startOnlineBtn");if(so)so.hidden=true;}
+function loadPeerJS(cb){
+ if(window.Peer){cb();return;}
+ var s=document.createElement('script');s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+ s.onload=function(){cb();};s.onerror=function(){onlineStatus(t('onlineErr'));};
+ document.head.appendChild(s);
+}
+function randCode(){var abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';var out='';for(var i=0;i<6;i++)out+=abc[Math.floor(Math.random()*abc.length)];return out;}
+function onlineInviteLink(code){return location.origin+location.pathname+'?room='+code;}
+function onlineTimerBar(left){
+ var fill=$("tntTimerFill");if(fill){fill.style.width=(left/15000*100)+"%";fill.classList.toggle("urgent",left<=5000);}
+ var tt=$("tntTimerText");if(tt)tt.textContent=Math.ceil(left/1000)+"s";
+}
+function createOnlineRoom(){
+ ONLINE.myName=($("onlineName").value.trim()||'Pip');
+ loadPeerJS(function(){
+  ONLINE.code=randCode();
+  try{ONLINE.peer=new Peer('craftillion-minigames-'+ONLINE.code);}catch(e){onlineStatus(t('onlineErr'));return;}
+  ONLINE.peer.on('open',function(){
+   onlineStatus(tpl(t('roomCreated'),{code:ONLINE.code}));
+   var so=$("startOnlineBtn");if(so){so.hidden=false;so.textContent=t('startOnline');}
+   var rc=$("roomCodeInput");if(rc)rc.value=ONLINE.code;
+   sfx.bip();
+  });
+  ONLINE.peer.on('connection',function(conn){
+   ONLINE.conn=conn;
+   conn.on('open',function(){onlineStatus(tpl(t('waitingGuest'),{code:ONLINE.code}));});
+   conn.on('data',function(data){onlineHostOnData(conn,data);});
+   conn.on('close',function(){onlineStatus(t('onlineHostLeft'));});
+  });
+  ONLINE.peer.on('error',function(err){if(err&&err.type==='unavailable-id')onlineStatus(t('onlineErr'));});
+ });
+}
+function joinOnlineRoom(){
+ var code=($("roomCodeInput").value.trim().toUpperCase());
+ if(!code){onlineStatus(t('onlineBadCode'));return;}
+ ONLINE.myName=($("onlineName").value.trim()||'Guest');ONLINE.code=code;
+ loadPeerJS(function(){
+  try{ONLINE.peer=new Peer();}catch(e){onlineStatus(t('onlineErr'));return;}
+  ONLINE.peer.on('open',function(){
+   var conn=ONLINE.peer.connect('craftillion-minigames-'+code,{reliable:true});
+   ONLINE.conn=conn;
+   conn.on('open',function(){conn.send({type:'hello',name:ONLINE.myName});onlineStatus(tpl(t('joinedRoom'),{code:code}));});
+   conn.on('data',function(data){onlineGuestOnData(data);});
+   conn.on('close',function(){onlineStatus(t('onlineHostLeft'));});
+  });
+  ONLINE.peer.on('error',function(err){if(err&&err.type==='peer-unavailable')onlineStatus(t('onlineBadCode'));});
+ });
+}
+function onlineHostOnData(conn,data){
+ if(!data)return;
+ if(data.type==='hello'){ONLINE.guestName=String(data.name||'Guest').slice(0,14);onlineStatus(tpl(t('waitingGuest'),{code:ONLINE.code})+" "+ONLINE.guestName);}
+ if(data.type==='answer'&&ONLINE.active&&ONLINE.role==='host'){
+  var cur=ONLINE.queue[0];if(!cur||cur.id!=='guest')return;
+  var q=ONLINE.prompts[ONLINE.promptIdx];var hit=findMatch(q,String(data.text||''));
+  onlineResolve(hit,hit?'hit':'miss',String(data.text||''));
+ }
+}
+function onlineGuestOnData(data){
+ if(!data)return;
+ if(data.type==='state'){
+  ONLINE.lastState=data;ONLINE.active=true;
+  $("tntSetup").hidden=true;$("tntArena").hidden=false;$("tntResult").hidden=true;
+  onlineRenderState('guest',data);
+ }
+ if(data.type==='end'){ONLINE.over=true;onlineStopTimers();onlineRenderEnd(data.winnerName,data.winnerScore,data.aliveWinner,data.players);}
+}
+function onlineSnapshot(fb,startTimer,overrideId){
+ var q=ONLINE.prompts[ONLINE.promptIdx];
+ var cur=overrideId?ONLINE.players.filter(function(p){return p.id===overrideId;})[0]:(ONLINE.queue[0]||null);
+ return {type:'state',prompt:q?q.prompt:'',pack:q?q.pack:'all',promptIdx:ONLINE.promptIdx,promptsTotal:ONLINE.prompts.length,
+  currentId:cur?cur.id:null,timerRunning:!!startTimer,deadline:ONLINE.deadline,feedback:fb||null,
+  players:ONLINE.players.map(function(p){return{id:p.id,name:p.name,score:p.score,hearts:p.hearts,alive:p.alive};})};
+}
+function onlineBroadcastState(fb,startTimer,overrideId){
+ var snap=onlineSnapshot(fb,startTimer,overrideId);
+ if(ONLINE.conn&&ONLINE.conn.open)ONLINE.conn.send(snap);
+ onlineRenderState('host',snap);
+ if(startTimer&&ONLINE.role==='host')onlineHostTimerStart();
+}
+function onlineRenderScores(players,curId){
+ var wrap=$("tntScores");wrap.innerHTML="";
+ (players||[]).forEach(function(p){
+  var d=document.createElement("span");
+  d.className="tnt-score"+(p.id===curId?" cur":"")+(p.alive?"":" out");
+  d.textContent=p.name+" · "+p.score+" pts · "+"❤️".repeat(Math.max(0,p.hearts));
+  wrap.appendChild(d);
+ });
+}
+function onlineRenderState(role,snap){
+ var players,curId,prompt,packId,promptIdx,promptsTotal;
+ if(role==='guest'){players=snap.players;curId=snap.currentId;prompt=snap.prompt;packId=snap.pack;promptIdx=snap.promptIdx;promptsTotal=snap.promptsTotal;}
+ else{
+  players=ONLINE.players;curId=snap.currentId;
+  var q=ONLINE.prompts[ONLINE.promptIdx];prompt=q?q.prompt:'';packId=q?q.pack:'all';promptIdx=ONLINE.promptIdx;promptsTotal=ONLINE.prompts.length;
+ }
+ var cur=null;players.forEach(function(p){if(p.id===curId)cur=p;});cur=cur||players[0];
+ var pack=PACKS[packId]||PACKS.all;
+ var chip=$("tntCategory");chip.textContent=pack.icon+" "+packName(packId);chip.style.background="#b03a2c";
+ $("tntPrompt").textContent=prompt;
+ $("tntTurnLabel").textContent=cur?tpl(t('tntTurn'),{name:cur.name.toUpperCase()}):'';
+ $("tntHearts").textContent=cur?("❤️".repeat(Math.max(0,cur.hearts))+"🖤".repeat(Math.max(0,3-cur.hearts))):'';
+ $("tntRoundText").textContent=tpl(t('tntPromptOf'),{a:promptIdx+1,b:promptsTotal});
+ onlineRenderScores(players,curId);
+ var mine=curId===role;
+ var inp=$("tntInput");inp.disabled=!mine;if(mine){inp.value='';setTimeout(function(){inp.focus();},30);}
+ $("tntSubmit").disabled=!mine;
+ var fbEl=$("tntFeedback");
+ if(snap.feedback){fbEl.className="tnt-feedback "+(snap.feedback.cls||'');fbEl.textContent=snap.feedback.text;}
+ else{fbEl.className="tnt-feedback";fbEl.textContent='';}
+ if(snap.timerRunning){
+  if(role==='guest')onlineGuestTimerStart(snap.deadline);
+ }else{
+  onlineStopTimers();if(role==='host'&&ONLINE.timerId)onlineStopTimers();
+  onlineTimerBar(15000);
+ }
+}
+function onlineHostTimerStart(){
+ onlineStopTimers();
+ ONLINE.timerId=setInterval(function(){
+  if(!ONLINE.active||ONLINE.over){onlineStopTimers();return;}
+  var left=Math.max(0,ONLINE.deadline-Date.now());
+  onlineTimerBar(left);
+  if(left<=0)onlineResolve(null,'time','');
+ },100);
+}
+function onlineGuestTimerStart(deadline){
+ if(ONLINE.guestTimerId)clearInterval(ONLINE.guestTimerId);
+ ONLINE.guestTimerId=setInterval(function(){
+  var left=Math.max(0,deadline-Date.now());
+  onlineTimerBar(left);
+  if(left<=0&&ONLINE.guestTimerId){clearInterval(ONLINE.guestTimerId);ONLINE.guestTimerId=null;}
+ },100);
+}
+function onlineSetupPrompt(){
+ if(ONLINE.promptIdx>=ONLINE.prompts.length){onlineEnd();return false;}
+ var alive=ONLINE.players.filter(function(p){return p.alive;});
+ if(alive.length<=1){onlineEnd();return false;}
+ ONLINE.queue=shuffle(alive);ONLINE.used=new Set();return true;
+}
+function onlineNextTurn(fb){
+ if(!ONLINE.queue.length){ONLINE.promptIdx++;if(!onlineSetupPrompt())return;}
+ ONLINE.deadline=Date.now()+15000;
+ onlineBroadcastState(fb||null,true,null);
+}
+function onlineResolve(hit,reason,answerText){
+ if(!ONLINE.active||ONLINE.over)return;
+ onlineStopTimers();
+ var p=ONLINE.queue[0];if(!p)return;
+ var fbText='',fbCls='tnt-feedback bad',ok=false;
+ if(hit&&reason==='hit'){
+  var key=normalize(hit.name);
+  if(ONLINE.used.has(key)){fbText=tpl(t('tntDup'),{name:hit.name,who:p.name});hurtPlayer(p);sfx.bad();}
+  else{ONLINE.used.add(key);p.score+=TIERS[hit.tier].pts;ok=true;fbCls='tnt-feedback good';fbText=tpl(t('tntPassed'),{name:hit.name,tier:tierName(hit.tier),pts:TIERS[hit.tier].pts});sfx.good();}
+ }else{
+  fbText=reason==='time'?tpl(t('tntBoomTime'),{who:p.name}):tpl(t('tntBoomMiss'),{what:answerText||'',who:p.name});
+  hurtPlayer(p);sfx.bad();
+ }
+ var playedId=p.id;
+ ONLINE.queue.shift();
+ var fb={text:fbText,cls:fbCls};
+ onlineBroadcastState(fb,false,playedId);
+ setTimeout(function(){
+  if(!ONLINE.active||ONLINE.over)return;
+  var alive=ONLINE.players.filter(function(x){return x.alive;});
+  var lastP=ONLINE.promptIdx>=ONLINE.prompts.length-1;
+  if(alive.length<=1||(lastP&&!ONLINE.queue.length)){onlineEnd();return;}
+  onlineNextTurn(fb);
+ },ok?900:1300);
+}
+function onlineRenderEnd(winnerName,winnerScore,aliveWinner,players){
+ $("tntInput").disabled=true;$("tntSubmit").disabled=true;
+ $("tntTimerText").textContent="—";
+ $("tntTurnLabel").textContent=t('tntSpent');
+ $("tntHearts").textContent='';
+ $("tntPrompt").textContent=tpl(t('tntWinner'),{name:winnerName,score:winnerScore});
+ $("tntWinner").textContent=tpl(t('tntWinner2'),{name:winnerName});
+ var fb=$("tntFeedback");fb.className="tnt-feedback good";
+ fb.textContent=aliveWinner?tpl(t('tntWinAlive'),{name:winnerName}):tpl(t('tntWinPoints'),{name:winnerName});
+ $("tntResult").hidden=false;
+ onlineRenderScores(players||ONLINE.players,null);
+ sfx.fanfare();
+}
+function onlineEnd(){
+ ONLINE.over=true;onlineStopTimers();
+ var alive=ONLINE.players.filter(function(p){return p.alive;});
+ var winner;
+ if(alive.length===1)winner=alive[0];
+ else winner=ONLINE.players.slice().sort(function(a,b){return b.score-a.score||b.hearts-a.hearts;})[0];
+ if(ONLINE.conn&&ONLINE.conn.open)ONLINE.conn.send({type:'end',winnerName:winner.name,winnerScore:winner.score,aliveWinner:alive.length===1&&alive[0]===winner,players:ONLINE.players});
+ onlineRenderEnd(winner.name,winner.score,alive.length===1&&alive[0]===winner,ONLINE.players);
+}
+function startOnlineGame(){
+ if(!ONLINE.guestName){onlineStatus(tpl(t('waitingGuest'),{code:ONLINE.code}));return;}
+ ONLINE.active=true;ONLINE.role='host';ONLINE.over=false;ONLINE.promptIdx=0;
+ ONLINE.players=[{id:'host',name:ONLINE.myName,score:0,hearts:3,alive:true},{id:'guest',name:ONLINE.guestName,score:0,hearts:3,alive:true}];
+ ONLINE.prompts=shuffle(tntPool($("tntPackSelect").value)).slice(0,7);
+ $("tntSetup").hidden=true;$("tntArena").hidden=false;$("tntResult").hidden=true;
+ if(onlineSetupPrompt())onlineNextTurn(null);
+}
+function onlineSubmitAnswer(){
+ var raw=$("tntInput").value.trim();
+ if(!raw){var fb=$("tntFeedback");fb.className="tnt-feedback bad";fb.textContent=t('tntTypeFirst');return;}
+ if(ONLINE.role==='host'){
+  var q=ONLINE.prompts[ONLINE.promptIdx];var hit=findMatch(q,raw);
+  onlineResolve(hit,hit?'hit':'miss',raw);
+ }else{
+  if(ONLINE.conn&&ONLINE.conn.open)ONLINE.conn.send({type:'answer',text:raw});
+  $("tntInput").disabled=true;$("tntSubmit").disabled=true;
+ }
+}
+var createRoomBtnEl=$("createRoomBtn");if(createRoomBtnEl)createRoomBtnEl.addEventListener("click",createOnlineRoom);
+var joinRoomBtnEl=$("joinRoomBtn");if(joinRoomBtnEl)joinRoomBtnEl.addEventListener("click",joinOnlineRoom);
+var startOnlineBtnEl=$("startOnlineBtn");if(startOnlineBtnEl)startOnlineBtnEl.addEventListener("click",startOnlineGame);
+var copyLinkBtnEl=$("copyLinkBtn");if(copyLinkBtnEl)copyLinkBtnEl.addEventListener("click",function(){
+ var link=onlineInviteLink(ONLINE.code||$("roomCodeInput").value.trim().toUpperCase());
+ var done=function(){onlineStatus(t('copied'));};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,function(){});}
+});
+try{var rp=new URLSearchParams(location.search).get('room');if(rp){var rci=$("roomCodeInput");if(rci)rci.value=rp.toUpperCase();}}catch(e){}
+window.CraftillionOnline={createRoom:createOnlineRoom,joinRoom:joinOnlineRoom,start:startOnlineGame,state:function(){return ONLINE;}};
 /* --- procedural Minecraft-style block textures (canvas, no game assets) --- */
 const TEX={};
 function makeTex(draw){const c=document.createElement('canvas');c.width=16;c.height=16;const g=c.getContext('2d');draw(g);return c.toDataURL();}
@@ -1617,13 +2101,15 @@ function applyTextures(){
  document.querySelectorAll('.tier-swatch').forEach(function(el,i){el.style.backgroundImage='url('+tierTex(i)+')';el.style.backgroundSize='cover';});
 }
 applyTextures();
+applyStaticLang();
+updatePackOptions();
 updateMuteBtn();
 refreshHome();
 renderModes();
 renderJournal();
 rebuildPlayerBadges();
 tickCountdowns();
-window.Craftillion={normalize:normalize,findMatch:findMatch,QUESTIONS:ALL_QUESTIONS,TIERS:TIERS,PACKS:PACKS,dailyInfo:dailyInfo,pickQuestions:pickQuestions,zoneForDepth:zoneForDepth,maxForQuestions:maxForQuestions,TEX:TEX,tierTex:tierTex,applyTextures:applyTextures};
+window.Craftillion={normalize:normalize,findMatch:findMatch,QUESTIONS:ALL_QUESTIONS,TIERS:TIERS,PACKS:PACKS,dailyInfo:dailyInfo,pickQuestions:pickQuestions,zoneForDepth:zoneForDepth,maxForQuestions:maxForQuestions,TEX:TEX,tierTex:tierTex,applyTextures:applyTextures,lang:function(){return LANG;},setLang:setLang,tierName:tierName};
 </script>
 </body>
 </html>

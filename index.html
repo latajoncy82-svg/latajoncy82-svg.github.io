@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Darmowe Gry bez Limitu — Craftillion, Minecraft 2D i 3D</title>
-<meta name="description" content="Trzy darmowe gry w przeglądarce, bez limitu, bez konta i bez pobierania: quiz Craftillion, Minecraft 2D i Minecraft 3D.">
+<title>Darmowe Gry bez Limitu — Craftillion i Minecraft 2D</title>
+<meta name="description" content="Darmowe gry w przeglądarce, bez limitu, bez konta i bez pobierania: quiz Craftillion (także online ze znajomymi) i Minecraft 2D.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%237a5230'/%3E%3Crect width='32' height='10' fill='%235fae3f'/%3E%3Crect x='6' y='16' width='6' height='6' fill='%234ee6e0'/%3E%3Crect x='20' y='22' width='5' height='5' fill='%23f9d43c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,11 +51,16 @@
   .minebg{position:absolute;top:340px;left:0;right:0;bottom:0;z-index:0;background-color:#7a5230;background-repeat:repeat}
   .minebg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.38))}
   .card .art svg{width:78px;height:78px;image-rendering:pixelated;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.45))}
+  .lang-switch{position:fixed;top:12px;right:12px;z-index:60;font-family:'Press Start 2P',monospace;font-size:12px;color:#fff;
+    background:linear-gradient(#79c957,#5fae3f 45%,#3f7d2c);border:2px solid #000;cursor:pointer;padding:10px 14px;
+    box-shadow:inset 2px 2px 0 rgba(255,255,255,.5),inset -2px -2px 0 rgba(0,0,0,.45);text-shadow:1px 1px 0 #000}
+  .lang-switch:hover{filter:brightness(1.15)}
   @media (max-width:560px){.minebg{top:260px}}
   @media (max-width:560px){.grass{height:260px}header{margin-top:-225px}.cube{width:52px;height:52px}}
 </style>
 </head>
 <body>
+<button class="lang-switch" id="langSwitch" aria-label="Language / Język" title="PL / EN">PL</button>
 <div class="grass" aria-hidden="true">
   <div class="cloud" style="left:9%;top:64px;width:118px;height:21px"></div>
   <div class="cloud" style="left:68%;top:110px;width:150px;height:25px"></div>
@@ -96,12 +101,6 @@
       <a class="mc-btn" href="minecraft-2d.html">▶ GRAJ W MINECRAFT 2D</a>
     </section>
 
-    <section class="card">
-      <div class="art"><svg viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true"><polygon points="24,3 45,13 24,23 3,13" fill="#6b5a6e"/><polygon points="3,13 24,23 24,45 3,35" fill="#4a3f4d"/><polygon points="24,23 45,13 45,35 24,45" fill="#372e3a"/><polygon points="12,9 17,11 15,15 10,13" fill="#7d6b82"/><polygon points="30,27 35,29 33,34 28,32" fill="#6b5a6e"/><polygon points="10,24 15,26 13,31 8,29" fill="#2e2733"/><polygon points="36,19 40,21 38,25 34,23" fill="#53465a"/></svg></div>
-      <h2>MINECRAFT <span class="accent">3D</span></h2>
-      <p>Prawdziwy świat 3D w przeglądarce (Three.js): rozglądanie myszą, WASD, latanie, kopanie i budowanie, generowany teren 64×64 i zapis postępu.</p>
-      <a class="mc-btn" href="minecraft-3d.html">▶ GRAJ W MINECRAFT 3D</a>
-    </section>
   </div>
 
   <div class="note-wrap">
@@ -125,6 +124,46 @@
   var dirt=noiseTex('#7a5230',['#5e3d22','#8a5a33','#6b4423','#96683c'],4242);
   var bg=document.querySelector('.minebg');
   if(bg){bg.style.backgroundImage='url('+dirt+')';bg.style.backgroundSize='64px 64px';}
+  /* --- language: auto-detect + top switcher (shared with the game) --- */
+  var LAND={
+    pl:{title:"Darmowe Gry bez Limitu — Craftillion i Minecraft 2D",
+      sub:"Graj od razu w przeglądarce — bez konta, bez pobierania, bez limitów dziennych.",
+      badges:["✓ 100% ZA DARMO","∞ BEZ LIMITU","⛏ BEZ KONTA"],
+      c1h:'CRAFT<span class="accent">ILLION</span>',c1p:"Dzienne nurkowanie w kopalni: 7 pytań, 25 sekund na każde. Rzadsza odpowiedź = więcej punktów i głębsze kopanie — aż po skałę macierzystą. Pakiety tematyczne + TNT Pass dla 2–4 graczy, także online w chmurze.",c1b:"▶ GRAJ W CRAFTILLION",
+      c2h:'MINECRAFT <span class="accent">2D</span>',c2p:"Klasyczny dwuwymiarowy świat voxelowy: chodzenie, skakanie, kopanie i stawianie bloków, drzewa, jaskinie, rudy i zapis świata. Nieskończony tryb kreatywny w jednym pliku.",c2b:"▶ GRAJ W MINECRAFT 2D",
+      note:"⚡ Wszystkie gry działają w 100% w przeglądarce — nic do instalowania, graj na telefonie i komputerze.",
+      foot1:'<b>minigamespl.vercel.app</b> — proste darmowe gry bez limitu',
+      foot2:"Fan-made’owe remake’i zrobione w HTML. Niepowiązane z Mojang, Microsoft ani Krillion."},
+    en:{title:"Free Unlimited Games — Craftillion & Minecraft 2D",
+      sub:"Play instantly in your browser — no account, no downloads, no daily limits.",
+      badges:["✓ 100% FREE","∞ UNLIMITED","⛏ NO ACCOUNT"],
+      c1h:'CRAFT<span class="accent">ILLION</span>',c1p:"Daily mine dive: 7 questions, 25 seconds each. Rarer answers score more and dig you deeper — all the way to bedrock. Themed packs + TNT Pass for 2–4 players, also online in the cloud.",c1b:"▶ PLAY CRAFTILLION",
+      c2h:'MINECRAFT <span class="accent">2D</span>',c2p:"The classic 2D voxel world: walking, jumping, digging and placing blocks, trees, caves, ores and world saving. Endless creative mode in a single file.",c2b:"▶ PLAY MINECRAFT 2D",
+      note:"⚡ Every game runs 100% in your browser — nothing to install, play on phone and computer.",
+      foot1:'<b>minigamespl.vercel.app</b> — simple free unlimited games',
+      foot2:"Fan-made remakes made in HTML. Not affiliated with Mojang, Microsoft or Krillion."}
+  };
+  var lang='en';
+  try{var savedLang=localStorage.getItem('minigames:lang'); if(savedLang==='pl'||savedLang==='en') lang=savedLang;
+    else lang=((navigator.language||'en').toLowerCase().indexOf('pl')===0)?'pl':'en';}catch(e){}
+  function applyLand(){
+    var d=LAND[lang];
+    document.documentElement.lang=lang; document.title=d.title;
+    var sub=document.querySelector('.sub'); if(sub)sub.textContent=d.sub;
+    var badges=document.querySelectorAll('.badge');
+    for(var i=0;i<badges.length&&i<3;i++)badges[i].textContent=d.badges[i];
+    var cards=document.querySelectorAll('.card');
+    if(cards[0]){var h=cards[0].querySelector('h2');if(h)h.innerHTML=d.c1h;var p=cards[0].querySelector('p');if(p)p.textContent=d.c1p;var a=cards[0].querySelector('a');if(a)a.textContent=d.c1b;}
+    if(cards[1]){var h2=cards[1].querySelector('h2');if(h2)h2.innerHTML=d.c2h;var p2=cards[1].querySelector('p');if(p2)p2.textContent=d.c2p;var a2=cards[1].querySelector('a');if(a2)a2.textContent=d.c2b;}
+    var note=document.querySelector('.note'); if(note)note.textContent=d.note;
+    var fps=document.querySelectorAll('footer p');
+    if(fps[0])fps[0].innerHTML=d.foot1; if(fps[1])fps[1].textContent=d.foot2;
+    var btn=document.getElementById('langSwitch'); if(btn)btn.textContent=lang.toUpperCase();
+    try{localStorage.setItem('minigames:lang',lang);}catch(e){}
+  }
+  applyLand();
+  var sw=document.getElementById('langSwitch');
+  if(sw)sw.addEventListener('click',function(){lang=lang==='pl'?'en':'pl';applyLand();});
 })();
 </script>
 </body>

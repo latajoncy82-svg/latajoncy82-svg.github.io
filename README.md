@@ -8,7 +8,7 @@ Prosta strona z darmowymi grami w przeglądarce — bez konta, bez pobierania, b
 
 - **Craftillion** (`craftillion.html`) — quiz "rzadsza odpowiedź = głębiej kopiesz": 7 pytań × 25 s, 6 poziomów rzadkości (Dirt → Netherite), dzienne nurkowanie, pakiety tematyczne i TNT Pass dla 2–4 graczy.
 - **Minecraft 2D** (`minecraft-2d.html`) — voxelowa platformówka 2D: kopanie, stawianie bloków, generowany świat, zapis.
-- **Minecraft 3D** (`minecraft-3d.html`) — świat 3D (Three.js): WASD + mysz, latanie, budowanie, zapis.
+- **Multiplayer online** — TNT Pass w chmurze (PeerJS, pokoje z kodem) oprócz trybu lokalnego na jednym urządzeniu.
 
 ## Publikacja
 
