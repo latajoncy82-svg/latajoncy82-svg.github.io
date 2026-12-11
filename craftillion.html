@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRAFTILLION — Daily Mine Dive</title>
+<meta name="description" content="A daily rare-answer guessing game. 7 questions, 25 seconds each. Obvious answers barely score — rare ones dig you deeper.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%237a5230'/%3E%3Crect width='32' height='10' fill='%235fae3f'/%3E%3Crect x='6' y='16' width='6' height='6' fill='%234ee6e0'/%3E%3Crect x='20' y='22' width='5' height='5' fill='%23f9d43c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--grass:#5fae3f;--grass-d:#3f7d2c;--dirt:#7a5230;--dirt-d:#5e3d22;--diamond:#4ee6e0;--ink:#050914;--panel:rgba(10,16,26,.90);--panel2:rgba(16,24,38,.94);--txt:#eef6ff;--dim:#a9bfd6;--red:#ff5a4e}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'VT323','Courier New',monospace;font-size:21px;line-height:1.35;background:var(--ink);color:var(--txt);min-height:100vh;overflow-x:hidden}
+::selection{background:var(--grass);color:#fff}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.shaft{position:absolute;top:0;left:0;width:100%;height:3800px;z-index:0;transition:transform 1400ms cubic-bezier(.22,.9,.3,1);will-change:transform}
+.layer{position:absolute;left:0;width:100%}
+.layer .zone-tag{position:absolute;font-size:19px;letter-spacing:2px;color:rgba(255,255,255,.9);background:rgba(0,0,0,.35);padding:2px 10px;text-shadow:1px 1px 0 #000}
+.layer-sky{top:0;height:480px;background:linear-gradient(#6ec3f7 0%,#9fd8fb 55%,#d6f2ff 100%)}
+.layer-sky .grass-strip{position:absolute;bottom:0;left:0;width:100%;height:56px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 32px),linear-gradient(var(--grass) 0 18px,var(--dirt) 18px 100%)}
+.cloud{position:absolute;background:#fff;opacity:.92}
+.cloud::before{content:"";position:absolute;background:#fff;left:18px;top:-14px;width:54px;height:16px}
+.layer-dirt{top:480px;height:760px;background-color:var(--dirt);background-image:radial-gradient(circle at 12% 20%,rgba(0,0,0,.28) 0 5px,transparent 6px),radial-gradient(circle at 38% 44%,rgba(255,255,255,.10) 0 4px,transparent 5px),radial-gradient(circle at 71% 30%,rgba(0,0,0,.25) 0 6px,transparent 7px),radial-gradient(circle at 86% 66%,rgba(0,0,0,.3) 0 5px,transparent 6px),radial-gradient(circle at 24% 78%,rgba(255,255,255,.08) 0 4px,transparent 5px);background-size:340px 260px,280px 320px,400px 300px,300px 380px,260px 240px}
+.layer-stone{top:1240px;height:820px;background-color:#7d7d7d;background-image:radial-gradient(circle at 18% 30%,rgba(0,0,0,.22) 0 7px,transparent 8px),radial-gradient(circle at 62% 18%,rgba(255,255,255,.14) 0 5px,transparent 6px),radial-gradient(circle at 84% 52%,rgba(0,0,0,.25) 0 8px,transparent 9px),radial-gradient(circle at 34% 74%,rgba(0,0,0,.2) 0 6px,transparent 7px),repeating-linear-gradient(90deg,rgba(0,0,0,.10) 0 2px,transparent 2px 64px);background-size:420px 320px,300px 260px,380px 420px,330px 300px,100% 100%}
+.layer-deepslate{top:2060px;height:840px;background-color:#39404d;background-image:radial-gradient(circle at 22% 26%,rgba(0,0,0,.4) 0 8px,transparent 9px),radial-gradient(circle at 70% 40%,rgba(78,230,224,.16) 0 4px,transparent 5px),radial-gradient(circle at 48% 70%,rgba(249,212,60,.14) 0 4px,transparent 5px),radial-gradient(circle at 88% 80%,rgba(0,0,0,.45) 0 9px,transparent 10px),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 2px,transparent 2px 28px);background-size:460px 340px,320px 300px,380px 360px,340px 320px,100% 100%}
+.layer-bedrock{top:2900px;height:900px;background-color:#17171a;background-image:radial-gradient(circle at 16% 24%,#333 0 14px,transparent 15px),radial-gradient(circle at 55% 46%,#2b2b30 0 18px,transparent 19px),radial-gradient(circle at 82% 22%,#3c3c42 0 12px,transparent 13px),radial-gradient(circle at 70% 76%,#26262b 0 16px,transparent 17px),radial-gradient(circle at 30% 82%,#404048 0 11px,transparent 12px);background-size:520px 380px,560px 420px,440px 340px,500px 400px,420px 360px}
+.depth-note{position:absolute;transform:translateY(-50%);font-size:19px;color:rgba(230,244,255,.85);text-shadow:1px 1px 0 #000;white-space:nowrap}
+.depth-note.right{right:26px;text-align:right}.depth-note.left{left:26px}.depth-note.major{color:#fff;letter-spacing:2px}
+.darkness{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:1;transition:opacity 1200ms ease}
+.crt{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+header.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(5,9,20,.97);border-bottom:3px solid #000;box-shadow:0 3px 0 rgba(255,255,255,.08);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;color:var(--txt)}
+.brand-name{font-family:'Press Start 2P',monospace;font-size:15px;letter-spacing:1px;color:#fff;text-shadow:2px 2px 0 var(--grass-d),4px 4px 0 #000}
+.brand-name b{color:var(--diamond);font-weight:normal}
+nav.mainnav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.nav-btn{font-family:'VT323',monospace;font-size:20px;color:var(--txt);background:#3a3a3a;border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.3),inset -2px -2px 0 rgba(0,0,0,.4);padding:4px 14px;cursor:pointer;text-shadow:1px 1px 0 #000}
+.nav-btn:hover{background:#4c8f33}
+.nav-btn.active{background:var(--grass);box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -2px 0 rgba(0,0,0,.45),0 0 0 2px #fff}
+.icon-btn{width:42px;height:36px;font-size:19px;display:inline-flex;align-items:center;justify-content:center}
+main{position:relative;z-index:2}
+.screen{display:none;animation:fadeUp .45s ease both}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.shaft{transition:none}}
+.mc-btn{font-family:'Press Start 2P',monospace;font-size:13px;color:#fff;text-shadow:2px 2px 0 #3a3a3a;background:linear-gradient(#8b8b8b,#6f6f6f 45%,#5a5a5a);border:2px solid #000;cursor:pointer;box-shadow:inset 2px 2px 0 rgba(255,255,255,.5),inset -2px -2px 0 rgba(0,0,0,.5);padding:14px 22px}
+.mc-btn:hover{filter:brightness(1.14)}.mc-btn:active{transform:translateY(2px)}
+.mc-btn.primary{background:linear-gradient(#79c957,var(--grass) 45%,var(--grass-d));box-shadow:inset 2px 2px 0 rgba(255,255,255,.55),inset -2px -2px 0 rgba(0,0,0,.45),0 0 22px rgba(95,174,63,.35)}
+.mc-btn.danger{background:linear-gradient(#d95b4a,#b03a2c 55%,#8c2b20)}
+.mc-btn.small{font-size:10px;padding:10px 14px}.mc-btn:disabled{opacity:.55;cursor:not-allowed}
+.panel{background:var(--panel);border:3px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.16),inset -3px -3px 0 rgba(0,0,0,.55),0 10px 34px rgba(0,0,0,.5);padding:22px}
+.panel h2{font-family:'Press Start 2P',monospace;font-size:17px;line-height:1.6;margin-bottom:10px;text-shadow:2px 2px 0 #000}
+.chip{display:inline-block;font-size:18px;padding:2px 12px;border:2px solid #000;color:#fff;text-shadow:1px 1px 0 #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.35),inset -2px -2px 0 rgba(0,0,0,.4)}
+.hero{min-height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 18px 26px;position:relative}
+.logo-wrap{position:relative;display:inline-block}
+.logo-cube{width:74px;height:74px;image-rendering:pixelated;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.35));margin-bottom:6px}
+.wordmark{font-family:'Press Start 2P',monospace;font-size:clamp(25px,6.2vw,56px);line-height:1.3;letter-spacing:1px;color:#fff;text-shadow:3px 3px 0 var(--grass-d),6px 6px 0 var(--dirt-d),9px 9px 0 rgba(0,0,0,.75)}
+.wordmark span{display:inline-block;animation:letterDrop .5s cubic-bezier(.2,1.6,.4,1) both}
+.wordmark .o{color:var(--diamond);text-shadow:3px 3px 0 #1d7f7a,6px 6px 0 var(--dirt-d),9px 9px 0 rgba(0,0,0,.75)}
+@keyframes letterDrop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+.splash{position:absolute;right:-118px;top:52px;transform:rotate(-14deg);color:#ffff54;font-size:24px;text-shadow:2px 2px 0 #3f3f00;animation:splashPulse .5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes splashPulse{from{scale:1}to{scale:1.09}}
+.kicker{font-family:'Press Start 2P',monospace;font-size:clamp(11px,2vw,15px);color:#fff;margin-top:18px;text-shadow:2px 2px 0 #000,0 0 18px rgba(0,0,0,.5);letter-spacing:1px}
+.subline{font-size:25px;color:#17351f;background:rgba(255,255,230,.85);display:inline-block;padding:2px 16px;margin-top:10px;border:2px solid rgba(0,0,0,.55);box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+.home-grid{display:grid;grid-template-columns:minmax(300px,620px) 300px;gap:26px;align-items:start;width:min(1020px,94vw);margin:30px auto 0;text-align:left}
+details.how{background:rgba(0,0,0,.38);border:2px solid rgba(255,255,255,.25);padding:8px 14px;margin-bottom:16px}
+details.how summary{cursor:pointer;font-size:23px;color:#ffe27a;text-shadow:1px 1px 0 #000}
+details.how ul{margin:8px 0 6px 22px;font-size:21px;color:var(--dim)}
+.tnt-spotlight{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;margin-bottom:16px;background:linear-gradient(90deg,rgba(176,58,44,.92),rgba(20,10,8,.92));border:3px solid #000;color:#fff;box-shadow:inset 2px 2px 0 rgba(255,255,255,.3),inset -3px -3px 0 rgba(0,0,0,.55);padding:14px 16px;font-family:inherit}
+.tnt-spotlight:hover{filter:brightness(1.15)}
+.tnt-art{font-size:42px;line-height:1;filter:drop-shadow(2px 3px 0 #000)}
+.tnt-spot-title{font-family:'Press Start 2P',monospace;font-size:15px;text-shadow:2px 2px 0 #000}
+.tnt-spot-tag{display:inline-block;transform:translateY(-3px);line-height:1.4;background:#fff;color:#a52a1c;font-size:16px;padding:0 8px;margin-left:8px;text-shadow:none;border:2px solid #000;vertical-align:middle}
+.tnt-spot-hook{display:block;font-size:22px;color:#ffd9d2}
+.big-start{width:100%;font-size:16px;padding:20px 22px}
+.start-note{text-align:center;color:var(--dim);font-size:19px;margin-top:8px}
+.intro-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.intro-actions .mc-btn{flex:1}
+.countdown-line{text-align:center;margin-top:14px;font-size:23px;color:#ffe27a;text-shadow:1px 1px 0 #000}
+.intro-meta{text-align:center;color:var(--dim);margin-top:6px;font-size:20px}
+.quota-chip{display:block;text-align:center;margin-top:12px;color:#bfe8b4;font-size:19px}
+.mascot-stage{text-align:center;position:relative;padding-top:6px}
+.mascot-btn{background:none;border:none;cursor:pointer;padding:0}
+.mascot-svg{width:190px;height:190px;image-rendering:pixelated;filter:drop-shadow(5px 7px 0 rgba(0,0,0,.4));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.bubble{position:relative;display:inline-block;background:#fff;color:#14202e;font-size:23px;border:3px solid #000;padding:6px 18px;margin-bottom:16px;box-shadow:4px 4px 0 rgba(0,0,0,.5);max-width:270px}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-8px;border:8px solid transparent;border-top:10px solid #000;border-bottom:0}
+.bubble::before{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-5px;z-index:1;border:5px solid transparent;border-top:7px solid #fff;border-bottom:0}
+.mascot-hint{color:var(--dim);font-size:19px;margin-top:8px}
+.mini-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(1020px,94vw);margin:24px auto 0}
+.mini-card{background:var(--panel2);border:3px solid #000;padding:16px;text-align:left;color:var(--txt);cursor:pointer;font-family:inherit;box-shadow:inset 2px 2px 0 rgba(255,255,255,.14),inset -3px -3px 0 rgba(0,0,0,.5)}
+.mini-card:hover{filter:brightness(1.22)}
+.mini-card .mc{font-size:36px}
+.mini-card h3{font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.6;margin:8px 0 4px;text-shadow:2px 2px 0 #000}
+.mini-card p{color:var(--dim);font-size:20px}
+.deep-note-home{width:min(1020px,94vw);margin:34px auto 0;color:var(--dim);font-size:20px;text-align:center}
+.game-wrap{width:min(860px,94vw);margin:0 auto;padding:26px 0 60px}
+.hud{display:flex;justify-content:space-between;gap:12px;align-items:stretch;margin-bottom:14px}
+.hud-pod{min-width:150px;text-align:center;background:var(--panel);border:3px solid #000;padding:8px 14px;box-shadow:inset 2px 2px 0 rgba(255,255,255,.18),inset -3px -3px 0 rgba(0,0,0,.55)}
+.hud-label{font-size:18px;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+.hud-number{font-family:'Press Start 2P',monospace;font-size:22px;text-shadow:2px 2px 0 #000}
+.hud-center{text-align:center;flex:1}
+.round-slots{display:flex;gap:6px;justify-content:center;margin:6px 0 4px}
+.rslot{width:36px;height:36px;border:3px solid #000;background:#222;box-shadow:inset 2px 2px 0 rgba(255,255,255,.25),inset -2px -2px 0 rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff}
+.rslot.current{outline:3px solid #fff;animation:slotPulse .8s ease-in-out infinite alternate}
+@keyframes slotPulse{from{filter:brightness(1)}to{filter:brightness(1.55)}}
+.round-count{font-size:21px;color:#ffe27a;text-shadow:1px 1px 0 #000}
+.zone-line{text-align:center;color:var(--diamond);font-size:22px;letter-spacing:2px;text-shadow:1px 1px 0 #000;margin-bottom:12px;min-height:28px}
+.q-card{background:var(--panel);border:3px solid #000;padding:28px 26px 24px;position:relative;box-shadow:inset 2px 2px 0 rgba(255,255,255,.16),inset -3px -3px 0 rgba(0,0,0,.55),0 14px 40px rgba(0,0,0,.55)}
+.q-cat{margin-bottom:8px}
+.q-prompt{font-family:'Press Start 2P',monospace;font-size:clamp(16px,3.4vw,26px);line-height:1.65;text-shadow:3px 3px 0 #000;min-height:78px}
+.phase-label{min-height:30px;font-size:23px;color:#ffe27a;text-shadow:1px 1px 0 #000;margin-top:6px}
+.timer-track{height:22px;border:3px solid #000;background:#1a1a1a;margin:12px 0 6px;box-shadow:inset 2px 2px 0 rgba(0,0,0,.6)}
+.timer-fill{height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--grass) 0 14px,var(--grass-d) 14px 16px);transition:width .1s linear}
+.timer-fill.urgent{background:repeating-linear-gradient(90deg,var(--red) 0 14px,#a52a1c 14px 16px)}
+.timer-text{font-size:20px;color:var(--dim);display:flex;justify-content:space-between}
+.answer-row{display:flex;gap:10px;margin-top:14px}
+.answer-input{flex:1;font-family:'VT323',monospace;font-size:27px;padding:10px 14px;color:#fff;background:#14100c;border:3px solid #000;box-shadow:inset 2px 2px 0 rgba(0,0,0,.7),inset -2px -2px 0 rgba(255,255,255,.15);outline:none;min-width:0}
+.answer-input:focus{border-color:var(--diamond)}
+.answer-input:disabled{opacity:.55}
+.answer-input.shake{animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.feedback{min-height:32px;margin-top:10px;font-size:22px;color:#ffb3ab}
+.feedback.good{color:#9fe870}.feedback.info{color:var(--dim)}
+.reveal{margin-top:16px;border-top:3px dashed rgba(255,255,255,.3);padding-top:18px;display:none}
+.reveal.show{display:block;animation:fadeUp .4s ease both}
+.tier-badge{display:inline-block;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.6;color:#fff;border:3px solid #000;padding:9px 14px;text-shadow:2px 2px 0 #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.35),inset -2px -2px 0 rgba(0,0,0,.45)}
+.reveal h3{font-family:'Press Start 2P',monospace;font-size:15px;line-height:1.6;margin:12px 0 6px}
+.reveal p{font-size:22px;color:var(--dim)}.reveal p b{color:#fff}
+.reveal .mc-btn{margin-top:14px}
+.game-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.game-mascot{display:flex;align-items:center;gap:10px}
+.game-mascot .mascot-svg{width:56px;height:56px;animation:none}
+.game-mascot .bubble{margin:0;font-size:19px;padding:3px 12px}
+.game-mascot .bubble::after,.game-mascot .bubble::before{display:none}
+.result-wrap{width:min(860px,94vw);margin:0 auto;padding:30px 0 70px;text-align:center}
+.result-depth{font-family:'Press Start 2P',monospace;font-size:clamp(25px,6vw,44px);text-shadow:3px 3px 0 var(--grass-d),6px 6px 0 #000;margin:10px 0 2px}
+.result-zone{font-size:25px;letter-spacing:3px;color:var(--diamond);text-shadow:1px 1px 0 #000}
+.result-title{font-family:'Press Start 2P',monospace;font-size:13px;line-height:1.7;color:#ffe27a;text-shadow:2px 2px 0 #000;margin:12px 0}
+.xp-track{height:24px;border:3px solid #000;background:#141414;margin:14px auto;max-width:560px;box-shadow:inset 2px 2px 0 rgba(0,0,0,.7)}
+.xp-fill{height:100%;width:0;background:repeating-linear-gradient(90deg,#8dff57 0 12px,#57c735 12px 14px);transition:width 1.2s ease}
+.xp-labels{display:flex;justify-content:space-between;max-width:560px;margin:0 auto;color:var(--dim);font-size:19px}
+.breakdown{text-align:left;margin:20px auto;max-width:680px}
+.bd-row{display:flex;gap:12px;align-items:center;background:rgba(5,9,20,.82);border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.10);padding:9px 12px;margin-bottom:8px}
+.bd-tier{width:44px;height:44px;flex:0 0 44px;border:3px solid #000;display:flex;align-items:center;justify-content:center;font-size:23px}
+.bd-main{flex:1;min-width:0}
+.bd-q{color:var(--dim);font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-a{font-size:23px;color:#fff}
+.bd-pts{font-family:'Press Start 2P',monospace;font-size:13px;text-align:right}
+.bd-pts small{display:block;font-family:'VT323',monospace;font-size:17px;color:var(--dim)}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.share-box{margin:16px auto 0;max-width:560px;background:rgba(0,0,0,.5);border:2px dashed rgba(255,255,255,.35);padding:12px}
+.share-box pre{font-family:'VT323',monospace;font-size:21px;white-space:pre-wrap;color:#dff3ff}
+.page-wrap{width:min(1020px,94vw);margin:0 auto;padding:30px 0 70px}
+.page-title{font-family:'Press Start 2P',monospace;font-size:clamp(18px,4vw,29px);line-height:1.6;text-shadow:3px 3px 0 var(--grass-d),5px 5px 0 #000;margin-bottom:8px}
+.page-sub{color:#d9e9f7;text-shadow:1px 1px 0 #000,0 0 8px rgba(0,0,0,.55);background:rgba(5,9,20,.55);display:inline-block;padding:3px 12px;font-size:23px;margin-bottom:20px}
+.modes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.mode-card{background:var(--panel);border:3px solid #000;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 2px 2px 0 rgba(255,255,255,.14),inset -3px -3px 0 rgba(0,0,0,.5)}
+.mode-card .mc{font-size:44px}
+.mode-card h3{font-family:'Press Start 2P',monospace;font-size:13px;line-height:1.6;text-shadow:2px 2px 0 #000}
+.mode-card p{color:var(--dim);font-size:20px;flex:1}
+.mode-card .meta{font-size:18px;color:#ffe27a}
+table.tiers{width:100%;border-collapse:collapse;margin:14px 0}
+table.tiers th,table.tiers td{border:2px solid #000;padding:8px 12px;font-size:21px;text-align:left}
+table.tiers th{background:#1d2a3d;font-family:'Press Start 2P',monospace;font-size:11px}
+table.tiers td{background:rgba(5,9,20,.85)}
+.tier-swatch{display:inline-block;width:24px;height:24px;border:2px solid #000;vertical-align:middle;margin-right:10px}
+.how-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.how-cols .panel p,.how-cols .panel li{color:var(--dim);font-size:21px}
+.how-cols ul{margin-left:22px}.how-cols b{color:#fff}
+details.faq{background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.22);padding:10px 16px;margin-bottom:10px}
+details.faq summary{cursor:pointer;font-size:23px;color:#ffe27a}
+details.faq p{color:var(--dim);font-size:21px;margin-top:6px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.stat-card{background:var(--panel);border:3px solid #000;padding:14px;text-align:center;box-shadow:inset 2px 2px 0 rgba(255,255,255,.14),inset -3px -3px 0 rgba(0,0,0,.5)}
+.stat-card .v{font-family:'Press Start 2P',monospace;font-size:19px;text-shadow:2px 2px 0 #000}
+.stat-card .l{color:var(--dim);font-size:18px;letter-spacing:1px}
+.journal-item{background:var(--panel);border:3px solid #000;padding:14px 16px;margin-bottom:12px;box-shadow:inset 2px 2px 0 rgba(255,255,255,.12);cursor:pointer}
+.journal-item .j-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:22px}
+.journal-item .j-head b{color:#ffe27a}
+.journal-item .j-answers{color:var(--dim);font-size:19px;margin-top:4px}
+.empty-state{text-align:center;color:var(--dim);font-size:24px;padding:30px 10px}
+.best-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:26px}
+.best-card{background:linear-gradient(160deg,rgba(91,74,104,.94),rgba(10,10,18,.95));border:3px solid #000;padding:14px;box-shadow:inset 2px 2px 0 rgba(255,255,255,.2)}
+.best-card .b-q{color:#cfc4e8;font-size:19px}
+.best-card .b-a{font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.6;margin-top:6px;text-shadow:2px 2px 0 #000}
+.tnt-setup{background:var(--panel);border:3px solid #000;padding:22px;max-width:640px;margin:0 auto;box-shadow:inset 2px 2px 0 rgba(255,255,255,.14),inset -3px -3px 0 rgba(0,0,0,.5)}
+.tnt-setup label{display:block;font-size:21px;color:var(--dim);margin:12px 0 4px}
+.tnt-setup input[type=text],.tnt-setup select{width:100%;font-family:'VT323',monospace;font-size:24px;padding:8px 12px;color:#fff;background:#14100c;border:3px solid #000;outline:none}
+.tnt-setup input:focus,.tnt-setup select:focus{border-color:var(--red)}
+.player-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.player-row .pn{width:34px;height:34px;flex:0 0 34px;background:var(--red);border:2px solid #000;display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:12px}
+.tnt-arena{max-width:760px;margin:0 auto}
+.tnt-turn{text-align:center;font-family:'Press Start 2P',monospace;font-size:14px;line-height:1.7;text-shadow:2px 2px 0 #000;margin-top:8px}
+.tnt-hearts{font-size:26px;letter-spacing:4px;text-align:center;min-height:34px}
+.tnt-scores{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.tnt-score{background:rgba(5,9,20,.88);border:2px solid #000;padding:6px 14px;font-size:21px}
+.tnt-score.cur{outline:3px solid #fff;background:#5a1d16}
+.tnt-score.out{opacity:.45;text-decoration:line-through}
+.tnt-feedback{min-height:34px;text-align:center;font-size:23px;margin-top:10px;color:var(--dim)}
+.tnt-feedback.good{color:#9fe870}.tnt-feedback.bad{color:#ffb3ab}
+footer.site-footer{position:relative;z-index:2;background:rgba(3,5,11,.94);border-top:3px solid #000;padding:26px 18px 34px;margin-top:10px}
+.foot-grid{width:min(1020px,94vw);margin:0 auto;display:flex;gap:34px;flex-wrap:wrap;justify-content:space-between}
+.foot-grid h4{font-family:'Press Start 2P',monospace;font-size:11px;margin-bottom:8px;color:#ffe27a}
+.foot-grid button.linklike{display:block;color:var(--dim);font-size:20px;background:none;border:none;cursor:pointer;font-family:inherit;text-align:left;padding:1px 0}
+.foot-grid button.linklike:hover{color:#fff}
+.disclaimer{width:min(1020px,94vw);margin:18px auto 0;color:#7e93ab;font-size:18px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+@media (max-width:900px){.home-grid{grid-template-columns:1fr}.mascot-stage{order:-1}.mascot-svg{width:130px;height:130px}.splash{right:-4px;top:34px;font-size:18px}.mini-modes{grid-template-columns:1fr}.how-cols{grid-template-columns:1fr}.depth-note{display:none}.hud-pod{min-width:104px}.answer-row{flex-direction:column}.zone-tag{display:none}}
+@media (max-width:520px){body{font-size:19px}.hud{flex-wrap:wrap;justify-content:center}.hud-center{order:3;width:100%}.rslot{width:30px;height:30px}.brand-name{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="shaft" id="shaft" aria-hidden="true">
+  <div class="layer layer-sky">
+    <div class="cloud" style="left:8%;top:70px;width:120px;height:22px"></div>
+    <div class="cloud" style="left:66%;top:120px;width:160px;height:26px"></div>
+    <div class="cloud" style="left:38%;top:170px;width:90px;height:18px"></div>
+    <div class="grass-strip"></div>
+    <span class="zone-tag" style="left:26px;top:26px">0 m · SURFACE — OVERWORLD</span>
+  </div>
+  <div class="layer layer-dirt"><span class="depth-note right" style="top:180px">450 m · your torch is the sun now</span></div>
+  <div class="layer layer-stone">
+    <span class="depth-note left major" style="top:140px">1000 m · STONE DEPTHS</span>
+    <span class="depth-note right" style="top:430px">1650 m · gravel here, diamonds below</span>
+  </div>
+  <div class="layer layer-deepslate">
+    <span class="depth-note left" style="top:170px">2400 m · the cave stops answering back</span>
+    <span class="depth-note right major" style="top:420px">3000 m · DEEPSLATE ZONE</span>
+    <span class="depth-note left" style="top:660px">3800 m · redstone veins everywhere</span>
+  </div>
+  <div class="layer layer-bedrock">
+    <span class="depth-note right" style="top:180px">4700 m · pressure makes its own weather</span>
+    <span class="depth-note left major" style="top:430px">5500 m · ANCIENT DEBRIS VEIN</span>
+    <span class="depth-note right" style="top:640px">6300 m · signals turn to fossils down here</span>
+    <span class="depth-note left major" style="top:800px">7000 m · BEDROCK — THE VOID EDGE</span>
+  </div>
+</div>
+<div class="darkness" id="darkness" aria-hidden="true"></div>
+<div class="crt" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="brand" data-nav="home" aria-label="Craftillion — home">
+    <svg style="width:38px;height:38px" viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true">
+      <polygon points="24,3 45,13 24,23 3,13" fill="#6fca4f"/><polygon points="3,13 24,23 24,45 3,35" fill="#8a5a33"/>
+      <polygon points="24,23 45,13 45,35 24,45" fill="#68431f"/>
+      <polygon points="12,9 17,11 15,15 10,13" fill="#57a63a"/><polygon points="30,27 35,29 33,34 28,32" fill="#4ee6e0"/>
+      <polygon points="36,19 40,21 38,25 34,23" fill="#4ee6e0"/><polygon points="10,24 15,26 13,31 8,29" fill="#5e3d22"/>
+      <polygon points="27,35 32,37 30,41 25,39" fill="#8a5a33"/>
+    </svg>
+    <span class="brand-name">CRAFT<b>I</b>LLION</span>
+  </button>
+  <nav class="mainnav" aria-label="Main">
+    <button class="nav-btn active" data-nav="home">⛏ Dive</button>
+    <button class="nav-btn" data-nav="modes">🧱 Modes</button>
+    <button class="nav-btn" data-nav="tnt">🧨 TNT Pass</button>
+    <button class="nav-btn" data-nav="journal">📖 Journal</button>
+    <button class="nav-btn" data-nav="how">? How to play</button>
+    <button class="nav-btn icon-btn" id="muteBtn" aria-label="Toggle sound" aria-pressed="false" title="Sound on/off">🔊</button>
+  </nav>
+</header>
+
+<main>
+<section class="screen active" id="screen-home">
+  <div class="hero">
+    <div class="logo-wrap">
+      <svg class="logo-cube" viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true">
+        <polygon points="24,3 45,13 24,23 3,13" fill="#6fca4f"/><polygon points="3,13 24,23 24,45 3,35" fill="#8a5a33"/>
+        <polygon points="24,23 45,13 45,35 24,45" fill="#68431f"/>
+        <polygon points="12,9 17,11 15,15 10,13" fill="#57a63a"/><polygon points="30,27 35,29 33,34 28,32" fill="#4ee6e0"/>
+        <polygon points="36,19 40,21 38,25 34,23" fill="#4ee6e0"/><polygon points="10,24 15,26 13,31 8,29" fill="#5e3d22"/>
+        <polygon points="27,35 32,37 30,41 25,39" fill="#8a5a33"/>
+      </svg>
+      <div class="splash" id="splashText">Dig deeper!</div>
+    </div>
+    <h1 class="wordmark" aria-label="Craftillion"><span style="animation-delay:0ms">C</span><span style="animation-delay:70ms">R</span><span style="animation-delay:140ms">A</span><span style="animation-delay:210ms">F</span><span style="animation-delay:280ms">T</span><span style="animation-delay:350ms">I</span><span style="animation-delay:420ms">L</span><span style="animation-delay:490ms">L</span><span style="animation-delay:560ms">I</span><span class="o" style="animation-delay:630ms">O</span><span style="animation-delay:700ms">N</span></h1>
+    <p class="kicker">DAILY MINE DIVE</p>
+    <p class="subline">7 questions · 25 seconds each · rarer answers dig deeper</p>
+
+    <div class="home-grid">
+      <div class="panel">
+        <details class="how">
+          <summary>How does the signal work?</summary>
+          <ul>
+            <li>Every dive is 7 friendly questions from many topics.</li>
+            <li>You get 25 seconds to type one correct answer.</li>
+            <li>Every correct answer comes from a checked list.</li>
+            <li>The most obvious answers stay near the surface.</li>
+            <li>Less obvious ones drag your miner into the deep.</li>
+            <li>Every point is worth 10 metres of depth.</li>
+          </ul>
+        </details>
+        <button class="tnt-spotlight" data-nav="tnt">
+          <span class="tnt-art" aria-hidden="true">🧨</span>
+          <span>
+            <span class="tnt-spot-title">TNT PASS<span class="tnt-spot-tag">Multiplayer</span></span>
+            <span class="tnt-spot-hook">Pass the TNT before somebody loses a heart.<br>Local hot-seat · 2–4 players · free, no limit</span>
+          </span>
+        </button>
+        <button class="mc-btn primary big-start" id="startDailyBtn">▶ START DAILY DIVE</button>
+        <p class="start-note" id="dailyStatus">Same 7 questions for everyone today. No account needed.</p>
+        <div class="intro-actions">
+          <button class="mc-btn" data-start="unlimited:all">∞ Unlimited</button>
+          <button class="mc-btn" data-nav="modes">🧱 All modes</button>
+          <button class="mc-btn" data-nav="journal">🏆 Best finds</button>
+        </div>
+        <p class="countdown-line nextCountdown">Next dive soon…</p>
+        <p class="intro-meta"><span id="dailyMeta">Daily Mine Dive · #—</span><br>Seven questions, every topic. Find the correct answer that stands out.</p>
+        <span class="quota-chip">Fan remake — free forever here: no account, no ads, no paywall.</span>
+      </div>
+
+      <div class="mascot-stage">
+        <p class="bubble" id="bubbleHome" aria-live="polite">bip! ⛏️</p>
+        <button class="mascot-btn" id="mascotBtnHome" aria-label="Ask the miner">
+          <svg class="mascot-svg" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-label="Pip the miner, your deep guide">
+            <rect x="7" y="1" width="10" height="2" fill="#f9d43c"/><rect x="5" y="3" width="14" height="2" fill="#e8b98a"/>
+            <rect x="11" y="1" width="2" height="2" fill="#4ee6e0"/><rect x="7" y="5" width="10" height="5" fill="#e8b88a"/>
+            <rect x="7" y="5" width="2" height="4" fill="#4a2f1d"/><rect x="15" y="5" width="2" height="4" fill="#4a2f1d"/>
+            <rect x="9" y="7" width="2" height="2" fill="#14202e"/><rect x="13" y="7" width="2" height="2" fill="#14202e"/>
+            <rect x="10" y="9" width="4" height="1" fill="#8a5a33"/>
+            <rect x="8" y="10" width="2" height="2" fill="#4a2f1d"/><rect x="14" y="10" width="2" height="2" fill="#4a2f1d"/>
+            <rect x="4" y="11" width="3" height="5" fill="#8a5a33"/><rect x="7" y="10" width="10" height="6" fill="#26a6b8"/>
+            <rect x="7" y="10" width="10" height="1" fill="#1b7d8a"/>
+            <rect x="5" y="10" width="2" height="4" fill="#e8b88a"/><rect x="5" y="14" width="2" height="2" fill="#f9d43c"/>
+            <rect x="17" y="10" width="2" height="4" fill="#26a6b8"/>
+            <rect x="18" y="6" width="2" height="2" fill="#9a9a9a"/><rect x="20" y="5" width="2" height="2" fill="#9a9a9a"/>
+            <rect x="16" y="5" width="2" height="1" fill="#9a9a9a"/><rect x="19" y="8" width="2" height="2" fill="#6b4a26"/>
+            <rect x="18" y="11" width="1" height="3" fill="#6b4a26"/>
+            <rect x="8" y="16" width="3" height="4" fill="#3b3bd4"/><rect x="13" y="16" width="3" height="4" fill="#3b3bd4"/>
+            <rect x="7" y="20" width="4" height="2" fill="#4a2f1d"/><rect x="13" y="20" width="4" height="2" fill="#4a2f1d"/>
+          </svg>
+        </button>
+        <p class="mascot-hint">Pip the miner — tap him for tips.</p>
+      </div>
+    </div>
+
+    <div class="mini-modes">
+      <button class="mini-card" data-start="daily:all"><span class="mc">🌍</span><h3>DAILY MINE DIVE</h3><p>The classic. 7 questions, same for everyone today.</p></button>
+      <button class="mini-card" data-start="pack:minecraft"><span class="mc">⛏️</span><h3>MINECRAFT PACK</h3><p>Mobs, biomes, structures, ores — home turf.</p></button>
+      <button class="mini-card" data-start="unlimited:all"><span class="mc">♾️</span><h3>UNLIMITED DIVE</h3><p>Random questions, endless runs, zero pressure.</p></button>
+    </div>
+    <p class="deep-note-home">Scroll down and the surface gives way to dirt… stone… deepslate… bedrock. That is exactly where good scores take you.</p>
+  </div>
+</section>
+<section class="screen" id="screen-game">
+  <div class="game-wrap">
+    <div class="hud" aria-label="Run progress">
+      <div class="hud-pod"><div class="hud-label">Depth</div><div class="hud-number"><span id="hudDepth">0</span>m</div></div>
+      <div class="hud-center">
+        <div class="round-slots" id="roundSlots" aria-hidden="true"></div>
+        <div class="round-count" id="hudRound">Signal 1/7</div>
+      </div>
+      <div class="hud-pod"><div class="hud-label">Score · XP</div><div class="hud-number"><span id="hudScore">0</span></div></div>
+    </div>
+    <p class="zone-line" id="zoneLabel">SURFACE · OVERWORLD</p>
+    <div class="q-card" id="gameCard">
+      <span class="chip q-cat" id="qCategory" style="background:#3f7d2c">Mixed</span>
+      <p class="phase-label" id="phaseLabel">Get ready…</p>
+      <h2 class="q-prompt" id="qPrompt">…</h2>
+      <div class="timer-track" aria-hidden="true"><div class="timer-fill" id="timerFill"></div></div>
+      <div class="timer-text"><span id="timerText">25s</span><span id="attemptsText"></span></div>
+      <form class="answer-row" id="answerForm" autocomplete="off">
+        <label class="sr-only" for="answerInput">Your answer</label>
+        <input class="answer-input" id="answerInput" type="text" placeholder="Type an answer…" disabled>
+        <button class="mc-btn primary" id="submitBtn" type="submit" disabled>⛏ DIG IT</button>
+      </form>
+      <p class="feedback info" id="feedback" aria-live="polite"></p>
+      <div class="reveal" id="revealPanel">
+        <span class="tier-badge" id="revealTier">—</span>
+        <h3 id="revealTitle">—</h3>
+        <p id="revealText">—</p>
+        <p id="revealExamples"></p>
+        <button class="mc-btn primary" id="nextBtn" type="button">Next signal ▶</button>
+      </div>
+    </div>
+    <div class="game-foot">
+      <div class="game-mascot">
+        <svg class="mascot-svg" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="7" y="1" width="10" height="2" fill="#f9d43c"/><rect x="5" y="3" width="14" height="2" fill="#e8b98a"/>
+          <rect x="11" y="1" width="2" height="2" fill="#4ee6e0"/><rect x="7" y="5" width="10" height="5" fill="#e8b88a"/>
+          <rect x="9" y="7" width="2" height="2" fill="#14202e"/><rect x="13" y="7" width="2" height="2" fill="#14202e"/>
+          <rect x="10" y="9" width="4" height="1" fill="#8a5a33"/><rect x="7" y="10" width="10" height="6" fill="#26a6b8"/>
+          <rect x="8" y="16" width="3" height="4" fill="#3b3bd4"/><rect x="13" y="16" width="3" height="4" fill="#3b3bd4"/>
+          <rect x="7" y="20" width="4" height="2" fill="#4a2f1d"/><rect x="13" y="20" width="4" height="2" fill="#4a2f1d"/>
+        </svg>
+        <span class="bubble" id="bubbleGame">bip!</span>
+      </div>
+      <button class="mc-btn small danger" id="quitBtn" type="button">Abandon dive</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-result">
+  <div class="result-wrap">
+    <p class="chip" id="resModeChip" style="background:#3f7d2c">Daily Mine Dive</p>
+    <div class="result-depth"><span id="resDepth">0</span> m</div>
+    <p class="result-zone" id="resZone">SURFACE · OVERWORLD</p>
+    <p class="result-title" id="resTitle">—</p>
+    <div class="xp-track" aria-hidden="true"><div class="xp-fill" id="xpFill"></div></div>
+    <div class="xp-labels"><span id="resScore">0 pts</span><span id="resMax">max 700</span></div>
+    <div class="breakdown" id="resBreakdown"></div>
+    <div class="share-box"><pre id="shareText">—</pre></div>
+    <div class="result-actions">
+      <button class="mc-btn primary" id="shareBtn" type="button">📋 Copy result</button>
+      <button class="mc-btn" data-start="unlimited:all">∞ Unlimited</button>
+      <button class="mc-btn" data-nav="modes">🧱 Modes</button>
+      <button class="mc-btn" data-nav="home">⛏ Home</button>
+    </div>
+    <p class="countdown-line nextCountdown" style="margin-top:18px">Next dive soon…</p>
+    <p id="resFeedback" class="feedback info" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="screen" id="screen-modes">
+  <div class="page-wrap">
+    <h2 class="page-title">🧱 MODES &amp; PACKS</h2>
+    <p class="page-sub">Every mode is the same game: 7 questions, 25 seconds each, rarer answers dig deeper. <span id="dailyCardStatus"></span></p>
+    <div class="modes-grid" id="modesGrid"></div>
+  </div>
+</section>
+<section class="screen" id="screen-tnt">
+  <div class="page-wrap">
+    <h2 class="page-title">🧨 TNT PASS</h2>
+    <p class="page-sub">2–4 players, one device. Take turns naming a correct, unused answer before the fuse runs out. Wrong, repeated or too slow — lose a heart. Last miner standing (or highest score) wins.</p>
+    <div class="tnt-setup" id="tntSetup">
+      <div id="tntPlayerInputs">
+        <label>Miners</label>
+        <div class="player-row"><span class="pn">1</span><input type="text" class="tnt-name" value="Pip" maxlength="14" aria-label="Player 1 name"></div>
+        <div class="player-row"><span class="pn">2</span><input type="text" class="tnt-name" value="Alex" maxlength="14" aria-label="Player 2 name"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin:4px 0 6px">
+        <button class="mc-btn small" id="addPlayerBtn" type="button">+ Miner</button>
+        <button class="mc-btn small danger" id="removePlayerBtn" type="button">− Miner</button>
+      </div>
+      <label for="tntPackSelect">Category</label>
+      <select id="tntPackSelect">
+        <option value="minecraft">⛏️ Minecraft</option>
+        <option value="geography">🌍 Geography</option>
+        <option value="all" selected>🎲 Mixed Bag</option>
+        <option value="movies">🎬 Movies &amp; TV</option>
+        <option value="pop">✨ Pop Culture</option>
+        <option value="sports">⚽ Sports</option>
+      </select>
+      <label>Time per turn: 15 seconds · 3 hearts each · 7 prompts</label>
+      <button class="mc-btn primary big-start" id="startTntBtn" type="button" style="margin-top:10px">🧨 LIGHT THE FUSE</button>
+    </div>
+    <div class="tnt-arena" id="tntArena" hidden>
+      <div class="panel">
+        <span class="chip q-cat" id="tntCategory" style="background:#b03a2c">Minecraft</span>
+        <p class="tnt-turn" id="tntTurnLabel">—</p>
+        <div class="tnt-hearts" id="tntHearts">❤️❤️❤️</div>
+        <h3 class="q-prompt" id="tntPrompt" style="text-align:center">—</h3>
+        <div class="timer-track"><div class="timer-fill" id="tntTimerFill"></div></div>
+        <div class="timer-text"><span id="tntTimerText">15s</span><span id="tntRoundText"></span></div>
+        <p class="tnt-scores" id="tntScores"></p>
+        <form class="answer-row" id="tntForm" autocomplete="off">
+          <label class="sr-only" for="tntInput">Answer</label>
+          <input class="answer-input" id="tntInput" type="text" placeholder="Type the answer…">
+          <button class="mc-btn primary" id="tntSubmit" type="submit">PASS TNT ▶</button>
+        </form>
+        <p class="tnt-feedback" id="tntFeedback" aria-live="polite"></p>
+        <div id="tntResult" hidden>
+          <h3 class="q-prompt" id="tntWinner" style="text-align:center">—</h3>
+          <div style="text-align:center;margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button class="mc-btn primary" id="tntAgainBtn" type="button">↻ Rematch</button>
+            <button class="mc-btn" id="tntQuitBtn" type="button">Back to setup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-journal">
+  <div class="page-wrap">
+    <h2 class="page-title">📖 JOURNAL</h2>
+    <p class="page-sub">Your dives live on this device. No account, no cloud — just you and the deep.</p>
+    <div class="stats-grid" id="journalStats"></div>
+    <h2 class="page-title" style="font-size:15px">💎 DEEPEST FINDS IN THE MINE</h2>
+    <p class="page-sub" style="margin-bottom:12px">Netherite-tier examples hiding in the question pool today. Would you have found them in 25 seconds?</p>
+    <div class="best-grid" id="bestFindsGrid"></div>
+    <h2 class="page-title" style="font-size:15px">📜 YOUR DIVES</h2>
+    <div id="journalList"></div>
+    <div style="text-align:center;margin-top:14px"><button class="mc-btn small danger" id="clearJournalBtn" type="button">Clear journal</button></div>
+  </div>
+</section>
+
+<section class="screen" id="screen-how">
+  <div class="page-wrap">
+    <h2 class="page-title">? HOW TO PLAY CRAFTILLION</h2>
+    <p class="page-sub">A free rare-answer guessing game in your browser. Type answers — no multiple choice, nothing to install.</p>
+    <div class="panel">
+      <h2>The rules in one minute</h2>
+      <ul style="margin-left:22px;color:var(--dim);font-size:22px">
+        <li>A dive has <b style="color:#fff">7 questions</b>. Each asks for a name or title in a category — a capital, a film, a mob…</li>
+        <li>The question shows for <b style="color:#fff">3 seconds</b> before you can type (reading time), then you have <b style="color:#fff">25 seconds</b>.</li>
+        <li>Type <b style="color:#fff">one recognised answer</b> that fits the question. Wrong guesses don’t end the question — the clock does.</li>
+        <li>The rarer the answer, the more points — and the deeper Pip digs.</li>
+        <li>Perfect dive: <b style="color:#fff">700 points = 7,000 m</b>, from grass to bedrock.</li>
+      </ul>
+      <table class="tiers" aria-label="Rarity tiers">
+        <thead><tr><th>Tier</th><th>Points</th><th>Depth gained</th><th>Feels like</th></tr></thead>
+        <tbody id="tierTableBody"></tbody>
+      </table>
+      <p style="color:var(--dim);font-size:20px">Tiers are assigned by the editors of this fan remake based on how familiar an answer is expected to be — they are not live player percentages. Aim less obvious, stay inside the question.</p>
+    </div>
+    <div class="how-cols">
+      <div class="panel"><h2>Modes</h2><ul>
+        <li><b>Daily Mine Dive</b> — same 7 questions for everyone on a given date, seeded by the date itself.</li>
+        <li><b>Unlimited</b> — random questions, replay forever.</li>
+        <li><b>Packs</b> — Minecraft, Geography, Sports, Movies &amp; TV and Pop Culture (5 themed + 2 wildcard questions).</li>
+        <li><b>TNT Pass</b> — local hot-seat for 2–4 players: pass the TNT with a fresh correct answer or lose a heart.</li>
+      </ul></div>
+      <div class="panel"><h2>Scoring &amp; depth</h2><ul>
+        <li>Every point = <b>10 metres</b>. Depth is just your score in mining units.</li>
+        <li>Zones change as you descend: Surface → Dirt → Stone Depths → Deepslate → Bedrock.</li>
+        <li>EN and PL spellings are accepted (e.g. Warsaw / Warszawa), answers are case- and accent-insensitive, and small typos on long answers still count.</li>
+      </ul></div>
+    </div>
+    <div style="margin-top:20px">
+      <details class="faq"><summary>Is this the original Krillion?</summary><p>No. This is an independent fan-made concept that reverse-engineers the <i>mechanics</i> of a daily rare-answer quiz (7 questions · 25s · rarity tiers · depth = score) and re-skins them Minecraft-style with a different logo, name, mascot and art. It is not affiliated with Krillion, Mojang or Microsoft.</p></details>
+      <details class="faq"><summary>Why did my answer not count?</summary><p>It probably isn’t on that question’s checked list, or it fits a different question. You can keep trying until the timer ends. Countries accept common English/Polish names where relevant.</p></details>
+      <details class="faq"><summary>Does my score leave this device?</summary><p>No. Journal, settings and stats are stored only in your browser’s local storage.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div><h4>PLAY</h4>
+      <button class="linklike" data-nav="home">Daily Mine Dive</button>
+      <button class="linklike" data-start="unlimited:all">Unlimited</button>
+      <button class="linklike" data-nav="modes">All modes &amp; packs</button>
+      <button class="linklike" data-nav="tnt">TNT Pass · multiplayer</button>
+    </div>
+    <div><h4>LEARN MORE</h4>
+      <button class="linklike" data-nav="how">How to play</button>
+      <button class="linklike" data-nav="journal">Best finds &amp; journal</button>
+      <button class="linklike" data-nav="how">Rarity tiers</button>
+    </div>
+    <div><h4>CRAFTILLION</h4>
+      <button class="linklike" data-nav="home">Home</button>
+      <button class="linklike" id="footSound">Toggle sound</button>
+    </div>
+  </div>
+  <p class="disclaimer">Fan-made concept inspired by rare-answer daily quiz mechanics. Original name, logo and mascot for this remake. Not affiliated with Krillion (krillion.to), Mojang Studios or Microsoft. “Minecraft” is a trademark of Mojang Synergies AB; this page is a tribute-style remake made in the browser, with no game assets used.</p>
+</footer>
+<div class="sr-only" id="srLive" aria-live="polite"></div>
+<script>
+"use strict";
+/* Mechanics reverse-engineered from krillion.to/pl + /how-to-play:
+   7 questions/run, 3s read then 25s typing, free-text answers,
+   6 rarity tiers 10/15/30/60/85/100 pts (max 700), 1pt = 10m depth,
+   daily set seeded by date. Re-skinned: new name/logo/mascot, Minecraft layers. */
+const TIERS=[
+ {name:"Dirt",pts:10,color:"#8a5a33",icon:"🟫",feel:"Everyone says this. Barely scratches the surface."},
+ {name:"Cobblestone",pts:15,color:"#7d7d7d",icon:"⬜",feel:"Still obvious — a polite little step down."},
+ {name:"Iron",pts:30,color:"#d8d8d8",icon:"⚪",feel:"A solid, school-level answer."},
+ {name:"Gold",pts:60,color:"#d4a017",icon:"🟨",feel:"Now we are mining. Genuinely rarer."},
+ {name:"Diamond",pts:85,color:"#2fb3ad",icon:"💎",feel:"A deep cut. Most divers never swing here."},
+ {name:"Netherite",pts:100,color:"#5b4a68",icon:"⬛",feel:"Bedrock-tier obscure. Legends only."}];
+const PACKS={
+ all:{name:"Mixed Bag",icon:"🎲",color:"#3f7d2c",desc:"Every topic in the mine. A bit of everything, every dive."},
+ minecraft:{name:"Minecraft",icon:"⛏️",color:"#1f8a99",desc:"Mobs, biomes, structures and ores. Home turf."},
+ geography:{name:"Geography",icon:"🌍",color:"#2f6fb3",desc:"Capitals, countries and rivers of the world above."},
+ sports:{name:"Sports",icon:"⚽",color:"#c26a17",desc:"Champions, clubs and Olympic arenas."},
+ movies:{name:"Movies & TV",icon:"🎬",color:"#8c2b6e",desc:"Blockbuster series and famous directors."},
+ pop:{name:"Pop Culture",icon:"✨",color:"#a8892a",desc:"Pokemon, wizards, Nobel prizes and animated classics."}};
+function Q(pack,prompt,answers){return{pack:pack,prompt:prompt,answers:answers.map(function(a){return{tier:a[0],name:a[1],aliases:a[2]?a[2].split("|"):[]};})};}
+const QUESTIONS=[
+Q("minecraft","Name a Minecraft mob",[
+ [0,"Creeper"],[0,"Zombie"],[0,"Skeleton"],[0,"Enderman"],[0,"Spider"],
+ [1,"Pig"],[1,"Cow"],[1,"Sheep"],[1,"Chicken"],[1,"Wolf"],
+ [2,"Axolotl"],[2,"Panda"],[2,"Fox"],[2,"Bee"],[2,"Dolphin"],
+ [3,"Warden"],[3,"Allay"],[3,"Sniffer"],[3,"Breeze"],[3,"Bogged"],
+ [4,"Evoker"],[4,"Vindicator"],[4,"Ravager"],[4,"Illusioner"],
+ [5,"Toast","toast rabbit|easter egg rabbit"]]),
+Q("minecraft","Name a Minecraft biome",[
+ [0,"Plains"],[0,"Forest"],[0,"Desert"],[0,"Ocean"],[0,"Beach"],
+ [1,"Jungle"],[1,"Savanna"],[1,"Taiga"],[1,"Swamp"],[1,"Snowy Plains"],
+ [2,"Cherry Grove"],[2,"Mangrove Swamp"],[2,"Stony Shore"],[2,"Snowy Taiga"],[2,"River"],
+ [3,"Mushroom Fields"],[3,"Deep Dark"],[3,"Frozen Peaks"],[3,"Jagged Peaks"],
+ [4,"Old Growth Pine Taiga"],[4,"Frozen Ocean"],[4,"Warm Ocean"],
+ [5,"Deep Frozen Ocean","frozen deep ocean"]]),
+Q("minecraft","Name a Minecraft structure",[
+ [0,"Village"],[0,"Stronghold"],[0,"Abandoned Mineshaft","mineshaft"],
+ [1,"Dungeon"],[1,"Shipwreck"],[1,"Pillager Outpost"],
+ [2,"Desert Temple","desert pyramid"],[2,"Jungle Temple"],[2,"Ocean Monument","monument"],
+ [3,"Nether Fortress","fortress"],[3,"Woodland Mansion","mansion"],[3,"Bastion Remnant","bastion"],
+ [4,"End City"],[4,"Buried Treasure"],
+ [5,"Ancient City"]]),
+Q("minecraft","Name a Minecraft ore",[
+ [0,"Coal Ore","coal"],[0,"Iron Ore","iron"],[0,"Diamond Ore","diamond"],
+ [1,"Gold Ore","gold"],[1,"Redstone Ore","redstone"],[1,"Copper Ore","copper"],
+ [2,"Lapis Lazuli Ore","lapis"],[2,"Emerald Ore","emerald"],
+ [3,"Nether Quartz Ore","nether quartz|quartz ore"],
+ [4,"Nether Gold Ore","nether gold"],
+ [5,"Ancient Debris"]]),
+Q("minecraft","Name a Minecraft food",[
+ [0,"Bread"],[0,"Apple"],[0,"Cooked Beef","steak"],[0,"Cookie"],
+ [1,"Golden Carrot"],[1,"Pumpkin Pie"],[1,"Cake"],[1,"Mushroom Stew"],
+ [2,"Chorus Fruit"],[2,"Pufferfish"],[2,"Rotten Flesh"],
+ [3,"Suspicious Stew"],
+ [5,"Enchanted Golden Apple","notch apple|enchanted apple"],
+ [4,"Glow Berries"]]),
+Q("geography","Name a European capital city",[
+ [0,"Paris"],[0,"London"],[0,"Berlin"],[0,"Rome"],[0,"Madrid"],
+ [1,"Vienna"],[1,"Warsaw","warszawa"],[1,"Prague","praha"],[1,"Budapest"],[1,"Amsterdam"],
+ [2,"Stockholm"],[2,"Oslo"],[2,"Dublin"],[2,"Lisbon"],[2,"Athens"],
+ [3,"Tallinn"],[3,"Riga"],[3,"Vilnius"],[3,"Bratislava"],[3,"Ljubljana"],
+ [4,"Valletta"],[4,"Nicosia"],[4,"Sarajevo"],[4,"Skopje"],[4,"Podgorica"],
+ [5,"Vaduz"],[5,"San Marino"],[5,"Monaco"],[5,"Andorra la Vella"]]),
+Q("geography","Name a country in Africa",[
+ [0,"Egypt"],[0,"Nigeria"],[0,"Kenya"],[0,"Morocco"],[0,"Algeria"],
+ [1,"Ghana"],[1,"Ethiopia"],[1,"Tanzania"],[1,"Angola"],[1,"Sudan"],
+ [2,"Senegal"],[2,"Mali"],[2,"Zambia"],[2,"Zimbabwe"],[2,"Cameroon"],
+ [3,"Namibia"],[3,"Botswana"],[3,"Gabon"],[3,"Uganda"],[3,"South Sudan"],
+ [4,"Malawi"],[4,"Rwanda"],[4,"Burundi"],[4,"Eritrea"],[4,"Niger"],
+ [5,"Djibouti"],[5,"Lesotho"],[5,"Eswatini","swaziland"],[5,"Seychelles"],[5,"Mauritius"]]),
+Q("geography","Name a country or territory in South America",[
+ [0,"Brazil"],[0,"Argentina"],[0,"Peru"],[0,"Colombia"],
+ [1,"Chile"],[1,"Venezuela"],[1,"Ecuador"],[1,"Bolivia"],
+ [2,"Paraguay"],[2,"Uruguay"],
+ [3,"Guyana"],[4,"Suriname"],[5,"French Guiana"]]),
+Q("geography","Name an Asian capital city",[
+ [0,"Tokyo"],[0,"Beijing"],[0,"Seoul"],[0,"Bangkok"],[0,"Hanoi"],
+ [1,"Jakarta"],[1,"Manila"],[1,"Kuala Lumpur"],[1,"New Delhi","delhi"],[1,"Islamabad"],[1,"Kathmandu"],
+ [2,"Ulaanbaatar"],[2,"Thimphu"],[2,"Colombo"],[2,"Dhaka"],[2,"Tashkent"],
+ [3,"Astana"],[3,"Bishkek"],[3,"Dushanbe"],[3,"Ashgabat"],[3,"Kabul"],
+ [4,"Malé","male"],[4,"Bandar Seri Begawan"],[4,"Phnom Penh"],
+ [5,"Pyongyang"],[5,"Naypyidaw","nay pyi taw"]]),
+Q("geography","Name a major river of the world",[
+ [0,"Nile","river nile"],[0,"Amazon","amazon river"],[0,"Mississippi"],[0,"Danube"],
+ [1,"Yangtze","yangtze river|chang jiang"],[1,"Ganges","ganga"],[1,"Congo","congo river"],[1,"Mekong"],
+ [2,"Volga"],[2,"Thames","river thames"],[2,"Ebro"],[2,"Zambezi"],
+ [3,"Brahmaputra"],[3,"Irrawaddy","ayeyarwady"],[3,"Murray","murray river"],
+ [4,"Lena"],[4,"Ob","ob river"],[4,"Yenisei"],[4,"Mackenzie"],
+ [5,"Fly River"],[5,"Sepik","sepik river"]]),
+Q("sports","Name an Olympic sport",[
+ [0,"Football","soccer"],[0,"Swimming"],[0,"Athletics"],[0,"Basketball"],[0,"Tennis"],
+ [1,"Gymnastics"],[1,"Cycling"],[1,"Boxing"],[1,"Judo"],[1,"Fencing"],
+ [2,"Rowing"],[2,"Canoeing"],[2,"Archery"],[2,"Weightlifting"],[2,"Badminton"],
+ [3,"Handball"],[3,"Volleyball"],[3,"Table Tennis"],[3,"Wrestling"],
+ [4,"Artistic Swimming"],[4,"Trampoline"],[4,"Breaking","breakdancing|breakdance"],
+ [5,"Modern Pentathlon"]]),
+Q("sports","Name a men’s tennis Grand Slam singles champion",[
+ [0,"Roger Federer"],[0,"Rafael Nadal"],[0,"Novak Djokovic"],[0,"Pete Sampras"],
+ [1,"Andre Agassi"],[1,"Boris Becker"],[1,"Stefan Edberg"],[1,"John McEnroe"],
+ [2,"Goran Ivanisevic"],[2,"Richard Krajicek"],[2,"Michael Chang"],[2,"Yevgeny Kafelnikov"],
+ [3,"Marat Safin"],[3,"Andy Roddick"],[3,"Lleyton Hewitt"],[3,"Juan Carlos Ferrero"],
+ [4,"Thomas Johansson"],[4,"Gaston Gaudio"],[4,"Albert Costa"],[4,"Sergi Bruguera"],
+ [5,"Manuel Santana"],[5,"Roy Emerson"],[5,"Ken Rosewall"]]),
+Q("sports","Name a Formula 1 World Champion driver",[
+ [0,"Michael Schumacher"],[0,"Lewis Hamilton"],[0,"Ayrton Senna"],[0,"Alain Prost"],
+ [1,"Sebastian Vettel"],[1,"Max Verstappen"],[1,"Niki Lauda"],[1,"Jackie Stewart"],
+ [2,"Nelson Piquet"],[2,"Mika Hakkinen"],[2,"James Hunt"],[2,"Kimi Raikkonen"],
+ [3,"Nigel Mansell"],[3,"Damon Hill"],[3,"Jacques Villeneuve"],
+ [4,"John Surtees"],[4,"Mario Andretti"],[4,"Emerson Fittipaldi"],
+ [5,"Mike Hawthorn"],[5,"Phil Hill"],[5,"Graham Hill"]]),
+Q("sports","Name a nation that has reached a FIFA World Cup final",[
+ [0,"Brazil"],[0,"Germany"],[0,"Argentina"],[0,"Italy"],[0,"France"],
+ [1,"Spain"],[1,"England"],
+ [2,"Uruguay"],
+ [3,"Netherlands"],
+ [4,"Croatia"],[4,"Hungary"],
+ [5,"Sweden"],[5,"Czechoslovakia"]]),
+Q("sports","Name a football club that has won the European Cup / Champions League",[
+ [0,"Real Madrid"],[0,"Bayern Munich","bayern"],[0,"Barcelona"],[0,"Liverpool"],
+ [1,"Manchester United"],[1,"AC Milan"],[1,"Inter Milan","inter|internazionale"],[1,"Juventus"],
+ [2,"Chelsea"],[2,"Manchester City"],[2,"Borussia Dortmund","dortmund"],[2,"Ajax"],[2,"Benfica"],[2,"Porto"],
+ [3,"Celtic"],[3,"Nottingham Forest"],[3,"Aston Villa"],[3,"PSV Eindhoven"],[3,"Red Star Belgrade"],
+ [4,"Feyenoord"],[4,"Hamburg","hamburger sv|hsv"],
+ [5,"Steaua Bucuresti"]]),
+Q("movies","Name a film in the Harry Potter series",[
+ [0,"Harry Potter and the Philosopher’s Stone","philosophers stone|sorcerers stone|harry potter and the sorcerer stone"],
+ [1,"Harry Potter and the Chamber of Secrets"],
+ [1,"Harry Potter and the Prisoner of Azkaban"],
+ [1,"Harry Potter and the Goblet of Fire"],
+ [1,"Harry Potter and the Order of the Phoenix"],
+ [2,"Harry Potter and the Half-Blood Prince"],
+ [2,"Harry Potter and the Deathly Hallows Part 1"],
+ [2,"Harry Potter and the Deathly Hallows Part 2"],
+ [3,"Fantastic Beasts and Where to Find Them","fantastic beasts"],
+ [5,"Harry Potter 20th Anniversary: Return to Hogwarts","return to hogwarts"]]),
+Q("movies","Name a James Bond film (Eon series)",[
+ [0,"Goldfinger"],[0,"Skyfall"],[0,"Casino Royale"],[0,"GoldenEye"],[0,"Dr. No","doctor no"],
+ [1,"Moonraker"],[1,"Die Another Day"],[1,"Octopussy"],[1,"The Spy Who Loved Me"],
+ [2,"For Your Eyes Only"],[2,"Licence to Kill"],[2,"Tomorrow Never Dies"],[2,"Quantum of Solace"],
+ [3,"Live and Let Die"],[3,"Diamonds Are Forever"],
+ [4,"The Man with the Golden Gun"],[4,"A View to a Kill"],
+ [5,"On Her Majesty’s Secret Service","on her majestys secret service"]]),
+Q("movies","Name a Star Wars film",[
+ [0,"A New Hope","star wars episode iv"],[0,"The Empire Strikes Back"],
+ [0,"Return of the Jedi"],[0,"The Force Awakens"],
+ [1,"The Phantom Menace"],[1,"Revenge of the Sith"],[1,"Rogue One"],
+ [2,"Attack of the Clones"],[2,"The Last Jedi"],[3,"Solo"],
+ [4,"The Rise of Skywalker"],[5,"The Clone Wars"]]),
+Q("movies","Name a Marvel Cinematic Universe film",[
+ [0,"Iron Man"],[0,"The Avengers","avengers"],[0,"Spider-Man: No Way Home","no way home"],[0,"Black Panther"],
+ [1,"Captain America: Civil War","civil war"],[1,"Thor: Ragnarok","ragnarok"],[1,"Guardians of the Galaxy"],[1,"Doctor Strange"],
+ [2,"Ant-Man"],[2,"Shang-Chi and the Legend of the Ten Rings","shang-chi"],[2,"Eternals"],[2,"Captain Marvel"],
+ [3,"Black Widow"],[3,"Thor: The Dark World","the dark world"],[3,"Iron Man 2"],
+ [5,"The Incredible Hulk"]]),
+Q("movies","Name a film directed by Steven Spielberg",[
+ [0,"Jurassic Park"],[0,"E.T. the Extra-Terrestrial","e.t.|et the extra terrestrial"],[0,"Jaws"],[0,"Raiders of the Lost Ark"],[0,"Saving Private Ryan"],
+ [1,"Schindler’s List","schindlers list"],[1,"Catch Me If You Can"],[1,"War of the Worlds"],[1,"Minority Report"],
+ [2,"A.I. Artificial Intelligence","ai artificial intelligence"],[2,"Munich"],[2,"The Color Purple"],[2,"Empire of the Sun"],
+ [3,"1941"],[3,"Always"],[3,"The Sugarland Express"],
+ [4,"Duel"],
+ [5,"Amistad"]]),
+Q("pop","Name a Pokémon from the first generation (Kanto)",[
+ [0,"Pikachu"],[0,"Charizard"],[0,"Bulbasaur"],[0,"Mewtwo"],[0,"Eevee"],
+ [1,"Gengar"],[1,"Snorlax"],[1,"Lapras"],[1,"Alakazam"],[1,"Machamp"],
+ [2,"Ditto"],[2,"Porygon"],[2,"Jynx"],[2,"Electabuzz"],[2,"Magmar"],
+ [3,"Farfetch’d","farfetchd"],[3,"Mr. Mime","mr mime"],[3,"Lickitung"],[3,"Tangela"],
+ [4,"Parasect"],[4,"Venomoth"],[4,"Goldeen"],
+ [5,"Shellder"],[5,"Krabby"]]),
+Q("pop","Name a Beatles album",[
+ [0,"Abbey Road"],[0,"Revolver"],[0,"Sgt. Pepper’s Lonely Hearts Club Band","sgt pepper|sergeant pepper"],
+ [1,"Help!","help"],[1,"Rubber Soul"],[1,"A Hard Day’s Night","a hard days night"],
+ [2,"Magical Mystery Tour"],[2,"Let It Be"],[2,"Yellow Submarine"],
+ [3,"Please Please Me"],[3,"With the Beatles"],[3,"Beatles for Sale"],
+ [4,"Past Masters"],[4,"Live at the BBC"],
+ [5,"Anthology"]]),
+Q("pop","Name a Disney animated film",[
+ [0,"The Lion King"],[0,"Frozen"],[0,"Snow White and the Seven Dwarfs","snow white"],[0,"Beauty and the Beast"],[0,"Aladdin"],
+ [1,"The Little Mermaid"],[1,"Tarzan"],[1,"Hercules"],[1,"Mulan"],
+ [2,"The Hunchback of Notre Dame","hunchback of notre dame"],[2,"Pocahontas"],[2,"The Emperor’s New Groove","emperors new groove"],
+ [3,"Treasure Planet"],[3,"Atlantis: The Lost Empire","atlantis"],[3,"Home on the Range"],
+ [4,"Chicken Little"],[4,"Meet the Robinsons"],[4,"Bolt"],
+ [5,"The Black Cauldron"]]),
+Q("pop","Name a Nobel Prize in Literature winner",[
+ [0,"Ernest Hemingway"],[0,"William Faulkner"],[0,"Gabriel García Márquez","gabriel garcia marquez"],[0,"Toni Morrison"],
+ [1,"Rudyard Kipling"],[1,"George Bernard Shaw"],[1,"Rabindranath Tagore"],[1,"Thomas Mann"],[1,"Hermann Hesse"],
+ [2,"Sinclair Lewis"],[2,"Pearl S. Buck","pearl buck"],[2,"John Steinbeck"],[2,"Albert Camus"],
+ [3,"Samuel Beckett"],[3,"William Golding"],[3,"Doris Lessing"],[3,"Mario Vargas Llosa"],
+ [4,"Patrick Modiano"],[4,"Svetlana Alexievich"],[4,"Kazuo Ishiguro"],[4,"Olga Tokarczuk"],
+ [5,"Jon Fosse"],[5,"Abdulrazak Gurnah"],[5,"Peter Handke"]]),
+Q("pop","Name a Hogwarts professor",[
+ [0,"Albus Dumbledore","dumbledore"],[0,"Severus Snape","snape"],[0,"Minerva McGonagall","mcgonagall"],[0,"Rubeus Hagrid","hagrid"],
+ [1,"Remus Lupin","lupin"],[1,"Alastor Moody","moody"],[1,"Dolores Umbridge","umbridge"],
+ [2,"Gilderoy Lockhart","lockhart"],[2,"Sybill Trelawney","trelawney"],[2,"Filius Flitwick","flitwick"],[2,"Pomona Sprout","sprout"],
+ [3,"Aurora Sinistra","sinistra"],[3,"Bathsheda Babbling","babbling"],
+ [4,"Alecto Carrow"],[4,"Amycus Carrow"],
+ [5,"Cuthbert Binns","binns"]]),
+Q("all","Name a chemical element",[
+ [0,"Oxygen"],[0,"Gold"],[0,"Iron"],[0,"Carbon"],[0,"Helium"],
+ [1,"Sodium"],[1,"Calcium"],[1,"Potassium"],[1,"Silver"],[1,"Copper"],
+ [2,"Tungsten"],[2,"Cobalt"],[2,"Nickel"],[2,"Zinc"],[2,"Tin"],
+ [3,"Osmium"],[3,"Iridium"],[3,"Rhenium"],[3,"Hafnium"],
+ [4,"Lutetium"],[4,"Yttrium"],
+ [5,"Berkelium"],[5,"Californium"],[5,"Einsteinium"],[5,"Flerovium"]]),
+Q("all","Name a work by William Shakespeare",[
+ [0,"Romeo and Juliet"],[0,"Hamlet"],[0,"Macbeth"],[0,"Othello"],
+ [1,"King Lear"],[1,"A Midsummer Night’s Dream","midsummer nights dream"],[1,"The Tempest"],[1,"Much Ado About Nothing"],
+ [2,"Twelfth Night"],[2,"As You Like It"],[2,"Antony and Cleopatra"],[2,"Coriolanus"],
+ [3,"Timon of Athens"],[3,"Pericles"],[3,"Cymbeline"],[3,"Titus Andronicus"],
+ [4,"The Two Gentlemen of Verona","two gentlemen of verona"],[4,"The Merry Wives of Windsor","merry wives of windsor"],
+ [5,"Troilus and Cressida"]]),
+Q("all","Name a major desert of the world",[
+ [0,"Sahara"],[0,"Gobi"],[0,"Mojave"],
+ [1,"Kalahari"],[1,"Namib"],[1,"Atacama"],[1,"Simpson Desert"],
+ [2,"Sonoran Desert"],[2,"Chihuahuan Desert"],[2,"Rub' al Khali","empty quarter|rub al khali"],[2,"Arabian Desert"],[2,"Libyan Desert"],
+ [3,"Danakil Desert"],[3,"Dasht-e Kavir"],[3,"Taklamakan"],
+ [4,"Syrian Desert"],[4,"Great Victoria Desert"],
+ [5,"Sechura Desert"]]),
+Q("all","Name a musical instrument",[
+ [0,"Piano"],[0,"Guitar"],[0,"Violin"],[0,"Trumpet"],[0,"Drums","drum"],
+ [1,"Flute"],[1,"Clarinet"],[1,"Cello"],[1,"Saxophone"],[1,"Harp"],
+ [2,"Oboe"],[2,"Bassoon"],[2,"French Horn"],[2,"Viola"],[2,"Banjo"],
+ [3,"Mandolin"],[3,"Ukulele"],[3,"Dulcimer"],[3,"Balalaika"],
+ [4,"Theremin"],[4,"Ondes Martenot"],[4,"Handpan","hang drum"],
+ [5,"Hurdy-Gurdy","hurdy gurdy"],[5,"Nyckelharpa"]]),
+Q("all","Name a novel by Jane Austen",[
+ [0,"Pride and Prejudice"],
+ [1,"Emma"],[1,"Sense and Sensibility"],
+ [2,"Persuasion"],[2,"Mansfield Park"],
+ [4,"Northanger Abbey"],[5,"Sanditon"]])
+];
+const ALL_QUESTIONS=QUESTIONS;
+const RUN_LENGTH=7,READ_TIME=3000,ANSWER_TIME=25000;
+const $=function(id){return document.getElementById(id);};
+function pad2(n){return String(n).padStart(2,"0");}
+function shuffle(arr,rng){const a=arr.slice();rng=rng||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hashSeed(str){let h=2166136261>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function mulberry32(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function normalize(s){
+ return String(s==null?"":s).toLowerCase()
+ .replace(/ł/g,"l").replace(/đ/g,"d").replace(/ø/g,"o").replace(/æ/g,"ae").replace(/œ/g,"oe")
+ .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+ .replace(/[’‘`´]/g,"").replace(/[^a-z0-9]+/g," ")
+ .trim().replace(/\s+/g," ").replace(/^the\s+/,"");
+}
+function editDistance(a,b){
+ const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+ let prev=[],cur=[];for(let j=0;j<=n;j++)prev[j]=j;
+ for(let i=1;i<=m;i++){cur[0]=i;for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+c);}const t=prev;prev=cur;cur=t;}
+ return prev[n];
+}
+function answerForms(e){return[e.name].concat(e.aliases).map(normalize).filter(Boolean);}
+function buildLookup(q){
+ if(q._lookup)return q._lookup;
+ const direct=new Map(),surname=new Map(),amb=new Set();
+ q.answers.forEach(function(entry){
+  answerForms(entry).forEach(function(f){if(!direct.has(f))direct.set(f,entry);});
+  const words=normalize(entry.name).split(" ").filter(Boolean);
+  const last=words[words.length-1];
+  if(words.length>1&&last.length>=3){
+   if(surname.has(last)&&surname.get(last)!==entry)amb.add(last);else surname.set(last,entry);
+  }
+ });
+ amb.forEach(function(w){surname.delete(w);});
+ q._lookup={direct:direct,surname:surname};return q._lookup;
+}
+function findMatch(q,raw){
+ const norm=normalize(raw);if(!norm)return null;
+ const lk=buildLookup(q);
+ if(lk.direct.has(norm))return lk.direct.get(norm);
+ if(lk.surname.has(norm))return lk.surname.get(norm);
+ let best=null,bestD=99;
+ q.answers.forEach(function(entry){
+  answerForms(entry).forEach(function(f){
+   if(f.length<7)return;
+   const d=editDistance(norm,f),lim=f.length>11?2:1;
+   if(d<=lim&&d<bestD){bestD=d;best=entry;}
+  });
+ });
+ return best;
+}
+function maxForQuestions(qs){return qs.reduce(function(s,q){return s+Math.max.apply(null,q.answers.map(function(a){return TIERS[a.tier].pts;}));},0);}
+function zoneForDepth(d){
+ const zones=[[7000,"BEDROCK · THE VOID EDGE"],[5500,"ANCIENT DEBRIS VEIN"],[4500,"REDSTONE VEINS"],[3000,"DEEPSLATE ZONE"],[2000,"CAVES · SOMETHING GLINTS"],[1000,"STONE DEPTHS"],[450,"DIRT LAYER · TORCHLIGHT TAKES OVER"],[0,"SURFACE · OVERWORLD"]];
+ for(let i=0;i<zones.length;i++)if(d>=zones[i][0])return zones[i][1];
+ return zones[zones.length-1][1];
+}
+function rankTitle(depth){
+ if(depth>=7000)return "⬛ NETHERITE LEGEND — bedrock itself blushes.";
+ if(depth>=5500)return "💎 DEEPSLATE EXPERT — the deep dark fears you.";
+ if(depth>=3500)return "⛏️ DEEP DIVER — solid mining, miner.";
+ if(depth>=2000)return "🧱 STONE MINER — past the dirt, properly underground.";
+ if(depth>=700)return "🟫 DIRT DIGGER — you found the stairs down.";
+ if(depth>0)return "🌱 SURFACE SKIMMER — a gentle scratch at the top.";
+ return "🪨 STUCK ON THE SURFACE — the mountain wins this round.";
+}
+function dailyInfo(date){
+ date=date||new Date();
+ const key=date.getFullYear()+"-"+pad2(date.getMonth()+1)+"-"+pad2(date.getDate());
+ const today=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+ const epoch=new Date(2026,0,1);
+ const num=Math.max(1,Math.floor((today-epoch)/86400000)+1);
+ return{key:key,num:num};
+}
+function fmtNum(n){return Number(n).toLocaleString("en-US");}
+const JOURNAL_KEY="craftillion:journal:v1",SETTINGS_KEY="craftillion:settings:v1";
+function loadJournal(){try{const v=JSON.parse(localStorage.getItem(JOURNAL_KEY)||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}}
+function saveJournal(j){try{localStorage.setItem(JOURNAL_KEY,JSON.stringify(j.slice(0,60)));}catch(e){}}
+function loadSettings(){try{return JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}");}catch(e){return{};}}
+function saveSettings(s){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(s));}catch(e){}}
+let settings=loadSettings();let muted=!!settings.muted;
+let audioCtx=null;
+function tone(freq,dur,delay,type){
+ if(muted)return;
+ try{
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const t=audioCtx.currentTime+(delay||0);
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type||"square";o.frequency.value=freq;
+  g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+.02);
+ }catch(e){}
+}
+const sfx={
+ bip:function(){tone(880,.09,0);tone(1174,.08,.07);},
+ good:function(){tone(523,.1,0);tone(659,.1,.09);tone(784,.16,.18);},
+ bad:function(){tone(160,.22,0,"sawtooth");},
+ tick:function(){tone(1200,.05,0);},
+ pop:function(){tone(440,.07,0,"triangle");},
+ fanfare:function(){tone(523,.12,0);tone(659,.12,.12);tone(784,.12,.24);tone(1046,.3,.36);}
+};
+function updateMuteBtn(){const b=$("muteBtn");if(!b)return;b.textContent=muted?"🔇":"🔊";b.setAttribute("aria-pressed",muted?"true":"false");}
+function toggleMute(){muted=!muted;settings.muted=muted;saveSettings(settings);updateMuteBtn();if(!muted)sfx.bip();}
+const TIPS=[
+ "bip! Obvious answers = dirt tier. Dig rarer!",
+ "bip! Think of the answer nobody else will type.",
+ "bip! Surname-only answers count for people.",
+ "bip! Warszawa works too. Polish accepted!",
+ "bip! 1 point = 10 metres. Go deep or surf.",
+ "bip! The clock starts after you read. Breathe.",
+ "bip! Netherite answers hide in plain sight.",
+ "bip! Wrong guesses are free. Keep swinging!"];
+let tipIdx=0;
+function cycleTip(el){tipIdx=(tipIdx+1)%TIPS.length;if(el)el.textContent=TIPS[tipIdx];$("srLive").textContent=TIPS[tipIdx];sfx.bip();}
+let currentScreen="home";
+function stopAllTimers(){if(run&&run.timerId){clearInterval(run.timerId);run.timerId=null;}stopTntTimer();}
+function showScreenSilent(id){
+ currentScreen=id;
+ document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("active",s.id==="screen-"+id);});
+ document.querySelectorAll(".nav-btn[data-nav]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===id);});
+ window.scrollTo(0,0);
+}
+function showScreen(id){
+ stopAllTimers();
+ if(id!=="game")run=null;
+ showScreenSilent(id);
+ if(id==="home"){refreshHome();setShaft(0,0);}
+ if(id==="journal")renderJournal();
+ if(id==="modes")renderModesStatus();
+ sfx.pop();
+}
+document.querySelectorAll("[data-nav]").forEach(function(el){el.addEventListener("click",function(){showScreen(el.getAttribute("data-nav"));});});
+document.addEventListener("click",function(e){
+ const t=e.target.closest?e.target.closest("[data-start]"):null;
+ if(!t)return;
+ const p=t.getAttribute("data-start").split(":");
+ startRun(p[0],p[1]||"all");
+});
+function setShaft(depth,darkVal){
+ const shaft=$("shaft"),dark=$("darkness");
+ if(shaft)shaft.style.transform="translateY("+(-Math.min(depth,7000)*0.22)+"px)";
+ if(dark)dark.style.opacity=darkVal==null?Math.min(.45,depth/7000*.45):darkVal;
+}
+function completedToday(){
+ const key=dailyInfo().key;
+ const j=loadJournal();
+ for(let i=0;i<j.length;i++)if(j[i].mode==="daily"&&j[i].dateKey===key)return j[i];
+ return null;
+}
+function refreshHome(){
+ const d=dailyInfo();
+ $("dailyMeta").textContent="Daily Mine Dive · #"+d.num+" · "+d.key;
+ const done=completedToday();
+ const btn=$("startDailyBtn"),status=$("dailyStatus");
+ if(done){
+  btn.textContent="✔ VIEW TODAY’S DIVE — "+fmtNum(done.depth)+" m";
+  status.textContent="Done for today: "+done.score+" pts. Replay it as practice from Modes — unlimited is always open too.";
+ }else{
+  btn.textContent="▶ START DAILY DIVE";
+  status.textContent="Same 7 questions for everyone today. No account needed.";
+ }
+}
+function tickCountdowns(){
+ const now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,0);
+ let ms=mid-now;if(ms<0)ms=0;
+ const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);
+ const t=h>0?"Next dive in "+h+"h "+pad2(m)+"m":(m>0?"Next dive in "+m+"m "+pad2(s)+"s":"Next dive in "+s+"s");
+ document.querySelectorAll(".nextCountdown").forEach(function(el){el.textContent=t;});
+}
+setInterval(tickCountdowns,1000);tickCountdowns();
+const SPLASHES=["Dig deeper!","Rare = richer!","100% browser!","Watch out below!","Also try TNT Pass!","Bip!","Netherite or surf!"];
+$("splashText").textContent=SPLASHES[Math.floor(Math.random()*SPLASHES.length)];
+let run=null,lastResult=null;
+function pickQuestions(mode,pack){
+ if(mode==="daily"){
+  const rng=mulberry32(hashSeed("craftillion:"+dailyInfo().key));
+  return shuffle(ALL_QUESTIONS,rng).slice(0,RUN_LENGTH);
+ }
+ if(pack&&pack!=="all"&&PACKS[pack]){
+  const themed=shuffle(ALL_QUESTIONS.filter(function(q){return q.pack===pack;}));
+  const rest=shuffle(ALL_QUESTIONS.filter(function(q){return q.pack!==pack;}));
+  return shuffle(themed.slice(0,5).concat(rest.slice(0,2)));
+ }
+ return shuffle(ALL_QUESTIONS).slice(0,RUN_LENGTH);
+}
+function startRun(mode,pack){
+ stopAllTimers();
+ const wasDailyDone=mode==="daily"?completedToday():null;
+ run={mode:mode,pack:pack||"all",saveAsDaily:mode==="daily"&&!wasDailyDone,
+  dailyNum:dailyInfo().num,dateKey:dailyInfo().key,
+  questions:pickQuestions(mode,pack||"all"),idx:0,score:0,depth:0,results:[],attempts:0,
+  phase:"read",deadline:0,timerId:null,locked:false,matched:null,lastTickSec:-1};
+ run.max=maxForQuestions(run.questions);
+ showScreenSilent("game");
+ renderSlots();loadQuestion();sfx.bip();
+}
+function renderSlots(){
+ const wrap=$("roundSlots");wrap.innerHTML="";
+ run.questions.forEach(function(q,i){
+  const d=document.createElement("div");d.className="rslot";
+  const res=run.results[i];
+  if(res){d.style.background=res.tier>=0?TIERS[res.tier].color:"#8c2b20";d.textContent=res.tier>=0?TIERS[res.tier].icon:"✕";}
+  else if(i===run.idx){d.classList.add("current");d.textContent="⛏";}
+  else d.textContent=String(i+1);
+  wrap.appendChild(d);
+ });
+ $("hudRound").textContent="Signal "+Math.min(run.idx+1,run.questions.length)+"/"+run.questions.length;
+}
+function updateHUD(){
+ $("hudDepth").textContent=fmtNum(run.depth);
+ $("hudScore").textContent=fmtNum(run.score);
+ $("zoneLabel").textContent=zoneForDepth(run.depth);
+ setShaft(run.depth);
+}
+function loadQuestion(){
+ const q=run.questions[run.idx];
+ run.locked=false;run.matched=null;run.attempts=0;run.lastTickSec=-1;
+ const pack=PACKS[q.pack]||PACKS.all;
+ const cat=$("qCategory");
+ cat.textContent=pack.icon+" "+pack.name;cat.style.background=pack.color;
+ $("qPrompt").textContent=q.prompt;
+ $("revealPanel").classList.remove("show");
+ $("feedback").className="feedback info";$("feedback").textContent="";
+ $("attemptsText").textContent="";
+ const input=$("answerInput");
+ input.value="";input.disabled=true;input.placeholder="Read the question…";
+ $("submitBtn").disabled=true;
+ $("bubbleGame").textContent="bip!";
+ updateHUD();renderSlots();
+ startPhase("read",READ_TIME);
+}
+function startPhase(phase,ms){
+ if(run.timerId)clearInterval(run.timerId);
+ run.phase=phase;run.deadline=Date.now()+ms;run.lastTickSec=-1;
+ run.timerId=setInterval(tickTimer,100);
+ tickTimer();
+}
+function tickTimer(){
+ if(!run)return;
+ const left=Math.max(0,run.deadline-Date.now());
+ const total=run.phase==="read"?READ_TIME:ANSWER_TIME;
+ const pct=Math.min(100,left/total*100);
+ const fill=$("timerFill");
+ fill.style.width=pct+"%";
+ if(run.phase==="read"){
+  const secs=Math.ceil(left/1000);
+  $("timerText").textContent="get ready…";
+  $("phaseLabel").textContent="👀 Read! You can type in "+secs+"…";
+  fill.classList.remove("urgent");
+  if(left<=0)beginAnswering();
+ }else if(run.phase==="answer"){
+  const secs=Math.ceil(left/1000);
+  $("timerText").textContent=secs+"s left";
+  $("phaseLabel").textContent="⛏ Type one correct answer";
+  fill.classList.toggle("urgent",secs<=5);
+  if(secs<=3&&secs>0&&run.lastTickSec!==secs){run.lastTickSec=secs;sfx.tick();}
+  if(left<=0)revealAnswer(null,"time");
+ }
+}
+function beginAnswering(){
+ if(!run||run.phase!=="read")return;
+ const input=$("answerInput");
+ input.disabled=false;input.placeholder="Type an answer…";
+ $("submitBtn").disabled=false;
+ const fb=$("feedback");fb.className="feedback info";
+ fb.textContent="Clock’s running, miner. Enter / DIG IT when ready.";
+ startPhase("answer",ANSWER_TIME);
+ setTimeout(function(){if(run&&run.phase==="answer"&&!run.locked)input.focus();},30);
+}
+function submitCurrent(){
+ if(!run||run.phase!=="answer"||run.locked)return;
+ const input=$("answerInput");
+ const raw=input.value.trim();
+ if(!raw){
+  const fb=$("feedback");fb.className="feedback bad";
+  fb.textContent="Type something first — even a wild guess beats the clock.";
+  return;
+ }
+ const q=run.questions[run.idx];
+ const hit=findMatch(q,raw);
+ if(hit){run.matched=hit;revealAnswer(hit,"hit");}
+ else{
+  run.attempts++;
+  $("attemptsText").textContent=run.attempts+" miss"+(run.attempts>1?"es":"")+" — keep digging";
+  const fb=$("feedback");fb.className="feedback bad";
+  const lines=["Not on this question’s list. The clock is still running — try another!","That block doesn’t fit here, miner. Think rarer?","No match… but wrong guesses are free. Keep swinging!"];
+  fb.textContent=lines[Math.min(run.attempts-1,lines.length-1)];
+  $("bubbleGame").textContent=run.attempts>2?"bip? think rarer…":"bip?";
+  input.classList.remove("shake");void input.offsetWidth;input.classList.add("shake");
+  input.select();sfx.bad();
+ }
+}
+function revealAnswer(hit,reason){
+ if(!run||run.locked)return;
+ run.locked=true;
+ if(run.timerId){clearInterval(run.timerId);run.timerId=null;}
+ const q=run.questions[run.idx];
+ const input=$("answerInput");
+ input.disabled=true;$("submitBtn").disabled=true;
+ $("timerFill").classList.remove("urgent");
+ let tierIdx=-1,pts=0;
+ if(hit){tierIdx=hit.tier;pts=TIERS[tierIdx].pts;}
+ run.score+=pts;run.depth=run.score*10;
+ const yourAnswer=hit?hit.name:(input.value.trim()||"(no answer)");
+ run.results[run.idx]={prompt:q.prompt,pack:q.pack,answer:yourAnswer,raw:input.value.trim(),tier:tierIdx,pts:pts};
+ const badge=$("revealTier");
+ if(hit){
+  badge.textContent=TIERS[tierIdx].icon+" "+TIERS[tierIdx].name.toUpperCase()+" · +"+pts+" pts · +"+(pts*10)+" m";
+  badge.style.background=TIERS[tierIdx].color;
+  $("revealTitle").textContent="“"+hit.name+"” — that’s a hit!";
+  const rt=$("revealText");rt.innerHTML="";
+  rt.appendChild(document.createTextNode("Takes Pip to "+fmtNum(run.depth)+" m. "+TIERS[tierIdx].feel+" "));
+  const b=document.createElement("b");b.textContent=TIERS[tierIdx].name+" tier.";rt.appendChild(b);
+  $("bubbleGame").textContent=tierIdx>=4?"bip!! shiny!":(tierIdx>=2?"bip! deep!":"bip. shallow…");
+  const fb=$("feedback");fb.className="feedback good";fb.textContent="⛏ Hit! +"+pts+" pts.";
+  sfx.good();
+ }else{
+  badge.textContent="✕ NO MATCH · +0 pts";badge.style.background="#8c2b20";
+  $("revealTitle").textContent=reason==="time"?"Time’s up — no answer dug up.":"No recognised answer found.";
+  $("revealText").textContent="0 points this signal. The rarest answers below are worth a second look for tomorrow.";
+  $("bubbleGame").textContent="bip… deeper next time.";
+  const fb=$("feedback");fb.className="feedback bad";fb.textContent="✕ 0 pts — see the rare examples below.";
+  sfx.bad();
+ }
+ const rarest=q.answers.slice().sort(function(a,b){return b.tier-a.tier||a.name.localeCompare(b.name);}).slice(0,4);
+ const ex=$("revealExamples");ex.innerHTML="";
+ const lead=document.createElement("b");lead.textContent="Rarest on this list: ";ex.appendChild(lead);
+ ex.appendChild(document.createTextNode(rarest.map(function(a){return a.name+" ("+TIERS[a.tier].name+", "+TIERS[a.tier].pts+")";}).join(" · ")));
+ $("nextBtn").textContent=run.idx>=run.questions.length-1?"See my depth 🏆":"Next signal ▶";
+ $("revealPanel").classList.add("show");
+ updateHUD();renderSlots();
+ setTimeout(function(){const nb=$("nextBtn");if(nb)nb.focus();},40);
+}
+function nextQuestion(){
+ if(!run)return;sfx.pop();
+ if(run.idx>=run.questions.length-1){finishRun();return;}
+ run.idx++;loadQuestion();
+}
+function finishRun(){
+ if(run.timerId){clearInterval(run.timerId);run.timerId=null;}
+ const result={ts:Date.now(),mode:run.saveAsDaily?"daily":(run.mode==="daily"?"daily-practice":run.mode),
+  pack:run.pack,dailyNum:run.dailyNum,dateKey:run.dateKey,score:run.score,depth:run.depth,max:run.max,results:run.results};
+ const j=loadJournal();j.unshift(result);saveJournal(j);
+ showResult(result);
+}
+function resultModeLabel(r){
+ if(r.mode==="daily"||r.mode==="daily-practice")return"Daily Mine Dive #"+r.dailyNum;
+ if(r.pack&&r.pack!=="all"&&PACKS[r.pack])return PACKS[r.pack].name+" Pack";
+ return"Unlimited Dive";
+}
+function showResult(r){
+ showScreenSilent("result");
+ $("resModeChip").textContent=(PACKS[r.pack]?PACKS[r.pack].icon+" ":"⛏ ")+resultModeLabel(r);
+ $("resDepth").textContent=fmtNum(r.depth);
+ $("resZone").textContent=zoneForDepth(r.depth);
+ const pct=r.max?Math.round(r.score/r.max*100):0;
+ $("resScore").textContent=fmtNum(r.score)+" pts · "+pct+"% of max";
+ $("resMax").textContent="max "+fmtNum(r.max)+" pts = "+fmtNum(r.max*10)+" m";
+ $("resTitle").textContent=rankTitle(r.depth);
+ const bd=$("resBreakdown");bd.innerHTML="";
+ r.results.forEach(function(res,i){
+  const row=document.createElement("div");row.className="bd-row";
+  const sw=document.createElement("div");sw.className="bd-tier";
+  if(res.tier>=0){sw.style.background=TIERS[res.tier].color;sw.textContent=TIERS[res.tier].icon;}
+  else{sw.style.background="#8c2b20";sw.textContent="✕";}
+  const main=document.createElement("div");main.className="bd-main";
+  const qp=document.createElement("div");qp.className="bd-q";qp.textContent=(i+1)+". "+res.prompt;
+  const ap=document.createElement("div");ap.className="bd-a";ap.textContent=res.answer;
+  main.appendChild(qp);main.appendChild(ap);
+  const pts=document.createElement("div");pts.className="bd-pts";
+  pts.textContent=res.tier>=0?"+"+res.pts:"0";
+  const small=document.createElement("small");small.textContent=res.tier>=0?TIERS[res.tier].name+" · "+(res.pts*10)+" m":"missed";
+  pts.appendChild(small);
+  row.appendChild(sw);row.appendChild(main);row.appendChild(pts);
+  bd.appendChild(row);
+ });
+ const squares=r.results.map(function(res){return res.tier>=0?TIERS[res.tier].icon:"❌";}).join("");
+ $("shareText").textContent="CRAFTILLION "+resultModeLabel(r)+"\n"+squares+"\n"+fmtNum(r.depth)+" m · "+fmtNum(r.score)+"/"+fmtNum(r.max)+" pts · "+zoneForDepth(r.depth)+"\n7 questions · rarer answers dig deeper ⛏";
+ $("resFeedback").textContent="";
+ $("xpFill").style.width="0%";
+ setShaft(r.depth||0);
+ setTimeout(function(){$("xpFill").style.width=(r.max?(r.score/r.max*100):0)+"%";},60);
+ if(r.depth>0)sfx.fanfare();else sfx.bad();
+ lastResult=r;
+}
+$("shareBtn").addEventListener("click",function(){
+ const txt=$("shareText").textContent;
+ const done=function(){const f=$("resFeedback");f.textContent="📋 Copied! Paste it anywhere to brag responsibly.";f.className="feedback good";sfx.pop();};
+ const fail=function(){const f=$("resFeedback");f.textContent="Copy blocked by the browser — select the box above and copy manually.";f.className="feedback info";};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fail();});}
+ else fail();
+});
+$("answerForm").addEventListener("submit",function(e){e.preventDefault();submitCurrent();});
+$("nextBtn").addEventListener("click",nextQuestion);
+$("quitBtn").addEventListener("click",function(){stopAllTimers();run=null;showScreen("home");});
+$("startDailyBtn").addEventListener("click",function(){
+ const done=completedToday();
+ if(done){lastResult=done;showResult(done);}else startRun("daily","all");
+});
+$("mascotBtnHome").addEventListener("click",function(){cycleTip($("bubbleHome"));});
+$("muteBtn").addEventListener("click",toggleMute);
+$("footSound").addEventListener("click",toggleMute);
+const MODE_DEFS=[
+ {id:"daily",mode:"daily",pack:"all",icon:"🌍",name:"Daily Mine Dive",desc:"The classic: today’s 7 questions, same for everyone. One sealed run per day counts."},
+ {id:"unlim",mode:"unlimited",pack:"all",icon:"♾️",name:"Unlimited Dive",desc:"Random questions from the full pool. Endless practice, no limits."},
+ {id:"mc",mode:"pack",pack:"minecraft",icon:"⛏️",name:"Minecraft Pack",desc:"Mobs, biomes, structures, ores and food. 5 themed + 2 wildcard questions."},
+ {id:"geo",mode:"pack",pack:"geography",icon:"🌍",name:"Geography Pack",desc:"Capitals, countries and great rivers. 5 themed + 2 wildcards."},
+ {id:"sport",mode:"pack",pack:"sports",icon:"⚽",name:"Sports Pack",desc:"Champions, clubs and Olympic fields. 5 themed + 2 wildcards."},
+ {id:"movie",mode:"pack",pack:"movies",icon:"🎬",name:"Movies & TV Pack",desc:"Blockbuster franchises and legendary directors. 5 + 2."},
+ {id:"pop",mode:"pack",pack:"pop",icon:"✨",name:"Pop Culture Pack",desc:"Pokemon, Hogwarts, Nobel laureates. 5 + 2 wildcards."},
+ {id:"tnt",mode:null,pack:"minecraft",icon:"🧨",name:"TNT Pass",desc:"Local multiplayer hot-seat: pass the TNT or lose a heart. 2–4 players."}];
+function renderModes(){
+ const grid=$("modesGrid");grid.innerHTML="";
+ MODE_DEFS.forEach(function(d){
+  const card=document.createElement("div");card.className="mode-card";
+  const ic=document.createElement("div");ic.className="mc";ic.textContent=d.icon;
+  const h=document.createElement("h3");h.textContent=d.name.toUpperCase();
+  const p=document.createElement("p");p.textContent=d.desc;
+  const meta=document.createElement("div");meta.className="meta";
+  meta.textContent=d.id==="daily"?"Daily #"+dailyInfo().num:"7 questions · max 700 pts if all Netherite";
+  const btn=document.createElement("button");btn.className="mc-btn primary small";btn.type="button";btn.style.marginTop="6px";
+  if(d.mode){
+   btn.textContent=d.id==="daily"&&completedToday()?"↻ Replay (practice)":"▶ PLAY";
+   btn.addEventListener("click",function(){startRun(d.mode,d.pack);});
+  }else{
+   btn.textContent="🧨 PLAYERS";btn.addEventListener("click",function(){showScreen("tnt");});
+  }
+  card.appendChild(ic);card.appendChild(h);card.appendChild(p);card.appendChild(meta);card.appendChild(btn);
+  grid.appendChild(card);
+ });
+}
+function renderModesStatus(){
+ const done=completedToday();
+ $("dailyCardStatus").textContent=done?"Today’s Daily #"+dailyInfo().num+" is done ("+fmtNum(done.depth)+" m) — replays count as practice.":"Today’s Daily #"+dailyInfo().num+" is open.";
+ renderModes();
+}
+function journalDate(ts){
+ const d=new Date(ts);
+ return pad2(d.getMonth()+1)+"/"+pad2(d.getDate())+"/"+d.getFullYear()+" "+pad2(d.getHours())+":"+pad2(d.getMinutes());
+}
+function renderBestFinds(){
+ const rng=mulberry32(hashSeed("craftillion:best:"+dailyInfo().key));
+ const deep=[];
+ ALL_QUESTIONS.forEach(function(q){q.answers.filter(function(a){return a.tier===5;}).forEach(function(a){deep.push({q:q.prompt,a:a.name});});});
+ const picks=shuffle(deep,rng).slice(0,6);
+ const grid=$("bestFindsGrid");grid.innerHTML="";
+ picks.forEach(function(p){
+  const c=document.createElement("div");c.className="best-card";
+  const qq=document.createElement("div");qq.className="b-q";qq.textContent=p.q;
+  const aa=document.createElement("div");aa.className="b-a";aa.textContent="⬛ "+p.a;
+  c.appendChild(qq);c.appendChild(aa);grid.appendChild(c);
+ });
+}
+function renderJournal(){
+ const j=loadJournal();
+ const stats=$("journalStats");stats.innerHTML="";
+ const bestDepth=j.reduce(function(m,x){return Math.max(m,x.depth||0);},0);
+ const bestScore=j.reduce(function(m,x){return Math.max(m,x.score||0);},0);
+ const netherites=j.reduce(function(n,x){return n+(x.results||[]).filter(function(r){return r.tier===5;}).length;},0);
+ [["Dives",String(j.length)],["Best depth",fmtNum(bestDepth)+" m"],["Best score",fmtNum(bestScore)+" pts"],["Netherite finds",String(netherites)]].forEach(function(pair){
+  const c=document.createElement("div");c.className="stat-card";
+  const vv=document.createElement("div");vv.className="v";vv.textContent=pair[1];
+  const ll=document.createElement("div");ll.className="l";ll.textContent=pair[0];
+  c.appendChild(vv);c.appendChild(ll);stats.appendChild(c);
+ });
+ renderBestFinds();
+ const list=$("journalList");list.innerHTML="";
+ if(!j.length){
+  const e=document.createElement("div");e.className="empty-state";
+  e.textContent="No dives yet. The shaft is waiting — start today’s Daily Mine Dive!";
+  list.appendChild(e);return;
+ }
+ j.slice(0,20).forEach(function(entry){
+  const item=document.createElement("div");item.className="journal-item";item.title="View full result";
+  const head=document.createElement("div");head.className="j-head";
+  const left=document.createElement("span");
+  const b=document.createElement("b");b.textContent=resultModeLabel(entry);
+  left.appendChild(b);left.appendChild(document.createTextNode(" · "+journalDate(entry.ts)));
+  const right=document.createElement("span");right.textContent=fmtNum(entry.depth)+" m · "+fmtNum(entry.score)+" pts";
+  head.appendChild(left);head.appendChild(right);
+  const ans=document.createElement("div");ans.className="j-answers";
+  ans.textContent=(entry.results||[]).map(function(r){return r.answer+(r.tier>=0?" ("+TIERS[r.tier].name+")":" (missed)");}).join(" · ");
+  item.appendChild(head);item.appendChild(ans);
+  item.addEventListener("click",function(){lastResult=entry;showResult(entry);});
+  list.appendChild(item);
+ });
+}
+$("clearJournalBtn").addEventListener("click",function(){
+ if(confirm("Clear your whole journal on this device?")){saveJournal([]);renderJournal();refreshHome();sfx.pop();}
+});
+(function buildTierTable(){
+ const tb=$("tierTableBody");if(!tb)return;
+ TIERS.forEach(function(t){
+  const tr=document.createElement("tr");
+  const td1=document.createElement("td");
+  const sw=document.createElement("span");sw.className="tier-swatch";sw.style.background=t.color;
+  td1.appendChild(sw);td1.appendChild(document.createTextNode(t.icon+" "+t.name));
+  const td2=document.createElement("td");td2.textContent=t.pts+" pts";
+  const td3=document.createElement("td");td3.textContent="+"+fmtNum(t.pts*10)+" m";
+  const td4=document.createElement("td");td4.textContent=t.feel;
+  tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);tr.appendChild(td4);
+  tb.appendChild(tr);
+ });
+})();
+let tnt=null;
+function stopTntTimer(){if(tnt&&tnt.timerId){clearInterval(tnt.timerId);tnt.timerId=null;}}
+function playerInputs(){return Array.prototype.slice.call(document.querySelectorAll(".tnt-name"));}
+function rebuildPlayerBadges(){
+ playerInputs().forEach(function(inp,i){
+  const row=inp.parentElement,badge=row.querySelector(".pn");
+  if(badge)badge.textContent=String(i+1);
+  inp.setAttribute("aria-label","Player "+(i+1)+" name");
+ });
+}
+$("addPlayerBtn").addEventListener("click",function(){
+ const inputs=playerInputs();if(inputs.length>=4)return;
+ const row=document.createElement("div");row.className="player-row";
+ const badge=document.createElement("span");badge.className="pn";badge.textContent=String(inputs.length+1);
+ const inp=document.createElement("input");inp.type="text";inp.className="tnt-name";inp.maxLength=14;
+ inp.value="Miner "+(inputs.length+1);inp.setAttribute("aria-label","Player "+(inputs.length+1)+" name");
+ row.appendChild(badge);row.appendChild(inp);
+ $("tntPlayerInputs").appendChild(row);
+ rebuildPlayerBadges();sfx.pop();
+});
+$("removePlayerBtn").addEventListener("click",function(){
+ const inputs=playerInputs();if(inputs.length<=2)return;
+ inputs[inputs.length-1].parentElement.remove();
+ rebuildPlayerBadges();sfx.pop();
+});
+function tntPool(pack){
+ if(!pack||pack==="all")return ALL_QUESTIONS;
+ return ALL_QUESTIONS.filter(function(q){return q.pack===pack;});
+}
+function startTnt(){
+ stopTntTimer();
+ const names=playerInputs().map(function(i){return i.value.trim()||"Miner";}).slice(0,4);
+ const pack=$("tntPackSelect").value;
+ const prompts=shuffle(tntPool(pack)).slice(0,7);
+ tnt={players:names.map(function(n){return{name:n,score:0,hearts:3,alive:true};}),
+  prompts:prompts,promptIdx:0,queue:[],used:new Set(),timerId:null,deadline:0,over:false,lastTickSec:-1};
+ $("tntSetup").hidden=true;$("tntArena").hidden=false;$("tntResult").hidden=true;
+ const fb=$("tntFeedback");fb.className="tnt-feedback";fb.textContent="";
+ nextTntPrompt();
+ sfx.bad();
+}
+function nextTntPrompt(){
+ if(!tnt)return;
+ if(tnt.promptIdx>=tnt.prompts.length){endTnt();return;}
+ const alive=tnt.players.filter(function(p){return p.alive;});
+ if(alive.length<=1){endTnt();return;}
+ tnt.queue=shuffle(alive);
+ tnt.used=new Set();
+ const q=tnt.prompts[tnt.promptIdx];
+ const pack=PACKS[q.pack]||PACKS.all;
+ const chip=$("tntCategory");chip.textContent=pack.icon+" "+pack.name;chip.style.background="#b03a2c";
+ $("tntPrompt").textContent=q.prompt;
+ $("tntRoundText").textContent="Prompt "+(tnt.promptIdx+1)+"/"+tnt.prompts.length;
+ tntNextTurn();
+}
+function tntCurrent(){return tnt.queue[0]||null;}
+function tntNextTurn(){
+ if(!tnt||tnt.over)return;
+ if(!tnt.queue.length){tnt.promptIdx++;nextTntPrompt();return;}
+ const p=tntCurrent();
+ $("tntTurnLabel").textContent=p.name.toUpperCase()+" — PASS THE TNT!";
+ $("tntHearts").textContent="❤️".repeat(Math.max(0,p.hearts))+"🖤".repeat(Math.max(0,3-p.hearts));
+ renderTntScores(p);
+ const inp=$("tntInput");inp.value="";inp.disabled=false;
+ $("tntSubmit").disabled=false;
+ setTimeout(function(){inp.focus();},30);
+ startTntTimer();
+}
+function renderTntScores(current){
+ const wrap=$("tntScores");wrap.innerHTML="";
+ tnt.players.forEach(function(p){
+  const d=document.createElement("span");
+  d.className="tnt-score"+(p===current?" cur":"")+(p.alive?"":" out");
+  d.textContent=p.name+" · "+p.score+" pts · "+"❤️".repeat(Math.max(0,p.hearts));
+  wrap.appendChild(d);
+ });
+}
+function startTntTimer(){
+ stopTntTimer();
+ tnt.deadline=Date.now()+15000;tnt.lastTickSec=-1;
+ tnt.timerId=setInterval(function(){
+  if(!tnt||tnt.over){stopTntTimer();return;}
+  const left=Math.max(0,tnt.deadline-Date.now());
+  $("tntTimerFill").style.width=(left/15000*100)+"%";
+  $("tntTimerFill").classList.toggle("urgent",left<=5000);
+  const secs=Math.ceil(left/1000);
+  $("tntTimerText").textContent=secs+"s";
+  if(secs<=3&&secs>0&&tnt.lastTickSec!==secs){tnt.lastTickSec=secs;sfx.tick();}
+  if(left<=0)resolveTnt(null,"time");
+ },100);
+}
+function hurtPlayer(p){p.hearts-=1;if(p.hearts<=0){p.alive=false;p.hearts=0;}}
+function resolveTnt(hit,reason){
+ if(!tnt||tnt.over)return;
+ stopTntTimer();
+ const p=tntCurrent();if(!p)return;
+ const fb=$("tntFeedback");
+ $("tntInput").disabled=true;$("tntSubmit").disabled=true;
+ let ok=false;
+ if(hit&&reason==="hit"){
+  const key=normalize(hit.name);
+  if(tnt.used.has(key)){
+   fb.className="tnt-feedback bad";
+   fb.textContent="♻️ “"+hit.name+"” was already used this prompt, "+p.name+"! Duplicate = lose a heart.";
+   hurtPlayer(p);sfx.bad();
+  }else{
+   tnt.used.add(key);p.score+=TIERS[hit.tier].pts;ok=true;
+   fb.className="tnt-feedback good";
+   fb.textContent="💥 Passed! “"+hit.name+"” ("+TIERS[hit.tier].name+", +"+TIERS[hit.tier].pts+" pts) goes to the next miner.";
+   sfx.good();
+  }
+ }else{
+  fb.className="tnt-feedback bad";
+  fb.textContent=reason==="time"?"💣 BOOM — time’s up, "+p.name+"! The TNT explodes. Lose a heart.":"💣 “"+$("tntInput").value.trim()+"” doesn’t fit, "+p.name+"! Lose a heart.";
+  hurtPlayer(p);sfx.bad();
+ }
+ tnt.queue.shift();
+ renderTntScores(null);
+ setTimeout(function(){
+  if(!tnt||tnt.over)return;
+  const alive=tnt.players.filter(function(x){return x.alive;});
+  const lastPrompt=tnt.promptIdx>=tnt.prompts.length-1;
+  if(alive.length<=1||(lastPrompt&&!tnt.queue.length)){endTnt();return;}
+  fb.className="tnt-feedback";fb.textContent="";
+  tntNextTurn();
+ },ok?900:1300);
+}
+function endTnt(){
+ if(!tnt)return;
+ tnt.over=true;stopTntTimer();
+ const alive=tnt.players.filter(function(p){return p.alive;});
+ let winner;
+ if(alive.length===1)winner=alive[0];
+ else winner=tnt.players.slice().sort(function(a,b){return b.score-a.score||b.hearts-a.hearts;})[0];
+ $("tntInput").disabled=true;$("tntSubmit").disabled=true;
+ $("tntTimerText").textContent="—";
+ $("tntTurnLabel").textContent="🧨 THE FUSE IS SPENT";
+ $("tntHearts").textContent="";
+ $("tntPrompt").textContent="🏆 "+winner.name+" wins with "+winner.score+" pts!";
+ $("tntWinner").textContent="🏆 "+winner.name+" — last miner digging!";
+ const fb=$("tntFeedback");fb.className="tnt-feedback good";
+ fb.textContent=alive.length===1&&alive[0]===winner?winner.name+" is the last miner standing. Everyone else is… crispy.":"All prompts done — "+winner.name+" tops the shaft on points.";
+ $("tntResult").hidden=false;
+ renderTntScores(null);
+ sfx.fanfare();
+}
+$("tntForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!tnt||tnt.over)return;
+ const raw=$("tntInput").value.trim();
+ if(!raw){const fb=$("tntFeedback");fb.className="tnt-feedback bad";fb.textContent="Type an answer first — the TNT is not patient.";return;}
+ const q=tnt.prompts[tnt.promptIdx];
+ const hit=findMatch(q,raw);
+ resolveTnt(hit,hit?"hit":"miss");
+});
+$("startTntBtn").addEventListener("click",startTnt);
+$("tntAgainBtn").addEventListener("click",function(){const fb=$("tntFeedback");fb.textContent="";startTnt();});
+$("tntQuitBtn").addEventListener("click",function(){
+ stopTntTimer();tnt=null;
+ $("tntArena").hidden=true;$("tntSetup").hidden=false;$("tntResult").hidden=true;
+});
+updateMuteBtn();
+refreshHome();
+renderModes();
+renderJournal();
+rebuildPlayerBadges();
+tickCountdowns();
+window.Craftillion={normalize:normalize,findMatch:findMatch,QUESTIONS:ALL_QUESTIONS,TIERS:TIERS,PACKS:PACKS,dailyInfo:dailyInfo,pickQuestions:pickQuestions,zoneForDepth:zoneForDepth,maxForQuestions:maxForQuestions};
+</script>
+</body>
+</html>
