@@ -786,6 +786,137 @@ Q("all","Name a novel by Jane Austen",[
  [4,"Northanger Abbey"],[5,"Sanditon"]])
 ];
 const ALL_QUESTIONS=QUESTIONS;
+/* --- expanded answer database: many more valid answers per question + Polish names --- */
+const EXTRA_ANSWERS={
+"Name a major river of the world":[
+[0,"Rio Grande"],[0,"Parana","parana river"],[0,"Orinoco"],
+[1,"Missouri"],[1,"Niger","niger river"],[1,"Euphrates","eufrat"],[1,"Tigris","tygrys"],[1,"Amur"],[1,"Indus","indus river"],[1,"Huang He","yellow river|zolta rzeka|huang ho"],[1,"Columbia","columbia river"],[1,"Colorado","colorado river"],
+[2,"Vistula","wisla"],[2,"Oder","odra"],[2,"Elbe","laba"],[2,"Seine","sekwana"],[2,"Loire","loara"],[2,"Rhone","rodan"],[2,"Po","pad"],[2,"Dnieper","dniepr|dnipro"],[2,"Salween","salwin"],[2,"Red River","hong ha|rzeka czerwona"],[2,"Chao Phraya"],[2,"Limpopo"],[2,"Orange River","oranje"],[2,"Yukon","jukon"],[2,"Sao Francisco"],[2,"Negro River","rio negro"],[2,"Madeira"],
+[3,"Tagus","tag|tejo"],[3,"Douro","duero"],[3,"Sava","sawa"],[3,"Tisza","tisa"],[3,"Bug"],[3,"Narew"],[3,"Warta"],[3,"San"],[3,"Fraser"],[3,"Benue"],[3,"Kavango","okavango"],[3,"Rufiji"],[3,"Shebelle","szebeli"],[3,"Pearl River","zhujiang|perlowa"],[3,"Songhua","sungari"],[3,"Krishna"],[3,"Godavari"],[3,"Narmada"],[3,"Mahanadi"],[3,"Ural","ural river"],[3,"Kolyma"],[3,"Tocantins"],[3,"Ucayali"],[3,"Maranon"],[3,"Essequibo"],[3,"Athabasca"],
+[4,"Pecos"],[4,"Brazos"],[4,"Arkansas"],[4,"Snake River"],[4,"Willamette"],[4,"Ottawa River"],[4,"Saint Lawrence","st lawrence"],[4,"Magdalena"],
+[5,"Anadyr"],[5,"Ussuri"],[5,"Zeya","zeja"],[5,"Viluy","wiluj"],[5,"Biebrza"],[5,"Thelon"],[5,"Back River"]],
+"Name a European capital city":[
+[1,"Copenhagen","kopenhaga"],[1,"Brussels","bruksela"],[2,"Helsinki"],
+[3,"Bern"],[4,"Luxembourg","luxembourg city|luksemburg"],[4,"Reykjavik","reykjavik"]],
+"Name a country in Africa":[
+[1,"Libya","libia"],[2,"Tunisia","tunezja"],[3,"Chad","czad"],[3,"Guinea","gwinea"],[3,"Ivory Coast","cote divoire|wybrzeze kosci slonowej"],
+[4,"Burkina Faso"],[4,"Mauritania","mauretania"],[4,"Togo"],[4,"Benin"],
+[5,"Liberia"],[5,"Sierra Leone"],[5,"Guinea-Bissau","gwinea bissau"],[5,"Equatorial Guinea","gwinea rownikowa"],[5,"Sao Tome and Principe","sao tome"]],
+"Name an Asian capital city":[
+[1,"Riyadh","rijad"],[1,"Ankara"],[2,"Abu Dhabi"],[2,"Tehran","teheran"],[2,"Baghdad","bagdad"],
+[3,"Doha"],[3,"Muscat","maskat"],[3,"Amman"],[3,"Beirut","bejrut"],
+[4,"Kuwait City","kuwait"],[4,"Vientiane"],[4,"Damascus","damaszek"]],
+"Name a Minecraft mob":[
+[1,"Blaze"],[1,"Ghast"],[1,"Horse","kon"],[1,"Cat","kot"],[1,"Rabbit","krolik"],
+[2,"Slime"],[2,"Squid","kalmar"],[2,"Glow Squid"],[2,"Bat","nietoperz"],[2,"Donkey"],[2,"Goat","koza"],[2,"Frog","zaba"],[2,"Turtle","zolw"],[2,"Llama","lama"],[2,"Camel","wielblad"],
+[3,"Guardian","straznik"],[3,"Phantom","upior"],[3,"Drowned","utopiec"],[3,"Husk"],[3,"Stray"],[3,"Witch","wiedzma"],[3,"Shulker"],[3,"Piglin"],[3,"Hoglin"],[3,"Wandering Trader","handlarz wedrowny"],
+[4,"Elder Guardian"],[4,"Mule","mul"],[4,"Polar Bear","niedzwiedz polarny"],[4,"Tadpole","kijanka"],[4,"Wither Skeleton"],
+[5,"Skeleton Horse","szkieletowy kon"]],
+"Name a Minecraft biome":[
+[1,"Snowy Beach","sniezna plaza"],[2,"Flower Forest","kwitnacy las"],[2,"Birch Forest","brzozowy las"],[2,"Dark Forest","ciemny las"],[2,"Meadow","laka"],[2,"Lush Caves","bujnie jaskinie"],[2,"Dripstone Caves","jaskinie naciekowe"],
+[3,"Ice Spikes","iglice lodowe"],[3,"Frozen River","zamarznieta rzeka"],[3,"Stony Peaks","kamienne szczyty"],[3,"Bamboo Jungle","bambusowa dzungla"],[3,"Sparse Jungle","rzadka dzungla"],[3,"Windswept Savanna","wichrowa sawanna"],[3,"Windswept Hills","wichrowe wzgorza"],
+[4,"Sunflower Plains","slonecznikowe rowniny"],[4,"Old Growth Birch Forest","stary brzozowy las"],
+[5,"Deep Lukewarm Ocean","gleboki letni ocean"]],
+"Name a Minecraft structure":[
+[2,"Igloo"],[2,"Witch Hut","chata wiedzm"],[3,"Ocean Ruins","ruiny oceanu"],[3,"Ruined Portal","zniszczony portal"],
+[4,"Trail Ruins","ruiny szlaku"],[4,"Desert Well","studnia pustynna"],[4,"Trial Chambers","komnaty probne"]],
+"Name a Minecraft ore":[
+[4,"Gilded Blackstone"]],
+"Name a Minecraft food":[
+[0,"Carrot","marchew"],[0,"Potato","ziemniak"],
+[1,"Cooked Porkchop","pieczona wieprzowina"],[1,"Cooked Chicken","pieczony kurczak"],[1,"Cooked Mutton","pieczona baranina"],[1,"Baked Potato","pieczony ziemniak"],
+[2,"Cooked Salmon","pieczony losos"],[2,"Cooked Cod","pieczony dorsz"],[2,"Melon Slice","plaster melona"],[2,"Sweet Berries","slodkie jagody"],[2,"Dried Kelp","suszone wodorosty"],
+[3,"Honey Bottle","butelka miodu"],[3,"Milk","mleko"],[3,"Beetroot","burak"],
+[4,"Cooked Rabbit","pieczony krolik"],
+[5,"Poisonous Potato","trujacy ziemniak"],[5,"Spider Eye","oko pajaka"]],
+"Name an Olympic sport":[
+[2,"Triathlon"],[3,"Skateboarding","deskorolka"],[3,"Surfing"],[3,"Climbing","sport climbing|wspinaczka sportowa"],
+[4,"BMX Freestyle","bmx"],[4,"Taekwondo","taekwondo"]],
+"Name a men’s tennis Grand Slam singles champion":[
+[2,"Bjorn Borg"],[2,"Jimmy Connors"],[2,"Ivan Lendl"],[3,"Mats Wilander"],
+[4,"Rod Laver"],[4,"John Newcombe"],[5,"Fred Perry"],[5,"Don Budge"]],
+"Name a Formula 1 World Champion driver":[
+[2,"Juan Manuel Fangio","fangio"],[3,"Jim Clark"],[4,"Alberto Ascari","ascari"],[5,"Giuseppe Farina","farina"]],
+"Name a James Bond film (Eon series)":[
+[2,"From Russia with Love","z rosji z miloscia"],[3,"Thunderball"],[4,"The Living Daylights","w obliczu smierci"]],
+"Name a Marvel Cinematic Universe film":[
+[1,"Black Panther: Wakanda Forever","wakanda forever"],[2,"Thor"],[3,"Iron Man 3"],[3,"Captain America: The Winter Soldier","winter soldier"],[4,"Ant-Man and the Wasp"],[4,"The Marvels"]],
+"Name a film directed by Steven Spielberg":[
+[3,"Lincoln"],[4,"Bridge of Spies","most szpiegow"],[4,"War Horse","czas wojny"]],
+"Name a Pokémon from the first generation (Kanto)":[
+[1,"Charmander"],[1,"Squirtle"],[1,"Rattata"],
+[2,"Pidgey"],[2,"Zubat"],[2,"Oddish"],[2,"Geodude"],[2,"Ponyta"],[2,"Slowpoke"],[2,"Staryu"],[2,"Magikarp"],[2,"Gyarados"],[2,"Arcanine"],[2,"Meowth"],
+[3,"Caterpie"],[3,"Butterfree"],[3,"Spearow"],[3,"Ekans"],[3,"Vulpix"],[3,"Golbat"],[3,"Venonat"],[3,"Psyduck"],[3,"Mankey"],[3,"Growlithe"],[3,"Poliwag"],[3,"Abra"],[3,"Machop"],[3,"Bellsprout"],[3,"Tentacool"],[3,"Rapidash"],[3,"Magneton"],[3,"Seel"],[3,"Gastly"],[3,"Onix"],[3,"Voltorb"],[3,"Exeggcute"],[3,"Exeggutor"],[3,"Cubone"],[3,"Hitmonlee"],[3,"Hitmonchan"],[3,"Chansey"],[3,"Horsea"],[3,"Seadra"],[3,"Starmie"],[3,"Scyther"],[3,"Tauros"],[3,"Vaporeon"],[3,"Jolteon"],[3,"Flareon"],[3,"Aerodactyl"],[3,"Dratini"],[3,"Dragonite"],
+[4,"Metapod"],[4,"Weedle"],[4,"Arbok"],[4,"Ninetales"],[4,"Gloom"],[4,"Vileplume"],[4,"Paras"],[4,"Diglett"],[4,"Golduck"],[4,"Primeape"],[4,"Poliwhirl"],[4,"Kadabra"],[4,"Machoke"],[4,"Weepinbell"],[4,"Victreebel"],[4,"Graveler"],[4,"Golem"],[4,"Magnemite"],[4,"Doduo"],[4,"Dewgong"],[4,"Grimer"],[4,"Cloyster"],[4,"Haunter"],[4,"Hypno"],[4,"Kingler"],[4,"Electrode"],[4,"Marowak"],[4,"Kangaskhan"],[4,"Seaking"],[4,"Pinsir"],[4,"Dragonair"],[4,"Mew"],
+[5,"Nidoran"],[5,"Dugtrio"],[5,"Muk"],[5,"Omanyte"],[5,"Kabuto"]],
+"Name a Beatles album":[
+[4,"Beatles '65","beatles 65"],[4,"Something New"],[5,"Beatles VI"],[5,"Introducing... The Beatles","introducing the beatles"]],
+"Name a Nobel Prize in Literature winner":[
+[2,"Henryk Sienkiewicz","sienkiewicz"],[3,"Czeslaw Milosz","milosz"],[3,"Wislawa Szymborska","szymborska"],[4,"Isaac Bashevis Singer"],[4,"Nelly Sachs"]],
+"Name a Hogwarts professor":[
+[2,"Quirinus Quirrell","quirrell"],[3,"Firenze"],[4,"Wilhelmina Grubbly-Plank","grubbly plank"],[5,"Charity Burbage","burbage"]],
+"Name a chemical element":[
+[0,"Hydrogen","wodór"],[1,"Nitrogen","azot"],[1,"Aluminium","glin"],[1,"Magnesium","magnez"],[1,"Lead","olow"],
+[2,"Chlorine","chlor"],[2,"Fluorine","fluor"],[2,"Phosphorus","fosfor"],[2,"Sulfur","siarka"],[2,"Silicon","krzem"],[2,"Titanium","tytan"],
+[3,"Lithium","lit"],[3,"Boron","bor"],[3,"Chromium","chrom"],[3,"Manganese","mangan"],[3,"Vanadium","wanad"],
+[4,"Neon","neon"],[4,"Argon","argon"],[4,"Scandium","skand"],
+[5,"Technetium","technet"],[5,"Promethium","promet"],[5,"Astatine","astat"]],
+"Name a major desert of the world":[
+[2,"Karakum"],[3,"Kyzylkum","kyzyl kum"],[3,"Thar","thar desert"],[4,"Dasht-e Lut","lut desert"]],
+"Name a musical instrument":[
+[2,"Accordion","akordeon"],[2,"Harmonica","harmonijka"],[3,"Pan Flute","fletnia pana"],
+[4,"Steelpan","stalowy beben"],[4,"Didgeridoo"],[5,"Glass Harmonica","szklana harmonika"]],
+};
+const EXTRA_ALIASES={
+"Name a major river of the world":{
+"Nile":"nil","Amazon":"amazonka","Mississippi":"missisipi","Danube":"dunaj","Yangtze":"jangcy|jangtze","Ganges":"ganges","Congo":"kongo","Volga":"wolga","Thames":"tamiza","Irrawaddy":"irawadi","Yenisei":"jenisej"},
+"Name a European capital city":{
+"London":"londyn","Paris":"paryz","Rome":"rzym","Madrid":"madryt","Vienna":"wieden","Prague":"praga","Budapest":"budapeszt","Athens":"ateny","Stockholm":"sztokholm","Lisbon":"lizbona","Riga":"ryga","Vilnius":"wilno","Tallinn":"tallin","Ljubljana":"lublana"},
+"Name a country in Africa":{
+"Egypt":"egipt","Kenya":"kenia","Morocco":"maroko","Algeria":"algieria","Ethiopia":"etiopia","Cameroon":"kamerun","Eritrea":"erytrea","Djibouti":"dzibuti","Eswatini":"suazi","Seychelles":"seszele","Ivory Coast":"cote divoire"},
+"Name a country or territory in South America":{
+"Brazil":"brazylia","Argentina":"argentyna","Colombia":"kolumbia","Venezuela":"wenezuela","Ecuador":"ekwador","Bolivia":"boliwia","Paraguay":"paragwaj","Uruguay":"urugwaj","Guyana":"gujana","Suriname":"surinam","French Guiana":"gujana francuska"},
+"Name an Asian capital city":{
+"Tokyo":"tokio","Beijing":"pekin","Seoul":"seul","Jakarta":"dzakarta","New Delhi":"nowe delhi","Kathmandu":"katmandu","Ulaanbaatar":"ulan bator","Colombo":"kolombo","Tashkent":"taszkent","Bishkek":"biszkek","Dushanbe":"duszanbe","Ashgabat":"aszchabad","Kabul":"kabul","Pyongyang":"pjongjang"},
+"Name an Olympic sport":{
+"Football":"pilka nozna","Swimming":"plywanie","Athletics":"lekkoatletyka","Basketball":"koszykowka","Tennis":"tenis","Gymnastics":"gimnastyka","Cycling":"kolarstwo","Boxing":"boks","Fencing":"szermierka","Rowing":"wioslarstwo","Canoeing":"kajakarstwo","Archery":"lucznictwo","Weightlifting":"podnoszenie ciezarow","Handball":"pilka reczna","Volleyball":"siatkowka","Table Tennis":"tenis stolowy","Wrestling":"zapasy","Artistic Swimming":"plywanie synchroniczne","Trampoline":"trampolina"},
+"Name a nation that has reached a FIFA World Cup final":{
+"Brazil":"brazylia","Germany":"niemcy","Argentina":"argentyna","Italy":"wlochy","France":"francja","Spain":"hiszpania","England":"anglia","Uruguay":"urugwaj","Netherlands":"holandia","Croatia":"chorwacja","Hungary":"wegry","Sweden":"szwecja","Czechoslovakia":"czechoslowacja"},
+"Name a football club that has won the European Cup / Champions League":{
+"Real Madrid":"real madryt","Bayern Munich":"bayern monachium","Inter Milan":"inter mediolan","AC Milan":"ac milan","Red Star Belgrade":"crvena zvezda|czerwona gwiazda"},
+"Name a film in the Harry Potter series":{
+"Harry Potter and the Philosopher’s Stone":"kamien filozoficzny|harry potter i kamien filozoficzny|sorcerers stone","Harry Potter and the Chamber of Secrets":"komnata tajemnic|harry potter i komnata tajemnic","Harry Potter and the Prisoner of Azkaban":"wiezien azkabanu|harry potter i wiezien azkabanu","Harry Potter and the Goblet of Fire":"czara ognia|harry potter i czara ognia","Harry Potter and the Order of the Phoenix":"zakon feniksa|harry potter i zakon feniksa","Harry Potter and the Half-Blood Prince":"ksiaze polkrwi|harry potter i ksiaze polkrwi","Harry Potter and the Deathly Hallows Part 1":"insygnia smierci czesc 1|harry potter i insygnia smierci czesc pierwsza","Harry Potter and the Deathly Hallows Part 2":"insygnia smierci czesc 2|harry potter i insygnia smierci czesc druga"},
+"Name a James Bond film (Eon series)":{
+"Die Another Day":"smierc nadejdzie jutro","Octopussy":"osmiorniczka","The Spy Who Loved Me":"szpieg ktory mnie kochal","For Your Eyes Only":"tylko dla twoich oczu","Licence to Kill":"licencja na zabijanie","Tomorrow Never Dies":"jutro nie umiera"},
+"Name a Star Wars film":{
+"A New Hope":"nowa nadzieja","The Empire Strikes Back":"imperium kontratakuje","Return of the Jedi":"powrot jedi","The Force Awakens":"przebudzenie mocy","The Phantom Menace":"mroczne widmo","Revenge of the Sith":"zemsta sithow","Rogue One":"lotr 1","Attack of the Clones":"atak klonow","The Last Jedi":"ostatni jedi","The Rise of Skywalker":"skywalker odrodzenie","The Clone Wars":"wojny klonow"},
+"Name a film directed by Steven Spielberg":{
+"Jurassic Park":"park jurajski","Jaws":"szczeski","Raiders of the Lost Ark":"poszukiwacze zaginionej arki","Saving Private Ryan":"szeregowiec ryan","Schindler’s List":"lista schindlera","Catch Me If You Can":"zlap mnie jesli potrafisz","War of the Worlds":"wojna swiatow","Minority Report":"raport mniejszosci","A.I. Artificial Intelligence":"sztuczna inteligencja","Munich":"monachium","The Color Purple":"kolor purpury","Empire of the Sun":"imperium slonca","Duel":"pojedynek"},
+"Name a Disney animated film":{
+"The Lion King":"krol lew","Frozen":"kraina lodu","Snow White and the Seven Dwarfs":"krolewna sniezka","Beauty and the Beast":"piekna i bestia","Aladdin":"aladyn","The Little Mermaid":"mala syrenka","Hercules":"herkules","The Hunchback of Notre Dame":"dzwonnik z notre dame","Treasure Planet":"planeta skarbow","Atlantis: The Lost Empire":"atlantis zaginiony lad","Meet the Robinsons":"rodzinka robinsonow","Bolt":"piorun"},
+"Name a chemical element":{
+"Oxygen":"tlen","Gold":"zloto","Iron":"zelazo","Carbon":"wegiel","Helium":"hel","Sodium":"sod","Calcium":"wapn","Potassium":"potas","Silver":"srebro","Copper":"miedz","Tungsten":"wolfram","Cobalt":"kobalt","Nickel":"nikiel","Zinc":"cynk","Tin":"cyna","Osmium":"osm","Iridium":"iryd","Rhenium":"ren","Hafnium":"hafn","Lutetium":"lutet","Yttrium":"itr"},
+"Name a work by William Shakespeare":{
+"Romeo and Juliet":"romeo i julia","Macbeth":"makbet","Othello":"otello","King Lear":"krol lear","A Midsummer Night’s Dream":"sen nocy letniej","The Tempest":"burza","Much Ado About Nothing":"wiele halasu o nic","Twelfth Night":"wieczor trzech kroli","As You Like It":"jak wam sie podoba","Antony and Cleopatra":"antoniusz i kleopatra","Coriolanus":"koriolan","Timon of Athens":"tymon atenczyk","Pericles":"perykles","Titus Andronicus":"tytus andronikus","The Two Gentlemen of Verona":"dwóch panow z werony","The Merry Wives of Windsor":"wesole kumoszki z windsoru","Troilus and Cressida":"troilus i kresyda"},
+"Name a major desert of the world":{
+"Arabian Desert":"pustynia arabska","Simpson Desert":"pustynia simpsona","Sonoran Desert":"pustynia sonora","Chihuahuan Desert":"pustynia chihuahua","Libyan Desert":"pustynia libijska","Great Victoria Desert":"wielka pustynia wiktorii","Syrian Desert":"pustynia syryjska","Danakil Desert":"pustynia danakilska","Dasht-e Kavir":"daszt e kawir"},
+"Name a musical instrument":{
+"Piano":"fortepian","Guitar":"gitara","Violin":"skrzypce","Trumpet":"trabka","Drums":"bebny|perkusja","Flute":"flet","Clarinet":"klarnet","Cello":"wiolonczela","Saxophone":"saksofon","Harp":"harfa","Oboe":"oboj","Bassoon":"fagot","French Horn":"waltornia|rog","Viola":"altowka","Banjo":"bandzo","Mandolin":"mandolina","Dulcimer":"cymbaly","Balalaika":"balalajka","Theremin":"teremen","Hurdy-Gurdy":"lira korbowa"},
+"Name a novel by Jane Austen":{
+"Pride and Prejudice":"duma i uprzedzenie","Sense and Sensibility":"rozwazna i romantyczna","Persuasion":"perswazje","Northanger Abbey":"opactwo northanger"},
+};
+ALL_QUESTIONS.forEach(function(q){
+ var seen={};q.answers.forEach(function(a){seen[normalize(a.name)]=1;});
+ (EXTRA_ANSWERS[q.prompt]||[]).forEach(function(a){
+  var key=normalize(a[1]);if(seen[key])return;seen[key]=1;
+  q.answers.push({tier:a[0],name:a[1],aliases:a[2]?a[2].split("|"):[]});
+ });
+ var am=EXTRA_ALIASES[q.prompt]||{};
+ Object.keys(am).forEach(function(canon){
+  var e=null;q.answers.forEach(function(a){if(a.name===canon)e=a;});
+  if(e)e.aliases.push.apply(e.aliases,am[canon].split("|"));
+ });
+});
 const RUN_LENGTH=7,READ_TIME=3000,ANSWER_TIME=25000;
 const $=function(id){return document.getElementById(id);};
 function pad2(n){return String(n).padStart(2,"0");}
@@ -797,7 +928,7 @@ function normalize(s){
  .replace(/ł/g,"l").replace(/đ/g,"d").replace(/ø/g,"o").replace(/æ/g,"ae").replace(/œ/g,"oe")
  .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
  .replace(/[’‘`´]/g,"").replace(/[^a-z0-9]+/g," ")
- .trim().replace(/\s+/g," ").replace(/^the\s+/,"");
+ .trim().replace(/\s+/g," ").replace(/^(the|river|rzeka)\s+/,"");
 }
 function editDistance(a,b){
  const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
@@ -828,7 +959,7 @@ function findMatch(q,raw){
  let best=null,bestD=99;
  q.answers.forEach(function(entry){
   answerForms(entry).forEach(function(f){
-   if(f.length<7)return;
+   if(f.length<4||norm.length<3||norm[0]!==f[0])return;
    const d=editDistance(norm,f),lim=f.length>11?2:1;
    if(d<=lim&&d<bestD){bestD=d;best=entry;}
   });
