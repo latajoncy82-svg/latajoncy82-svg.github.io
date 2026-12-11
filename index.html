@@ -47,6 +47,11 @@
   footer{position:relative;z-index:2;text-align:center;padding:22px 16px 34px;color:#9db4cc;font-size:18px;
     background:rgba(3,5,11,.85);border-top:3px solid #000}
   footer b{color:#ffe27a}
+  body{position:relative}
+  .minebg{position:absolute;top:340px;left:0;right:0;bottom:0;z-index:0;background-color:#7a5230;background-repeat:repeat}
+  .minebg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.38))}
+  .card .art svg{width:78px;height:78px;image-rendering:pixelated;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.45))}
+  @media (max-width:560px){.minebg{top:260px}}
   @media (max-width:560px){.grass{height:260px}header{margin-top:-225px}.cube{width:52px;height:52px}}
 </style>
 </head>
@@ -56,6 +61,7 @@
   <div class="cloud" style="left:68%;top:110px;width:150px;height:25px"></div>
   <div class="cloud" style="left:42%;top:160px;width:88px;height:17px"></div>
 </div>
+<div class="minebg" aria-hidden="true"></div>
 
 <header>
   <svg class="cube" viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true">
@@ -77,21 +83,21 @@
 <main>
   <div class="grid">
     <section class="card">
-      <div class="art">💎</div>
+      <div class="art"><svg viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true"><polygon points="24,3 45,13 24,23 3,13" fill="#9a9a9a"/><polygon points="3,13 24,23 24,45 3,35" fill="#7d7d7d"/><polygon points="24,23 45,13 45,35 24,45" fill="#666666"/><polygon points="11,17 15,19 13,22 9,20" fill="#4ee6e0"/><polygon points="29,28 33,30 31,34 27,32" fill="#4ee6e0"/><polygon points="35,19 39,21 37,25 33,23" fill="#b8fbff"/><polygon points="14,29 18,31 16,35 12,33" fill="#1d7f7a"/></svg></div>
       <h2>CRAFT<span class="accent">ILLION</span></h2>
       <p>Dzienne nurkowanie w kopalni: 7 pytań, 25 sekund na każde. Rzadsza odpowiedź = więcej punktów i głębsze kopanie — aż po skałę macierzystą. Pakiety tematyczne + TNT Pass dla 2–4 graczy.</p>
       <a class="mc-btn" href="craftillion.html">▶ GRAJ W CRAFTILLION</a>
     </section>
 
     <section class="card">
-      <div class="art">🟩</div>
+      <div class="art"><svg viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true"><polygon points="24,3 45,13 24,23 3,13" fill="#6fca4f"/><polygon points="3,13 24,23 24,45 3,35" fill="#8a5a33"/><polygon points="24,23 45,13 45,35 24,45" fill="#68431f"/><polygon points="12,9 17,11 15,15 10,13" fill="#57a63a"/><polygon points="10,24 15,26 13,31 8,29" fill="#5e3d22"/><polygon points="27,35 32,37 30,41 25,39" fill="#8a5a33"/><polygon points="33,25 37,27 35,31 31,29" fill="#5e3d22"/></svg></div>
       <h2>MINECRAFT <span class="accent">2D</span></h2>
       <p>Klasyczny dwuwymiarowy świat voxelowy: chodzenie, skakanie, kopanie i stawianie bloków, drzewa, jaskinie, rudy i zapis świata. Nieskończony tryb kreatywny w jednym pliku.</p>
       <a class="mc-btn" href="minecraft-2d.html">▶ GRAJ W MINECRAFT 2D</a>
     </section>
 
     <section class="card">
-      <div class="art">🧊</div>
+      <div class="art"><svg viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true"><polygon points="24,3 45,13 24,23 3,13" fill="#6b5a6e"/><polygon points="3,13 24,23 24,45 3,35" fill="#4a3f4d"/><polygon points="24,23 45,13 45,35 24,45" fill="#372e3a"/><polygon points="12,9 17,11 15,15 10,13" fill="#7d6b82"/><polygon points="30,27 35,29 33,34 28,32" fill="#6b5a6e"/><polygon points="10,24 15,26 13,31 8,29" fill="#2e2733"/><polygon points="36,19 40,21 38,25 34,23" fill="#53465a"/></svg></div>
       <h2>MINECRAFT <span class="accent">3D</span></h2>
       <p>Prawdziwy świat 3D w przeglądarce (Three.js): rozglądanie myszą, WASD, latanie, kopanie i budowanie, generowany teren 64×64 i zapis postępu.</p>
       <a class="mc-btn" href="minecraft-3d.html">▶ GRAJ W MINECRAFT 3D</a>
@@ -107,5 +113,19 @@
   <p><b>latajoncy82-svg.github.io</b> — proste darmowe gry bez limitu</p>
   <p>Fan-made’owe remake’i zrobione w HTML. Niepowiązane z Mojang, Microsoft ani Krillion.</p>
 </footer>
+<script>
+(function(){
+  function noiseTex(base,specks,seed){
+    var c=document.createElement('canvas');c.width=c.height=16;var g=c.getContext('2d');
+    g.fillStyle=base;g.fillRect(0,0,16,16);var s=seed;
+    function rnd(){s=(Math.imul(s,1103515245)+12345)&0x7fffffff;return s/0x7fffffff;}
+    for(var i=0;i<80;i++){g.fillStyle=specks[Math.floor(rnd()*specks.length)];g.fillRect(Math.floor(rnd()*16),Math.floor(rnd()*16),1,1);}
+    return c.toDataURL();
+  }
+  var dirt=noiseTex('#7a5230',['#5e3d22','#8a5a33','#6b4423','#96683c'],4242);
+  var bg=document.querySelector('.minebg');
+  if(bg){bg.style.backgroundImage='url('+dirt+')';bg.style.backgroundSize='64px 64px';}
+})();
+</script>
 </body>
 </html>

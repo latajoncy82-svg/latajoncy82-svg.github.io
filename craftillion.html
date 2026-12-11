@@ -207,6 +207,12 @@ footer.site-footer{position:relative;z-index:2;background:rgba(3,5,11,.94);borde
 .foot-grid button.linklike{display:block;color:var(--dim);font-size:20px;background:none;border:none;cursor:pointer;font-family:inherit;text-align:left;padding:1px 0}
 .foot-grid button.linklike:hover{color:#fff}
 .disclaimer{width:min(1020px,94vw);margin:18px auto 0;color:#7e93ab;font-size:18px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+.bd-tier,.tier-swatch,.rslot,.tier-badge{image-rendering:pixelated}
+.bd-tier{background-size:cover}
+.tier-swatch{background-size:cover}
+.rslot{background-size:cover}
+.tier-badge{background-size:64px 64px;text-shadow:2px 2px 0 #000,0 0 7px #000}
+.layer-dirt,.layer-stone,.layer-deepslate,.layer-bedrock,.grass-strip{background-repeat:repeat}
 @media (max-width:900px){.home-grid{grid-template-columns:1fr}.mascot-stage{order:-1}.mascot-svg{width:130px;height:130px}.splash{right:-4px;top:34px;font-size:18px}.mini-modes{grid-template-columns:1fr}.how-cols{grid-template-columns:1fr}.depth-note{display:none}.hud-pod{min-width:104px}.answer-row{flex-direction:column}.zone-tag{display:none}}
 @media (max-width:520px){body{font-size:19px}.hud{flex-wrap:wrap;justify-content:center}.hud-center{order:3;width:100%}.rslot{width:30px;height:30px}.brand-name{font-size:11px}}
 </style>
@@ -980,7 +986,7 @@ function renderSlots(){
  run.questions.forEach(function(q,i){
   const d=document.createElement("div");d.className="rslot";
   const res=run.results[i];
-  if(res){d.style.background=res.tier>=0?TIERS[res.tier].color:"#8c2b20";d.textContent=res.tier>=0?TIERS[res.tier].icon:"✕";}
+  if(res){d.style.background=res.tier>=0?TIERS[res.tier].color:"#8c2b20";d.textContent=res.tier>=0?TIERS[res.tier].icon:"✕";if(res.tier>=0){d.style.backgroundImage="url("+tierTex(res.tier)+")";d.style.backgroundSize="cover";}else{d.style.backgroundImage="url("+TEX.bedrock+")";d.style.backgroundSize="cover";}}
   else if(i===run.idx){d.classList.add("current");d.textContent="⛏";}
   else d.textContent=String(i+1);
   wrap.appendChild(d);
@@ -1087,7 +1093,7 @@ function revealAnswer(hit,reason){
  const badge=$("revealTier");
  if(hit){
   badge.textContent=TIERS[tierIdx].icon+" "+TIERS[tierIdx].name.toUpperCase()+" · +"+pts+" pts · +"+(pts*10)+" m";
-  badge.style.background=TIERS[tierIdx].color;
+  badge.style.background=TIERS[tierIdx].color;badge.style.backgroundImage="url("+tierTex(tierIdx)+")";badge.style.backgroundSize="64px 64px";
   $("revealTitle").textContent="“"+hit.name+"” — that’s a hit!";
   const rt=$("revealText");rt.innerHTML="";
   rt.appendChild(document.createTextNode("Takes Pip to "+fmtNum(run.depth)+" m. "+TIERS[tierIdx].feel+" "));
@@ -1096,7 +1102,7 @@ function revealAnswer(hit,reason){
   const fb=$("feedback");fb.className="feedback good";fb.textContent="⛏ Hit! +"+pts+" pts.";
   sfx.good();
  }else{
-  badge.textContent="✕ NO MATCH · +0 pts";badge.style.background="#8c2b20";
+  badge.textContent="✕ NO MATCH · +0 pts";badge.style.background="#8c2b20";badge.style.backgroundImage="url("+TEX.bedrock+")";badge.style.backgroundSize="64px 64px";
   $("revealTitle").textContent=reason==="time"?"Time’s up — no answer dug up.":"No recognised answer found.";
   $("revealText").textContent="0 points this signal. The rarest answers below are worth a second look for tomorrow.";
   $("bubbleGame").textContent="bip… deeper next time.";
@@ -1142,8 +1148,8 @@ function showResult(r){
  r.results.forEach(function(res,i){
   const row=document.createElement("div");row.className="bd-row";
   const sw=document.createElement("div");sw.className="bd-tier";
-  if(res.tier>=0){sw.style.background=TIERS[res.tier].color;sw.textContent=TIERS[res.tier].icon;}
-  else{sw.style.background="#8c2b20";sw.textContent="✕";}
+  if(res.tier>=0){sw.style.background=TIERS[res.tier].color;sw.style.backgroundImage="url("+tierTex(res.tier)+")";sw.style.backgroundSize="cover";sw.textContent=TIERS[res.tier].icon;}
+  else{sw.style.background="#8c2b20";sw.style.backgroundImage="url("+TEX.bedrock+")";sw.style.backgroundSize="cover";sw.textContent="✕";}
   const main=document.createElement("div");main.className="bd-main";
   const qp=document.createElement("div");qp.className="bd-q";qp.textContent=(i+1)+". "+res.prompt;
   const ap=document.createElement("div");ap.className="bd-a";ap.textContent=res.answer;
@@ -1444,13 +1450,49 @@ $("tntQuitBtn").addEventListener("click",function(){
  stopTntTimer();tnt=null;
  $("tntArena").hidden=true;$("tntSetup").hidden=false;$("tntResult").hidden=true;
 });
+/* --- procedural Minecraft-style block textures (canvas, no game assets) --- */
+const TEX={};
+function makeTex(draw){const c=document.createElement('canvas');c.width=16;c.height=16;const g=c.getContext('2d');draw(g);return c.toDataURL();}
+function texNoise(g,base,specks,seed){
+ g.fillStyle=base;g.fillRect(0,0,16,16);
+ let s=seed||987654321;
+ const rnd=function(){s=(Math.imul(s,1103515245)+12345)&0x7fffffff;return s/0x7fffffff;};
+ for(let i=0;i<80;i++){g.fillStyle=specks[Math.floor(rnd()*specks.length)];g.fillRect(Math.floor(rnd()*16),Math.floor(rnd()*16),1,1);}
+}
+function oreTex(base,gem,hi,seed){
+ return makeTex(function(g){
+  texNoise(g,base,['#6f6f6f','#8a8a8a','#5d5d5d','#7d7d7d'],seed);
+  [[3,3],[10,2],[6,9],[12,12],[2,12],[13,6]].forEach(function(p){
+   g.fillStyle=gem;g.fillRect(p[0],p[1],2,2);g.fillRect(p[0]-1,p[1]+1,1,1);g.fillRect(p[0]+2,p[1]+1,1,1);g.fillRect(p[0]+1,p[1]-1,1,1);
+   g.fillStyle=hi;g.fillRect(p[0],p[1],1,1);
+  });
+ });
+}
+TEX.dirt=makeTex(function(g){texNoise(g,'#7a5230',['#5e3d22','#8a5a33','#6b4423','#96683c'],111);});
+TEX.stone=makeTex(function(g){texNoise(g,'#7d7d7d',['#6a6a6a','#8f8f8f','#5f5f5f','#9a9a9a'],222);});
+TEX.cobble=makeTex(function(g){texNoise(g,'#7d7d7d',['#6a6a6a','#8f8f8f','#5f5f5f'],333);g.fillStyle='#4c4c4c';g.fillRect(0,7,16,1);g.fillRect(0,15,16,1);g.fillRect(7,0,1,7);g.fillRect(3,8,1,8);g.fillRect(11,8,1,8);});
+TEX.deepslate=makeTex(function(g){texNoise(g,'#3a414d',['#2c333e','#4a5261','#565f70','#232830'],444);});
+TEX.bedrock=makeTex(function(g){texNoise(g,'#2b2b30',['#17171a','#3d3d44','#101013'],555);g.fillStyle='#17171a';g.fillRect(2,2,5,4);g.fillRect(10,9,6,5);g.fillRect(4,12,4,3);g.fillStyle='#45454e';g.fillRect(11,3,4,3);g.fillRect(1,9,3,3);});
+TEX.grassSide=makeTex(function(g){texNoise(g,'#7a5230',['#5e3d22','#8a5a33','#6b4423'],666);g.fillStyle='#5fae3f';g.fillRect(0,0,16,4);g.fillStyle='#4c8f33';[1,4,8,12,15].forEach(function(x){g.fillRect(x,4,1,2);});g.fillStyle='#6fca4f';g.fillRect(0,0,16,1);});
+TEX.ironOre=oreTex('#7d7d7d','#d8af93','#a97c50',777);
+TEX.goldOre=oreTex('#7d7d7d','#f9d43c','#b8860b',888);
+TEX.diamondOre=oreTex('#7d7d7d','#4ee6e0','#b8fbff',999);
+TEX.netherite=makeTex(function(g){texNoise(g,'#443a47',['#372e3a','#53465a','#2e2733'],1212);g.strokeStyle='#6b5a6e';g.lineWidth=1;g.strokeRect(1.5,1.5,13,13);g.fillStyle='#6b5a6e';g.fillRect(3,3,2,2);g.fillRect(11,11,2,2);});
+TEX.ancientDebris=makeTex(function(g){texNoise(g,'#6e3b33',['#59302a','#84504a','#4c2721'],1313);g.fillStyle='#a98a5f';g.fillRect(4,5,3,2);g.fillRect(11,11,3,2);});
+function tierTex(i){return [TEX.dirt,TEX.cobble,TEX.ironOre,TEX.goldOre,TEX.diamondOre,TEX.netherite][i];}
+function applyTextures(){
+ function setBg(sel,tex,size){document.querySelectorAll(sel).forEach(function(el){el.style.backgroundImage='url('+tex+')';el.style.backgroundSize=size||'64px 64px';el.style.imageRendering='pixelated';});}
+ setBg('.layer-dirt',TEX.dirt);setBg('.layer-stone',TEX.stone);setBg('.layer-deepslate',TEX.deepslate);setBg('.layer-bedrock',TEX.bedrock);setBg('.grass-strip',TEX.grassSide,'48px 48px');
+ document.querySelectorAll('.tier-swatch').forEach(function(el,i){el.style.backgroundImage='url('+tierTex(i)+')';el.style.backgroundSize='cover';});
+}
+applyTextures();
 updateMuteBtn();
 refreshHome();
 renderModes();
 renderJournal();
 rebuildPlayerBadges();
 tickCountdowns();
-window.Craftillion={normalize:normalize,findMatch:findMatch,QUESTIONS:ALL_QUESTIONS,TIERS:TIERS,PACKS:PACKS,dailyInfo:dailyInfo,pickQuestions:pickQuestions,zoneForDepth:zoneForDepth,maxForQuestions:maxForQuestions};
+window.Craftillion={normalize:normalize,findMatch:findMatch,QUESTIONS:ALL_QUESTIONS,TIERS:TIERS,PACKS:PACKS,dailyInfo:dailyInfo,pickQuestions:pickQuestions,zoneForDepth:zoneForDepth,maxForQuestions:maxForQuestions,TEX:TEX,tierTex:tierTex,applyTextures:applyTextures};
 </script>
 </body>
 </html>
